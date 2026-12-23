@@ -1,0 +1,80 @@
+=== 19_data_recon_and_bip_calib.py Started ===
+Configured N=77, Feed=50
+[01/36] TRY: f_solv=1.0000 (193.34t/h) f_bott=1.0000 (213.39t/h) | A_sb=30.3 A_bs=305.8 A_sh=373.4 A_hs=562.5
+  -> RMSE10=9.88C (RMSE9=3.66C, T76=124.6C, Tbott=145.4C, Bz=0.14%, t=5.44s) | best10=9.88C
+[02/36] TRY: f_solv=1.0016 (193.65t/h) f_bott=0.9531 (203.38t/h) | A_sb=25.8 A_bs=296.4 A_sh=445.8 A_hs=561.1
+  -> RMSE10=7.98C (RMSE9=8.28C, T76=125.7C, Tbott=170.1C, Bz=12.45%, t=2.94s) | best10=7.98C
+[03/36] TRY: f_solv=0.9500 (183.67t/h) f_bott=0.9583 (204.48t/h) | A_sb=35.9 A_bs=337.0 A_sh=324.0 A_hs=576.4
+  -> RMSE10=12.05C (RMSE9=6.51C, T76=123.0C, Tbott=142.0C, Bz=0.04%, t=4.02s) | best10=7.98C
+[04/36] TRY: f_solv=1.0003 (193.40t/h) f_bott=1.0468 (223.38t/h) | A_sb=37.5 A_bs=334.7 A_sh=403.1 A_hs=653.4
+  -> RMSE10=30.35C (RMSE9=24.13C, T76=91.1C, Tbott=111.6C, Bz=0.00%, t=3.73s) | best10=7.98C
+[05/36] TRY: f_solv=0.9821 (189.89t/h) f_bott=1.0159 (216.79t/h) | A_sb=33.0 A_bs=361.0 A_sh=333.4 A_hs=480.3
+  -> RMSE10=19.66C (RMSE9=13.84C, T76=111.3C, Tbott=128.4C, Bz=0.01%, t=3.22s) | best10=7.98C
+[06/36] TRY: f_solv=1.0037 (194.06t/h) f_bott=1.0495 (223.95t/h) | A_sb=30.5 A_bs=311.3 A_sh=304.2 A_hs=521.3
+  -> RMSE10=22.84C (RMSE9=16.35C, T76=105.5C, Tbott=121.6C, Bz=0.00%, t=3.05s) | best10=7.98C
+[07/36] TRY: f_solv=1.0314 (199.41t/h) f_bott=0.9591 (204.65t/h) | A_sb=26.5 A_bs=320.0 A_sh=356.0 A_hs=496.0
+  -> RMSE10=8.04C (RMSE9=8.29C, T76=126.0C, Tbott=179.9C, Bz=18.25%, t=3.03s) | best10=7.98C
+[08/36] TRY: f_solv=1.0139 (196.03t/h) f_bott=1.0170 (217.02t/h) | A_sb=24.7 A_bs=347.3 A_sh=421.1 A_hs=667.5
+  -> RMSE10=12.03C (RMSE9=6.64C, T76=123.3C, Tbott=142.2C, Bz=0.02%, t=4.22s) | best10=7.98C
+[09/36] TRY: f_solv=1.0205 (197.31t/h) f_bott=0.9726 (207.53t/h) | A_sb=33.8 A_bs=306.6 A_sh=362.2 A_hs=468.1
+  -> RMSE10=8.26C (RMSE9=8.18C, T76=125.1C, Tbott=165.7C, Bz=12.03%, t=2.86s) | best10=7.98C
+[10/36] TRY: f_solv=1.0499 (202.99t/h) f_bott=1.0115 (215.84t/h) | A_sb=34.4 A_bs=275.9 A_sh=353.1 A_hs=450.1
+  -> RMSE10=9.08C (RMSE9=8.84C, T76=125.9C, Tbott=163.6C, Bz=7.79%, t=2.56s) | best10=7.98C
+[11/36] TRY: f_solv=0.9838 (190.22t/h) f_bott=0.9764 (208.35t/h) | A_sb=27.8 A_bs=288.7 A_sh=422.2 A_hs=560.9
+  -> RMSE10=9.71C (RMSE9=6.39C, T76=124.8C, Tbott=150.7C, Bz=1.24%, t=3.58s) | best10=7.98C
+[12/36] TRY: f_solv=0.9790 (189.28t/h) f_bott=1.0215 (217.99t/h) | A_sb=34.7 A_bs=353.0 A_sh=319.6 A_hs=661.6
+  -> RMSE10=26.96C (RMSE9=21.15C, T76=98.0C, Tbott=117.7C, Bz=0.00%, t=4.27s) | best10=7.98C
+[13/36] TRY: f_solv=0.9796 (189.40t/h) f_bott=0.9615 (205.17t/h) | A_sb=34.2 A_bs=328.6 A_sh=424.2 A_hs=495.5
+  -> RMSE10=9.60C (RMSE9=6.61C, T76=123.7C, Tbott=151.7C, Bz=4.92%, t=3.02s) | best10=7.98C
+[14/36] TRY: f_solv=1.0269 (198.54t/h) f_bott=1.0435 (222.68t/h) | A_sb=26.8 A_bs=340.2 A_sh=380.6 A_hs=672.1
+  -> RMSE10=14.68C (RMSE9=9.23C, T76=120.1C, Tbott=137.4C, Bz=0.00%, t=3.25s) | best10=7.98C
+[15/36] TRY: f_solv=1.0390 (200.88t/h) f_bott=1.0096 (215.44t/h) | A_sb=37.2 A_bs=350.1 A_sh=420.8 A_hs=466.1
+  -> RMSE10=9.64C (RMSE9=6.85C, T76=123.6C, Tbott=152.1C, Bz=6.72%, t=2.84s) | best10=7.98C
+[16/36] TRY: f_solv=1.0224 (197.68t/h) f_bott=0.9848 (210.14t/h) | A_sb=34.4 A_bs=336.4 A_sh=309.1 A_hs=668.3
+  -> RMSE10=8.74C (RMSE9=7.24C, T76=124.0C, Tbott=157.6C, Bz=9.36%, t=2.48s) | best10=7.98C
+[17/36] TRY: f_solv=0.9929 (191.98t/h) f_bott=1.0304 (219.87t/h) | A_sb=37.3 A_bs=306.5 A_sh=408.0 A_hs=581.7
+  -> RMSE10=25.86C (RMSE9=21.08C, T76=100.2C, Tbott=122.8C, Bz=0.00%, t=5.34s) | best10=7.98C
+[18/36] TRY: f_solv=0.9716 (187.85t/h) f_bott=1.0157 (216.73t/h) | A_sb=33.7 A_bs=288.1 A_sh=413.4 A_hs=576.8
+  -> RMSE10=27.44C (RMSE9=21.99C, T76=96.7C, Tbott=118.3C, Bz=0.00%, t=2.72s) | best10=7.98C
+[19/36] TRY: f_solv=1.0043 (194.17t/h) f_bott=0.9516 (203.05t/h) | A_sb=25.0 A_bs=303.8 A_sh=448.0 A_hs=561.6
+  -> RMSE10=7.83C (RMSE9=8.19C, T76=125.6C, Tbott=171.5C, Bz=13.66%, t=2.95s) | best10=7.83C
+[20/36] TRY: f_solv=1.0223 (197.65t/h) f_bott=0.9500 (202.72t/h) | A_sb=25.8 A_bs=322.6 A_sh=446.3 A_hs=606.2
+  -> RMSE10=7.83C (RMSE9=8.01C, T76=125.9C, Tbott=180.6C, Bz=18.53%, t=2.39s) | best10=7.83C
+[21/36] TRY: f_solv=1.0159 (196.42t/h) f_bott=0.9500 (202.72t/h) | A_sb=25.3 A_bs=329.4 A_sh=440.7 A_hs=568.2
+  -> RMSE10=7.49C (RMSE9=7.89C, T76=125.4C, Tbott=175.1C, Bz=17.18%, t=2.39s) | best10=7.49C
+[22/36] TRY: f_solv=1.0148 (196.20t/h) f_bott=0.9500 (202.72t/h) | A_sb=26.6 A_bs=337.2 A_sh=420.3 A_hs=613.2
+  -> RMSE10=7.30C (RMSE9=7.68C, T76=125.0C, Tbott=172.9C, Bz=17.04%, t=2.31s) | best10=7.30C
+[23/36] TRY: f_solv=1.0029 (193.89t/h) f_bott=0.9680 (206.56t/h) | A_sb=25.4 A_bs=319.8 A_sh=428.7 A_hs=640.1
+  -> RMSE10=8.55C (RMSE9=7.54C, T76=124.5C, Tbott=159.8C, Bz=8.79%, t=2.66s) | best10=7.30C
+[24/36] TRY: f_solv=1.0304 (199.22t/h) f_bott=0.9500 (202.72t/h) | A_sb=25.5 A_bs=311.3 A_sh=414.3 A_hs=566.1
+  -> RMSE10=9.26C (RMSE9=8.35C, T76=127.1C, Tbott=189.8C, Bz=20.14%, t=2.58s) | best10=7.30C
+[25/36] TRY: f_solv=0.9987 (193.10t/h) f_bott=0.9500 (202.72t/h) | A_sb=25.4 A_bs=340.4 A_sh=434.1 A_hs=643.9
+  -> RMSE10=7.74C (RMSE9=7.37C, T76=124.3C, Tbott=164.1C, Bz=13.26%, t=2.64s) | best10=7.30C
+[26/36] TRY: f_solv=1.0237 (197.92t/h) f_bott=0.9555 (203.90t/h) | A_sb=25.1 A_bs=324.6 A_sh=395.7 A_hs=661.0
+  -> RMSE10=7.60C (RMSE9=7.97C, T76=125.7C, Tbott=177.2C, Bz=17.44%, t=2.56s) | best10=7.30C
+[27/36] TRY: f_solv=1.0008 (193.50t/h) f_bott=0.9500 (202.72t/h) | A_sb=26.1 A_bs=337.8 A_sh=429.7 A_hs=623.3
+  -> RMSE10=7.66C (RMSE9=7.46C, T76=124.4C, Tbott=165.4C, Bz=13.73%, t=2.55s) | best10=7.30C
+[28/36] TRY: f_solv=1.0103 (195.34t/h) f_bott=0.9547 (203.72t/h) | A_sb=27.3 A_bs=342.6 A_sh=404.2 A_hs=573.3
+  -> RMSE10=7.57C (RMSE9=7.51C, T76=124.4C, Tbott=166.6C, Bz=14.84%, t=2.39s) | best10=7.30C
+[29/36] TRY: f_solv=1.0212 (197.43t/h) f_bott=0.9563 (204.07t/h) | A_sb=27.3 A_bs=349.2 A_sh=406.0 A_hs=619.8
+  -> RMSE10=7.21C (RMSE9=7.47C, T76=124.6C, Tbott=170.4C, Bz=17.03%, t=2.48s) | best10=7.21C
+[30/36] TRY: f_solv=1.0192 (197.05t/h) f_bott=0.9534 (203.45t/h) | A_sb=26.4 A_bs=353.2 A_sh=414.8 A_hs=603.1
+  -> RMSE10=7.16C (RMSE9=7.43C, T76=124.6C, Tbott=170.7C, Bz=17.38%, t=2.23s) | best10=7.16C
+[31/36] TRY: f_solv=1.0223 (197.66t/h) f_bott=0.9610 (205.08t/h) | A_sb=27.4 A_bs=360.7 A_sh=410.5 A_hs=595.4
+  -> RMSE10=7.35C (RMSE9=7.28C, T76=124.1C, Tbott=166.7C, Bz=16.25%, t=2.31s) | best10=7.16C
+[32/36] TRY: f_solv=1.0129 (195.84t/h) f_bott=0.9500 (202.72t/h) | A_sb=27.2 A_bs=365.0 A_sh=398.9 A_hs=584.3
+  -> RMSE10=7.18C (RMSE9=7.18C, T76=124.1C, Tbott=167.4C, Bz=17.02%, t=2.33s) | best10=7.16C
+[33/36] TRY: f_solv=1.0154 (196.32t/h) f_bott=0.9500 (202.72t/h) | A_sb=26.3 A_bs=343.2 A_sh=410.1 A_hs=586.0
+  -> RMSE10=7.24C (RMSE9=7.58C, T76=124.8C, Tbott=172.2C, Bz=17.28%, t=2.39s) | best10=7.16C
+[34/36] TRY: f_solv=1.0123 (195.71t/h) f_bott=0.9537 (203.51t/h) | A_sb=26.6 A_bs=363.2 A_sh=403.4 A_hs=620.8
+  -> RMSE10=7.38C (RMSE9=7.15C, T76=124.0C, Tbott=165.5C, Bz=15.86%, t=2.39s) | best10=7.16C
+[35/36] TRY: f_solv=1.0256 (198.28t/h) f_bott=0.9545 (203.69t/h) | A_sb=26.0 A_bs=340.2 A_sh=400.7 A_hs=621.0
+  -> RMSE10=7.33C (RMSE9=7.71C, T76=125.2C, Tbott=176.0C, Bz=18.34%, t=2.52s) | best10=7.16C
+[36/36] TRY: f_solv=1.0197 (197.15t/h) f_bott=0.9500 (202.72t/h) | A_sb=26.6 A_bs=356.5 A_sh=398.6 A_hs=619.0
+  -> RMSE10=7.03C (RMSE9=7.38C, T76=124.6C, Tbott=172.6C, Bz=18.42%, t=2.38s) | best10=7.03C
+
+=== Saving Best Reconciled Profile & Model ===
+Best Factors: f_solv=1.0197 (197.15t/h), f_bott=0.9500 (202.72t/h)
+Best BIPs: {'A_sb': 26.554797963071632, 'A_bs': 356.5257153562547, 'A_sh': 398.6117303613819, 'A_hs': 618.9702378058487}
+Best Result: RMSE10=7.03C | RMSE9=7.37C | T76=124.59C | Tbott=172.62C | Bz=18.42156969193924
+Saved: C:\Users\Administrator\19_best_profile.json & C:\Users\Administrator\Desktop\芳烃抽提20260826_n77_reconciled.ksc

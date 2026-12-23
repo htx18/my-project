@@ -1,0 +1,100 @@
+=== 16_c0601_probe_and_79stage_test.py Started ===
+Working on safe copy: C:\Users\Administrator\Desktop\芳烃抽提20260826_79stg_test.ksc
+
+--- Tray Structure [Original 76 Stages] ---
+  NumberOfTrays=76, NumberOfStages=76, P_top=-32767.0, P_bot=-32767.0, OverallEff=-32767.0
+  FeedStages raw=<COMObject <unknown>> (type=<class 'win32com.client.CDispatch'>)
+  TraySectionFeeds Count=3
+    TraySectionFeeds[0]: Name=Liquid to Column | type=<class 'win32com.client.CDispatch'>
+    TraySectionFeeds[1]: Name=TO C0601 SOLVENT | type=<class 'win32com.client.CDispatch'>
+    TraySectionFeeds[2]: Name=C6 fraction TO  C0601 FEED | type=<class 'win32com.client.CDispatch'>
+  SeparationStages Count=76
+  [TypeInfo] SeparationStages[0]:
+    GetIDsOfNames, name, TaggedName, TypeName, VisibleTypeName, Pressure, PressureValue, Temperature, TemperatureValue, IFaceStageNumber, TemperatureEstimate, TemperatureEstimateValue, SubCoolTemperature, SubCoolTemperatureValue, SubCoolDeltaTemperature, SubCoolDeltaTemperatureValue, StageHeatFlow, StageHeatFlowValue, H2SEfficiency, H2SEfficiencyValue, CO2Efficiency, CO2EfficiencyValue, OverallEfficiency, OverallEfficiencyValue, CalculateEfficiencies, SecondLiquidPhasePresent
+  [WarmStart] bott=198.00 t/h | N=76 | ok=True | T1=88.0 T76=181.0 Tbot=181.0
+  [WarmStart] bott=206.00 t/h | N=76 | ok=True | T1=88.4 T76=159.3 Tbot=159.3
+  [WarmStart] bott=213.39 t/h | N=76 | ok=True | T1=85.5 T76=145.3 Tbot=145.3
+
+================ Baseline: 76 Stages (N=76) ================
+c0601_bott (Outlet) Temp = 145.32 C  (DCS TI06022=174.66 C, Err=-29.34 C)
+Tray | DCS Tag | DCS (C) | Sim (C) | Err (C)
+   1 | TI06010 |   84.59 |   85.48 |   +0.89
+   9 | TI06011 |   96.76 |   96.87 |   +0.11
+  18 | TI06012 |   94.98 |   99.08 |   +4.10
+  32 | TI06013 |  100.66 |  101.67 |   +1.01
+  45 | TI06014 |  105.65 |   92.15 |  -13.50
+  50 | TI06015 |  105.65 |  116.79 |  +11.14
+  55 | TI06016 |  113.06 |  119.40 |   +6.34
+  62 | TI06017 |  116.26 |  121.02 |   +4.76
+  76 | TI06019 |  131.24 |  145.32 |  +14.08
+--> RMSE_9trays (T76 vs 131.24 C)           = 8.07 C
+--> RMSE_all10  (9trays + c0601_bott 174.7) = 12.03 C
+
+>>> Attempting NumberOfTrays = 79 (+3 virtual bottom stages)...
+
+--- Tray Structure [After NumberOfTrays = 79] ---
+  NumberOfTrays=76, NumberOfStages=76, P_top=149.9, P_bot=236.1, OverallEff=-32767.0
+  FeedStages raw=<COMObject <unknown>> (type=<class 'win32com.client.CDispatch'>)
+  TraySectionFeeds Count=3
+    TraySectionFeeds[0]: Name=Liquid to Column | type=<class 'win32com.client.CDispatch'>
+    TraySectionFeeds[1]: Name=TO C0601 SOLVENT | type=<class 'win32com.client.CDispatch'>
+    TraySectionFeeds[2]: Name=C6 fraction TO  C0601 FEED | type=<class 'win32com.client.CDispatch'>
+  SeparationStages Count=76
+  [TypeInfo] SeparationStages[0]:
+    GetIDsOfNames, name, TaggedName, TypeName, VisibleTypeName, Pressure, PressureValue, Temperature, TemperatureValue, IFaceStageNumber, TemperatureEstimate, TemperatureEstimateValue, SubCoolTemperature, SubCoolTemperatureValue, SubCoolDeltaTemperature, SubCoolDeltaTemperatureValue, StageHeatFlow, StageHeatFlowValue, H2SEfficiency, H2SEfficiencyValue, CO2Efficiency, CO2EfficiencyValue, OverallEfficiency, OverallEfficiencyValue, CalculateEfficiencies, SecondLiquidPhasePresent
+  [WarmStart] bott=198.00 t/h | N=76 | ok=True | T1=88.0 T76=181.1 Tbot=181.1
+  [WarmStart] bott=206.00 t/h | N=76 | ok=True | T1=88.4 T76=159.3 Tbot=159.3
+  [WarmStart] bott=213.39 t/h | N=76 | ok=True | T1=85.5 T76=145.3 Tbot=145.3
+
+================ Test A: 79 Stages (+3 virtual bottom) (N=76) ================
+c0601_bott (Outlet) Temp = 145.32 C  (DCS TI06022=174.66 C, Err=-29.34 C)
+Tray | DCS Tag | DCS (C) | Sim (C) | Err (C)
+   1 | TI06010 |   84.59 |   85.48 |   +0.89
+   9 | TI06011 |   96.76 |   96.87 |   +0.11
+  18 | TI06012 |   94.98 |   99.08 |   +4.10
+  32 | TI06013 |  100.66 |  101.67 |   +1.01
+  45 | TI06014 |  105.65 |   92.16 |  -13.49
+  50 | TI06015 |  105.65 |  116.79 |  +11.14
+  55 | TI06016 |  113.06 |  119.40 |   +6.34
+  62 | TI06017 |  116.26 |  121.02 |   +4.76
+  76 | TI06019 |  131.24 |  145.32 |  +14.08
+--> RMSE_9trays (T76 vs 131.24 C)           = 8.07 C
+--> RMSE_all10  (9trays + c0601_bott 174.7) = 12.03 C
+Saved 79-stage test model to: C:\Users\Administrator\Desktop\芳烃抽提20260826_79stg_test.ksc
+
+>>> Testing C6 Feed Stage (50, 55)...
+  [FeedMove OK] TraySectionFeedObj, stage_arg=49 -> ok=True, dt=6.11s
+
+================ Test B: C6 Feed @ Stage 50 (N=76) ================
+c0601_bott (Outlet) Temp = 145.45 C  (DCS TI06022=174.66 C, Err=-29.21 C)
+Tray | DCS Tag | DCS (C) | Sim (C) | Err (C)
+   1 | TI06010 |   84.59 |   85.65 |   +1.06
+   9 | TI06011 |   96.76 |   97.18 |   +0.42
+  18 | TI06012 |   94.98 |   99.74 |   +4.76
+  32 | TI06013 |  100.66 |  104.02 |   +3.36
+  45 | TI06014 |  105.65 |  104.91 |   -0.74
+  50 | TI06015 |  105.65 |  102.35 |   -3.30
+  55 | TI06016 |  113.06 |  118.52 |   +5.46
+  62 | TI06017 |  116.26 |  120.98 |   +4.72
+  76 | TI06019 |  131.24 |  145.45 |  +14.21
+--> RMSE_9trays (T76 vs 131.24 C)           = 5.78 C
+--> RMSE_all10  (9trays + c0601_bott 174.7) = 10.74 C
+  [FeedMove OK] TraySectionFeedObj, stage_arg=54 -> ok=True, dt=56.70s
+
+================ Test B: C6 Feed @ Stage 55 (N=76) ================
+c0601_bott (Outlet) Temp = -32767.00 C  (DCS TI06022=174.66 C, Err=-32941.66 C)
+Tray | DCS Tag | DCS (C) | Sim (C) | Err (C)
+   1 | TI06010 |   84.59 |   86.20 |   +1.61
+   9 | TI06011 |   96.76 |   98.48 |   +1.72
+  18 | TI06012 |   94.98 |  102.69 |   +7.71
+  32 | TI06013 |  100.66 |  107.21 |   +6.55
+  45 | TI06014 |  105.65 |  102.67 |   -2.98
+  50 | TI06015 |  105.65 |   97.47 |   -8.18
+  55 | TI06016 |  113.06 |   95.90 |  -17.16
+  62 | TI06017 |  116.26 |  116.38 |   +0.12
+  76 | TI06019 |  131.24 |  145.90 |  +14.66
+--> RMSE_9trays (T76 vs 131.24 C)           = 8.77 C
+--> RMSE_all10  (9trays + c0601_bott 174.7) = 10417.07 C
+Saved full profiles JSON for plotting: C:\Users\Administrator\16_full_profiles.json
+
+=== 16_c0601_probe_and_79stage_test.py Completed ===

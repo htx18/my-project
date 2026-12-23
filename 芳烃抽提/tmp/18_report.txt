@@ -1,0 +1,58 @@
+=== 18_scan_virtual_stages_and_calib.py Started ===
+--- Stage 1: Scanning N = 76, 77, 78, 79 (C6 Feed @ 50) ---
+  N=76: T76=145.46 | Tbott=145.46 | RMSE9=5.68 C | RMSE10=10.69 C
+  N=77: T76=124.65, T77=145.47 | Tbott=145.46 | RMSE9=3.80 C | RMSE10=9.91 C
+  N=78: T76=123.55, T77=124.64, T78=145.49 | Tbott=145.49 | RMSE9=4.07 C | RMSE10=10.00 C
+  N=79: T76=123.27, T77=123.58, T78=124.66, T79=145.47 | Tbott=145.47 | RMSE9=4.13 C | RMSE10=10.03 C
+Saved stage scan JSON: C:\Users\Administrator\18_stage_scan.json
+
+--- Stage 2: Fast BIP Calibration (N=79, Feed=50, 40 trials) ---
+[01/40] TRY: A_sb=30.30 A_bs=305.85 A_sh=373.37 A_hs=562.47
+  -> RMSE10=10.03C (RMSE9=4.15C, T76=123.2C, Tbott=145.5C, Bz=0.11%, t=13.91s) | best10=10.03C
+[02/40] TRY: A_sb=32.84 A_bs=307.03 A_sh=292.79 A_hs=627.59
+  -> RMSE10=10.06C (RMSE9=4.11C, T76=123.1C, Tbott=145.3C, Bz=0.12%, t=2.36s) | best10=10.03C
+[03/40] TRY: A_sb=24.29 A_bs=247.37 A_sh=461.79 A_hs=604.86
+  -> RMSE10=9.23C (RMSE9=4.03C, T76=124.8C, Tbott=148.1C, Bz=0.02%, t=3.02s) | best10=9.23C
+[04/40] TRY: A_sb=30.50 A_bs=337.64 A_sh=343.64 A_hs=603.57
+  -> RMSE10=10.47C (RMSE9=4.21C, T76=122.4C, Tbott=144.1C, Bz=0.21%, t=2.70s) | best10=9.23C
+[05/40] TRY: A_sb=30.42 A_bs=241.01 A_sh=371.90 A_hs=682.84
+  -> RMSE10=9.27C (RMSE9=4.16C, T76=125.0C, Tbott=148.1C, Bz=0.03%, t=27.66s) | best10=9.23C
+[06/40] TRY: A_sb=35.81 A_bs=311.01 A_sh=398.22 A_hs=518.25
+  -> RMSE10=10.19C (RMSE9=4.23C, T76=123.0C, Tbott=145.1C, Bz=0.14%, t=2.95s) | best10=9.23C
+[07/40] TRY: A_sb=23.85 A_bs=341.47 A_sh=327.14 A_hs=540.78
+  -> RMSE10=10.51C (RMSE9=4.41C, T76=122.5C, Tbott=144.2C, Bz=0.20%, t=2.31s) | best10=9.23C
+[08/40] TRY: A_sb=37.66 A_bs=308.21 A_sh=298.11 A_hs=603.20
+  -> RMSE10=10.14C (RMSE9=4.13C, T76=123.0C, Tbott=145.1C, Bz=0.14%, t=2.69s) | best10=9.23C
+[09/40] TRY: A_sb=35.93 A_bs=241.02 A_sh=367.49 A_hs=430.59
+  -> RMSE10=9.35C (RMSE9=4.21C, T76=124.7C, Tbott=147.9C, Bz=0.03%, t=7.42s) | best10=9.23C
+[10/40] TRY: A_sb=37.43 A_bs=317.44 A_sh=400.60 A_hs=646.65
+  -> RMSE10=10.21C (RMSE9=3.95C, T76=122.8C, Tbott=144.6C, Bz=0.19%, t=6.22s) | best10=9.23C
+[11/40] TRY: A_sb=34.05 A_bs=268.37 A_sh=417.61 A_hs=427.89
+  -> [ABORT/DIVERGED] meta={'elapsed': 33.57819414138794, 'converged': False, 'timeout': False, 'T_bott': -32767.0}; restoring best BIPs...
+  -> RMSE10=999.00C (RMSE9=999.00C, T76=-1.0C, Tbott=-32767.0C, Bz=N/A, t=33.58s) | best10=9.23C
+[12/40] TRY: A_sb=31.69 A_bs=341.65 A_sh=296.29 A_hs=569.69
+  -> RMSE10=10.56C (RMSE9=4.21C, T76=122.4C, Tbott=143.8C, Bz=0.29%, t=4.63s) | best10=9.23C
+[13/40] TRY: A_sb=31.41 A_bs=374.01 A_sh=393.33 A_hs=614.81
+  -> RMSE10=11.12C (RMSE9=4.60C, T76=121.5C, Tbott=142.3C, Bz=0.34%, t=3.66s) | best10=9.23C
+[14/40] TRY: A_sb=28.74 A_bs=351.15 A_sh=323.97 A_hs=640.34
+  -> RMSE10=10.68C (RMSE9=4.37C, T76=122.1C, Tbott=143.5C, Bz=0.24%, t=3.33s) | best10=9.23C
+[15/40] TRY: A_sb=28.85 A_bs=272.66 A_sh=394.31 A_hs=557.61
+  -> RMSE10=9.63C (RMSE9=4.17C, T76=124.2C, Tbott=146.9C, Bz=0.06%, t=13.44s) | best10=9.23C
+[16/40] TRY: A_sb=25.23 A_bs=295.21 A_sh=383.33 A_hs=424.84
+  -> RMSE10=9.90C (RMSE9=4.29C, T76=123.6C, Tbott=146.1C, Bz=0.08%, t=4.09s) | best10=9.23C
+[17/40] TRY: A_sb=26.55 A_bs=361.55 A_sh=289.73 A_hs=465.01
+  -> RMSE10=11.02C (RMSE9=4.94C, T76=122.0C, Tbott=143.1C, Bz=0.29%, t=2.86s) | best10=9.23C
+[18/40] TRY: A_sb=23.69 A_bs=234.47 A_sh=386.69 A_hs=561.30
+  -> [ABORT/DIVERGED] meta={'elapsed': 38.37507462501526, 'converged': False, 'timeout': False, 'T_bott': -32767.0}; restoring best BIPs...
+  -> RMSE10=999.00C (RMSE9=999.00C, T76=-1.0C, Tbott=-32767.0C, Bz=N/A, t=38.38s) | best10=9.23C
+[19/40] TRY: A_sb=37.62 A_bs=267.57 A_sh=375.28 A_hs=618.98
+  -> RMSE10=9.67C (RMSE9=4.21C, T76=124.2C, Tbott=146.8C, Bz=0.07%, t=16.52s) | best10=9.23C
+[20/40] TRY: A_sb=35.77 A_bs=279.02 A_sh=281.21 A_hs=567.50
+  -> RMSE10=9.73C (RMSE9=4.08C, T76=123.7C, Tbott=146.4C, Bz=0.06%, t=23.75s) | best10=9.23C
+[21/40] TRY: A_sb=26.86 A_bs=273.27 A_sh=423.96 A_hs=541.82
+  -> RMSE10=9.58C (RMSE9=4.13C, T76=124.1C, Tbott=147.0C, Bz=0.04%, t=30.36s) | best10=9.23C
+[22/40] TRY: A_sb=24.29 A_bs=227.26 A_sh=485.38 A_hs=655.21
+  -> [ABORT/DIVERGED] meta={'elapsed': 39.34382510185242, 'converged': False, 'timeout': False, 'T_bott': -32767.0}; restoring best BIPs...
+  -> RMSE10=999.00C (RMSE9=999.00C, T76=-1.0C, Tbott=-32767.0C, Bz=N/A, t=39.34s) | best10=9.23C
+[23/40] TRY: A_sb=24.40 A_bs=218.47 A_sh=475.96 A_hs=639.12
+  -> [ABORT/DIVERGED] meta={'elapsed': 39.796842098236084, 'converged': False, 'timeout': False, 'T_bott': -32767.0}; restoring best BIPs...
