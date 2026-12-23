@@ -1,0 +1,981 @@
+===== STAGE 1 : FULL-DEPTH DAG PROBE  25-Nov-2026 17:45:08 =====
+model : Regenerator14.mph
+file  : Regenerator14.mph
+
+--- COMPONENTS ---
+ comp comp1    | meshes: mesh1
+ comp pmat2_pellet1_xdim | meshes: pmat2_pellet1_xdim
+ comp pmat2_fluid1_xdim | meshes: pmat2_fluid1_xdim
+
+--- PARAMETERS (46) ---
+Param rho_pe             = rho_b/(1-epsilon_b)                                  | Val: 933.333        | Density individual pellet
+Param epsilon_b          = 0.4[1]                                               | Val: 0.4            | Porosity of bed
+Param epsilon_pe         = 1-rho_pe/rho_skel                                    | Val: 0.760684       | Porosity of pellet
+Param r_pe               = 8.5e-4[m]                                            | Val: 0.00085        | 颗粒半径
+Param H_bed              = 1.41[m]                                              | Val: 1.41           | 单段床层高度
+Param R_in               = 0.25[m]                                              | Val: 0.25           | 中心管半径 (目测)
+Param R_out              = 0.55[m]                                              | Val: 0.55           | 外筛网半径 (目测)
+Param A_cross_s          = pi*(R_out^2 - R_in^2)                                | Val: 0.753982       | 固相流通截面积
+Param A_side             = 2*pi*R_out*H_bed                                     | Val: 4.87261        | 气相入口侧面积
+Param P_abs              = 0.59[MPa]                                            | Val: 590000         | 绝对压力 (表3-2 PI3003A: 0.49+0.1)
+Param rho_b              = 560[kg/m^3]                                          | Val: 560            | 催化剂堆积密度 (文本)
+Param M_cat              = 495.4[kg/h]                                          | Val: 0.137611       | 催化剂循环速率 (表3-2 11.19数据)
+Param Q_gas_std          = 7769[m^3/h]                                          | Val: 2.15806        | 一段进气标况流量 (FI3027 - FIC3035)
+Param Q_makeup_std       = 31.5[m^3/h]                                          | Val: 0.00875        | 二段补气标况流量 (表3-2 FIC3002)
+Param T_solid_in         = 452.6[degC]                                          | Val: 725.75         | 催化剂入口温度 (表3-2 TI3004)
+Param w_coke_in          = 0.0323                                               | Val: 0.0323         | 待生积碳量 3.68% (表3-2)
+Param T_gas_in1          = 471.3[degC]                                          | Val: 744.45         | 一段进气温度 (表3-2 TI3070)
+Param y_O2_in1           = 0.0060                                               | Val: 0.006          | 一段进气氧含量 0.60% (表3-2 AIC3001)
+Param c_C_0              = rho_b * w_coke_in / 0.012[kg/mol]                    | Val: 1507.33        | 焦炭浓度
+Param z_velocity         = -(M_cat) / (rho_b * A_cross_s)                       | Val: -0.000325915   | 催化剂流速
+Param Velocity_Inward    = (Q_gas_std * (1[atm]/P_abs) * ((T_gas_in1)/293.15[K])) / A_side | Val: 0.193157       | 一段进气速度
+Param c_O2_0             = (P_abs / (8.314[J/(mol*K)] * (T_gas_in1))) * y_O2_in1 | Val: 0.57195        | 一段进气浓度
+Param Velocity_Inward_2  = ((Q_gas_std + Q_makeup_std) * (1[atm]/P_abs) * (T_gas_in1/293.15[K])) / A_side | Val: 0.19394        | 二段进气速度
+Param T_bed1_F_exp       = 447.9[degC]                                          | Val: 721.05         | 一段床层温度 (上部/预热区) - TI3005F
+Param T_bed1_D_exp       = 509.4[degC]                                          | Val: 782.55         | 一段床层温度 (峰值/燃烧区) - TI3005D
+Param T_bed1_E_exp       = 508.9[degC]                                          | Val: 782.05         | 一段床层温度 (峰值/燃烧区) - TI3005E
+Param T_bed1_B_exp       = 482.0[degC]                                          | Val: 755.15         | 一段床层温度 (下部) - TI3005B
+Param T_bed1_C_exp       = 475.4[degC]                                          | Val: 748.55         | 一段床层温度 (下部) - TI3005C
+Param T_bed1_G_exp       = 452.2[degC]                                          | Val: 725.35         | 一段床层温度 (上部/预热区) - TI3005G
+Param T_exp_Top          = 450[degC]                                            | Val: 723.15         | "上部温度目标 (TI3005 F/G 均值)"
+Param T_exp_Peak         = 509[degC]                                            | Val: 782.15         | "峰值温度目标 (TI3005 D/E 均值)"
+Param T_exp_Bot          = 479[degC]                                            | Val: 752.15         | "下部温度目标 (TI3005 B/C 均值)"
+Param T_out1_exp         = 476.8[degC]                                          | Val: 749.95         | 一段烧焦气出口温度 (TI3005)
+Param T_out2_exp         = 477.3[degC]                                          | Val: 750.45         | 二段烧焦气出口温度 (TI3050)
+Param T_bed2_Top_exp     = 468.3[degC]                                          | Val: 741.45         | 二段烧焦区上部温度 (TI3006)
+Param y_O2_out2_exp      = 0.0032                                               | Val: 0.0032         | 二段出口氧摩尔分数 0.32% (AIC3003)
+Param c_O2_out2_exp      = (P_abs / (8.314[J/(mol*K)] * (T_out2_exp))) * y_O2_out2_exp | Val: 0.302601       | 二段出口氧浓度目标值 (mol/m^3)
+Param DP_bed_exp         = 1210[Pa]                                             | Val: 1210           | "烧焦段压差 1.21kPa (PDIC3006-DCS图1)"
+Param rho_skel           = 3900[kg/m^3]                                         | Val: 3900           | "氧化铝骨架真密度"
+Param alpha_h_gs         = 3850[W/m^3/K]                                        | Val: 3850           | 
+Param alpha_reaction     = 11.18e-3[m^3/(mol*s)]                                | Val: 0.01118        | 
+Param E_a                = -130000[J/mol]                                       | Val: -130000        | 
+Param Ra1                = 0.25[m]                                              | Val: 0.25           | 
+Param Ra2                = 0.55[m]                                              | Val: 0.55           | 
+Param Ra3                = 0.65[m]                                              | Val: 0.65           | 
+Param H1                 = 1.41[m]                                              | Val: 1.41           | 
+
+--- VARIABLES ---
+ Variable group var1 (dim , sel [])
+   Var T0               = 709[K]
+   Var rA               = alpha_reaction * exp((E_a / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * max(1e-5,c_O2 * c_C/1[mol^2/m^6])^0.5 * 1[mol^2/m^6] * flc2hs(c_O2, 0.01)
+   Var rA3              = 777.8[mol*kg/(m^3*min)] * 0.0402[1/min] * exp((-166135[J/mol] / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * (P_O2_bar^0.8128) * (mass_frac_C^0.61) * flc2hs(c_O2, 0.01[mol/m^3])
+   Var P_O2_bar         = max(c_O2 * 8.314[J/(mol*K)] * T / 1e5[Pa], 1e-5)
+   Var mass_frac_C      = max((c_C * 0.012[kg/mol]) / 560[kg/m^3], 1e-6)
+   Var rA4              = 5e-4[m^3/(mol*s)] * exp((-130000[J/mol] / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * c_O2 * c_C * flc2hs(c_O2, 0.01[mol/m^3])
+
+--- GEOMETRY SEQUENCE ---
+ length unit: m
+ GeomFeat r1       | Type: Rectangle      | Active: 1
+      .base                   = corner
+      .lx                     = Ra2-Ra1
+      .ly                     = H1
+      .pos                    = [0.25;0]
+      .rot                    = 0
+      .size                   = [0.3;1.41]
+      .type                   = solid
+      .x                      = Ra1
+      .y                      = 0
+ GeomFeat r2       | Type: Rectangle      | Active: 1
+      .base                   = corner
+      .lx                     = Ra2-Ra1
+      .ly                     = H1
+      .pos                    = [0.25;-2.21]
+      .rot                    = 0
+      .size                   = [0.3;1.41]
+      .type                   = solid
+      .x                      = Ra1
+      .y                      = -0.8-H1
+ GeomFeat r3       | Type: Rectangle      | Active: 1
+      .base                   = corner
+      .lx                     = Ra3
+      .ly                     = H1*2+0.8
+      .pos                    = [0;-2.21]
+      .rot                    = 0
+      .size                   = [0.65;3.62]
+      .type                   = solid
+      .x                      = 0
+      .y                      = -0.8-H1
+ GeomFeat ls1      | Type: LineSegment    | Active: 1
+      .coord1                 = [0;-0.8]
+      .coord1constr           = off, off
+      .coord2                 = [0.25;-0.8]
+      .coord2constr           = off, off
+      .cumselkey              = 0
+      .specify1               = coord
+      .specify2               = coord
+      .vertex1                = 几何 geom1: 尺寸 0: 没有对象
+      .vertex2                = 几何 geom1: 尺寸 0: 没有对象
+ GeomFeat ls2      | Type: LineSegment    | Active: 1
+      .coord1                 = [0.55;0]
+      .coord1constr           = off, off
+      .coord2                 = [0.65;0]
+      .coord2constr           = off, off
+      .cumselkey              = 0
+      .specify1               = coord
+      .specify2               = coord
+      .vertex1                = 几何 geom1: 尺寸 0: 没有对象
+      .vertex2                = 几何 geom1: 尺寸 0: 没有对象
+ GeomFeat fin      | Type: Finalize       | Active: 1
+      .absrepairtol           = 2.2E-6
+      .action                 = union
+      .createpairs            = on
+      .designbool             = off
+      .geomrep                = comsol
+      .imprint                = off
+      .pairtype               = identity
+      .repairtol              = 1.0E-6
+      .repairtoltype          = auto
+      .splitpairs             = off
+ entity counts: nDomains=5 nBoundaries=18 nEdges=18
+
+--- DOMAIN BOUNDING BOXES ---
+Domain  1: r in [0.0000, 0.2500], z in [-2.2100, -0.8000]
+Domain  2: r in [0.0000, 0.6500], z in [-2.2100, 1.4100]
+Domain  3: r in [0.2500, 0.5500], z in [-2.2100, -0.8000]
+Domain  4: r in [0.2500, 0.5500], z in [0.0000, 1.4100]
+Domain  5: r in [0.5500, 0.6500], z in [0.0000, 1.4100]
+
+--- BOUNDARY BOUNDING BOXES ---
+Boundary  1: r in [0.0000, 0.0000], z in [-2.2100, -0.8000] | length = 1.4100
+Boundary  2: r in [0.0000, 0.2500], z in [-2.2100, -2.2100] | length = 0.2500
+Boundary  3: r in [0.0000, 0.0000], z in [-0.8000, 1.4100] | length = 2.2100
+Boundary  4: r in [0.0000, 0.2500], z in [-0.8000, -0.8000] | length = 0.2500
+Boundary  5: r in [0.0000, 0.2500], z in [1.4100, 1.4100] | length = 0.2500
+Boundary  6: r in [0.2500, 0.2500], z in [-2.2100, -0.8000] | length = 1.4100
+Boundary  7: r in [0.2500, 0.5500], z in [-2.2100, -2.2100] | length = 0.3000
+Boundary  8: r in [0.2500, 0.5500], z in [-0.8000, -0.8000] | length = 0.3000
+Boundary  9: r in [0.2500, 0.2500], z in [0.0000, 1.4100] | length = 1.4100
+Boundary 10: r in [0.2500, 0.5500], z in [0.0000, 0.0000] | length = 0.3000
+Boundary 11: r in [0.2500, 0.5500], z in [1.4100, 1.4100] | length = 0.3000
+Boundary 12: r in [0.5500, 0.5500], z in [-2.2100, -0.8000] | length = 1.4100
+Boundary 13: r in [0.5500, 0.6500], z in [-2.2100, -2.2100] | length = 0.1000
+Boundary 14: r in [0.5500, 0.5500], z in [0.0000, 1.4100] | length = 1.4100
+Boundary 15: r in [0.5500, 0.6500], z in [0.0000, 0.0000] | length = 0.1000
+Boundary 16: r in [0.5500, 0.6500], z in [1.4100, 1.4100] | length = 0.1000
+Boundary 17: r in [0.6500, 0.6500], z in [-2.2100, 0.0000] | length = 2.2100
+Boundary 18: r in [0.6500, 0.6500], z in [0.0000, 1.4100] | length = 1.4100
+
+--- COUPLING OPERATORS (60) ---
+Cpl intop1                 | Type: Integration          | Active: 1 | Dim: 1 | Sel: [9] | op: 
+Cpl aveop1                 | Type: Average              | Active: 1 | Dim: 1 | Sel: [12] | op: 
+Cpl aveop2                 | Type: Average              | Active: 1 | Dim: 1 | Sel: [9] | op: 
+Cpl bndsim1                | Type: BoundarySimilarity   | Active: 1 | Dim: 1 | Sel: [12] | op: 
+Cpl bndsim2                | Type: BoundarySimilarity   | Active: 1 | Dim: 1 | Sel: [9] | op: 
+Cpl builder_integrate1     | Type: Integration          | Active: 1 | Dim: 1 | Sel: [6] | op: 
+Cpl builder_integrate2     | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_average1       | Type: Average              | Active: 1 | Dim: 1 | Sel: [12] | op: 
+Cpl builder_integrate3     | Type: Integration          | Active: 1 | Dim: 1 | Sel: [9] | op: 
+Cpl builder_integrate4     | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_average2       | Type: Average              | Active: 1 | Dim: 1 | Sel: [14] | op: 
+Cpl builder_integrate5     | Type: Integration          | Active: 1 | Dim: 1 | Sel: [14] | op: 
+Cpl builder_integrate6     | Type: Integration          | Active: 1 | Dim: 1 | Sel: [12] | op: 
+Cpl builder_integrate7     | Type: Integration          | Active: 1 | Dim: 1 | Sel: [6  9] | op: 
+Cpl builder_integrate8     | Type: Integration          | Active: 1 | Dim: 1 | Sel: [11] | op: 
+Cpl builder_integrate9     | Type: Integration          | Active: 1 | Dim: 1 | Sel: [7] | op: 
+Cpl src_avg_pc11           | Type: Average              | Active: 1 | Dim: 1 | Sel: [8] | op: 
+Cpl dst_avg_pc11           | Type: Average              | Active: 1 | Dim: 1 | Sel: [10] | op: 
+Cpl src2dst_pc11           | Type: BoundarySimilarity   | Active: 1 | Dim: 1 | Sel: [8] | op: 
+Cpl dst2src_pc11           | Type: BoundarySimilarity   | Active: 1 | Dim: 1 | Sel: [10] | op: 
+Cpl builder_integrate10    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [6   7   8   9  10  11  12  14] | op: 
+Cpl builder_integrate11    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate12    | Type: Integration          | Active: 1 | Dim: 2 | Sel: [3  4] | op: 
+Cpl builder_integrate13    | Type: Integration          | Active: 1 | Dim: 0 | Sel: [] | op: 
+Cpl builder_integrate14    | Type: Integration          | Active: 1 | Dim: 0 | Sel: [4   5   6   7   8   9  10  11] | op: 
+Cpl builder_integrate15    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate16    | Type: Integration          | Active: 1 | Dim: 0 | Sel: [] | op: 
+Cpl builder_integrate17    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate18    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate19    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate20    | Type: Integration          | Active: 1 | Dim: 2 | Sel: [3  4] | op: 
+Cpl builder_integrate21    | Type: Integration          | Active: 1 | Dim: 0 | Sel: [] | op: 
+Cpl builder_integrate22    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [6   7   8   9  10  11  12  14] | op: 
+Cpl builder_integrate23    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate24    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [6   7   8   9  10  11  12  14] | op: 
+Cpl builder_integrate25    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [7  11] | op: 
+Cpl builder_integrate26    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate27    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [7  11] | op: 
+Cpl builder_integrate28    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [14] | op: 
+Cpl builder_integrate29    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate30    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [14] | op: 
+Cpl builder_integrate31    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [12] | op: 
+Cpl builder_integrate32    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate33    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [12] | op: 
+Cpl builder_integrate34    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [6  9] | op: 
+Cpl builder_integrate35    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate36    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [6  9] | op: 
+Cpl builder_integrate37    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [6   7   9  12  14] | op: 
+Cpl builder_integrate38    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate39    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [6   7   9  12  14] | op: 
+Cpl builder_integrate40    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [11] | op: 
+Cpl builder_integrate41    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate42    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [11] | op: 
+Cpl builder_integrate43    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [8  10] | op: 
+Cpl builder_integrate44    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [] | op: 
+Cpl builder_integrate45    | Type: Integration          | Active: 1 | Dim: 1 | Sel: [8  10] | op: 
+Cpl src_avg_pc12           | Type: Average              | Active: 1 | Dim: 1 | Sel: [8] | op: 
+Cpl dst_avg_pc12           | Type: Average              | Active: 1 | Dim: 1 | Sel: [10] | op: 
+Cpl src2dst_pc12           | Type: BoundarySimilarity   | Active: 1 | Dim: 1 | Sel: [8] | op: 
+Cpl dst2src_pc12           | Type: BoundarySimilarity   | Active: 1 | Dim: 1 | Sel: [10] | op: 
+
+--- MATERIALS ---
+Material mat1 | label: Nitrogen [gas] | active: 1 | sel(2D): [1  2  5]
+   group [def]
+      (group list unavailable: 未定义与 'com.comsol.clientapi.impl.MaterialModelClient' 类型的输入参数相对应的函数 'varnames'。)
+Material pmat2 | label: Porous Material 1 | active: 1 | sel(2D): [3  4]
+   group [def]
+      (group list unavailable: 未定义与 'com.comsol.clientapi.impl.MaterialModelClient' 类型的输入参数相对应的函数 'varnames'。)
+   group [poro]
+      (group list unavailable: 未定义与 'com.comsol.clientapi.impl.MaterialModelClient' 类型的输入参数相对应的函数 'varnames'。)
+
+--- PHYSICS TREE ---
+Physics dl [达西定律] | domains: [3  4]
+  Feat porous1    | Type: PorousMedium           | Active: 1 | Dim: 2 | Sel: [3  4] | 多孔介质 1
+       .Sp                       = 0
+       .StudyStep                = std1/stat
+       .coordinateSystem         = GlobalSystem
+       .flowModelType            = darcian
+       .fluidType                = gasLiquid
+       .matList                  = dommat
+       .permeabilityModelType    = permeability
+       .storageModelType         = fromrhoeps
+     Feat fluid1     | Type: FluidPorousMedium      | Active: 1 | Dim: 2 | Sel: [3  4] | 流体 1
+          .Mn                       = 0
+          .Mn_mat                   = from_mat
+          .Rs                       = 0
+          .Rs_mat                   = from_mat
+          .StudyStep                = std1/stat
+          .chif                     = 4e-10
+          .chif_mat                 = from_mat
+          .editModelInputs          = 0
+          .fluid                    = dommat
+          .fluidType                = gasLiquid
+          .gasConstantType          = specificGC
+          .mu                       = 1e-3[Pa*s]
+          .mu_mat                   = from_mat
+          .rho                      = 1000[kg/m^3]
+          .rho_mat                  = from_mat
+     Feat pm1        | Type: PorousMatrixPorousMedium | Active: 1 | Dim: 2 | Sel: [3  4] | 多孔基体 1
+          .Cm                       = 0
+          .K                        = 2.94e-4[m/s]
+          .Ks                       = 2.94e-4[m/s]
+          .Se                       = 0
+          .StudyStep                = std1/stat
+          .alpha                    = 1[1/m]
+          .bk                       = 1e3[Pa]
+          .cf                       = 0.55
+          .chip                     = 1e-4[1/Pa]
+          .dp                       = 0.5[mm]
+          .editModelInputs          = 0
+          .epsilon                  = 0
+          .epsilon_mat              = from_mat
+          .kappa                    = 1e-12[m^2]
+          .kappa_inf                = 1e-12[m^2]
+          .kappa_inf_mat            = from_mat
+          .kappa_mat                = from_mat
+          .kappa_r                  = 1
+          .kappas                   = 1e-12[m^2]
+          .kappas_mat               = from_mat
+          .l                        = 0.5
+          .n                        = 2
+          .permeabilityModelType    = permeability
+          .retentionModel           = vanGenuchten
+          .theta_l                  = dl.porous.pm.epsilon
+          .theta_r                  = 0
+  Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: [] | 轴对称 1
+       .StudyStep                = std1/stat
+  Feat nf1        | Type: NoFlow                 | Active: 1 | Dim: 1 | Sel: [7   8  10  11] | 无流动 1
+       .StudyStep                = std1/stat
+  Feat gr1        | Type: Gravity                | Active: 0 | Dim:  | Sel: [] | 重力 1
+       .D                        = z
+       .GravitySource            = FromInterface
+       .GravityType              = Acceleration
+       .StudyStep                = std1/stat
+       .coordinateSystem         = GlobalSystem
+       .g                        = g_const
+       .gvect                    = 0, 0, -g_const
+       .rref                     = 0, 0, 0
+       .useRref                  = 0
+  Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [3  4] | 初始值 1
+       .H                        = 0
+       .Hp                       = 0
+       .InitType                 = p
+       .StudyStep                = std1/stat
+       .p                        = P_abs
+  Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: [] | 连续性 1
+       .StudyStep                = std1/stat
+       .pairDisconnect           = 0
+       .pairs                    = [empty StringArray]
+  Feat out1       | Type: Outlet                 | Active: 1 | Dim: 1 | Sel: [6] | 出口 1
+       .BoundaryCondition        = Pressure
+       .Q_D                      = 0
+       .StudyStep                = std1/stat
+       .U0out                    = 0
+       .p0                       = P_abs
+  Feat inl2       | Type: Inlet                  | Active: 1 | Dim: 1 | Sel: [12] | 入口 2
+       .BoundaryCondition        = Velocity
+       .M0                       = 0
+       .MassFlowType             = MassFlowRate
+       .N0                       = 0
+       .N0_src                   = userdef
+       .StudyStep                = std1/stat
+       .U0                       = Velocity_Inward_2-Velocity_Inward
+       .p0                       = 0
+       .p0init                   = 0
+  Feat out2       | Type: Outlet                 | Active: 1 | Dim: 1 | Sel: [9] | 出口 2
+       .BoundaryCondition        = Pressure
+       .Q_D                      = 0
+       .StudyStep                = std1/stat
+       .U0out                    = 0
+       .p0                       = bndsim1(p)
+  Feat inl1       | Type: Inlet                  | Active: 1 | Dim: 1 | Sel: [14] | 入口 1
+       .BoundaryCondition        = Velocity
+       .M0                       = 0
+       .MassFlowType             = MassFlowRate
+       .N0                       = 0
+       .N0_src                   = userdef
+       .StudyStep                = std1/stat
+       .U0                       = Velocity_Inward
+       .p0                       = 0
+       .p0init                   = 0
+Physics tds [气相传递] | domains: [3  4]
+  Feat cdm1       | Type: ConvectionDiffusionMigration | Active: 1 | Dim: 2 | Sel: [3  4] | 传递属性 1
+       .DH                       = 9.3e-9[m^2/s]
+       .DH_mat                   = userdef
+       .DOH                      = 5.3e-9[m^2/s]
+       .DOH_mat                  = userdef
+       .D_c_O2                   = 1e-5[m^2/s]
+       .D_c_O2_mat               = userdef
+       .Dchem_c_O2               = 1e-9[m^2/s]
+       .Dchem_c_O2_src           = userdef
+       .DiffusionCoefficientSource = mat
+       .DiffusionMaterialList    = none
+       .MobilityModel            = NernstEinstein
+       .StudyStep                = std1/stat
+       .V                        = 0
+       .V_src                    = userdef
+       .coordinateSystem         = GlobalSystem
+       .editModelInputs          = 0
+       .u                        = 0, 0, 0
+       .u_src                    = root.comp1.dl.u
+       .um                       = 1e-13[s*mol/kg]
+       .umH                      = 1e-13[s*mol/kg]
+       .umOH                     = 1e-13[s*mol/kg]
+       .z                        = 0
+  Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: [] | 轴对称 1
+       .StudyStep                = std1/stat
+  Feat nflx1      | Type: NoFlux                 | Active: 1 | Dim: 1 | Sel: [7   8  10  11] | 无通量 1
+       .IncludeConvection        = 0
+       .StudyStep                = std1/stat
+  Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [3  4] | 初始值 1
+       .StudyStep                = std1/stat
+       .initc                    = 0.
+  Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: [] | 连续性 1
+       .StudyStep                = std1/stat
+       .pairDisconnect           = 0
+       .pairs                    = [empty StringArray]
+  Feat in1        | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [14] | 流入 1
+       .BoundaryConditionType    = ConcentrationConstraint
+       .StudyStep                = std1/stat
+       .c0                       = c_O2_0
+  Feat in2        | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [12] | 流入 2
+       .BoundaryConditionType    = ConcentrationConstraint
+       .StudyStep                = std1/stat
+       .c0                       = aveop2(c_O2)+0.21*Q_makeup_std/Q_gas_std*P_abs/R_const/aveop2(T)
+  Feat out1       | Type: Outflow                | Active: 1 | Dim: 1 | Sel: [6  9] | 流出 1
+       .StudyStep                = std1/stat
+  Feat reac1      | Type: Reactions              | Active: 1 | Dim: 2 | Sel: [3  4] | 反应 1
+       .RH                       = 0
+       .RH_src                   = userdef
+       .ROH                      = 0
+       .ROH_src                  = userdef
+       .R_c_O2                   = -rA
+       .R_c_O2_src               = userdef
+       .ReactingVolumeType       = TotalVolume
+       .StudyStep                = std1/stat
+  Feat pc1        | Type: PeriodicCondition      | Active: 0 | Dim: 1 | Sel: [9  12] | 周期性条件 1
+       .StudyStep                = std1/stat
+       .TransformationMethod     = automatic
+       .meshSimilarity           = def
+Physics tds2 [固相传递] | domains: [3  4]
+  Feat cdm1       | Type: ConvectionDiffusionMigration | Active: 1 | Dim: 2 | Sel: [3  4] | 传递属性 1
+       .DH                       = 9.3e-9[m^2/s]
+       .DH_mat                   = userdef
+       .DOH                      = 5.3e-9[m^2/s]
+       .DOH_mat                  = userdef
+       .D_c_C                    = 1e-15[m^2/s]
+       .D_c_C_mat                = userdef
+       .Dchem_c_C                = 1e-9[m^2/s]
+       .Dchem_c_C_src            = userdef
+       .DiffusionCoefficientSource = mat
+       .DiffusionMaterialList    = none
+       .MobilityModel            = NernstEinstein
+       .StudyStep                = std1/stat
+       .V                        = 0
+       .V_src                    = userdef
+       .coordinateSystem         = GlobalSystem
+       .editModelInputs          = 0
+       .u                        = 0, 0, z_velocity
+       .u_src                    = userdef
+       .um                       = 1e-13[s*mol/kg]
+       .umH                      = 1e-13[s*mol/kg]
+       .umOH                     = 1e-13[s*mol/kg]
+       .z                        = 0
+  Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: [] | 轴对称 1
+       .StudyStep                = std1/stat
+  Feat nflx1      | Type: NoFlux                 | Active: 1 | Dim: 1 | Sel: [6   9  12  14] | 无通量 1
+       .IncludeConvection        = 0
+       .StudyStep                = std1/stat
+  Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [3  4] | 初始值 1
+       .StudyStep                = std1/stat
+       .initc                    = c_C_0
+  Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: [] | 连续性 1
+       .StudyStep                = std1/stat
+       .pairDisconnect           = 0
+       .pairs                    = [empty StringArray]
+  Feat in1        | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [11] | 流入 1
+       .BoundaryConditionType    = ConcentrationConstraint
+       .StudyStep                = std1/stat
+       .c0                       = c_C_0
+  Feat out1       | Type: Outflow                | Active: 1 | Dim: 1 | Sel: [7] | 流出 1
+       .StudyStep                = std1/stat
+  Feat reac1      | Type: Reactions              | Active: 1 | Dim: 2 | Sel: [3  4] | 反应 1
+       .RH                       = 0
+       .RH_src                   = userdef
+       .ROH                      = 0
+       .ROH_src                  = userdef
+       .R_c_C                    = -rA
+       .R_c_C_src                = userdef
+       .ReactingVolumeType       = TotalVolume
+       .StudyStep                = std1/stat
+  Feat pc1        | Type: PeriodicCondition      | Active: 1 | Dim: 1 | Sel: [8  10] | 周期性条件 1
+       .StudyStep                = std1/stat
+       .TransformationMethod     = automatic
+       .meshSimilarity           = def
+Physics ht [多孔介质传热] | domains: [3  4]
+  Feat porous1    | Type: PorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Sel: [3  4] | 多孔介质 1
+       .EffectiveConductivity    = PlaneLayersParallelToHeatFlow
+       .PorousMediumType         = LocalThermalNonequilibrium
+       .StudyStep                = std1/stat
+       .a_sf                     = 0
+       .coeffType                = UserDefined
+       .coordinateSystem         = GlobalSystem
+       .crosswind                = 0
+       .d_p                      = r_pe*2
+       .dfltopaque               = 1
+       .h_sf                     = 0
+       .isMoistPorousMedium      = 0
+       .k_eqt                    = 0
+       .k_eqt_mat                = from_mat
+       .matList                  = dommat
+       .mu                       = 0
+       .mu_mat                   = from_mat
+       .porousMediumHasImmobileFluids = 0
+       .porousMediumHasImmobileFluids_src = userdef
+       .q_sf                     = alpha_h_gs
+       .streamline               = 0
+     Feat fluid1     | Type: FluidPorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Sel: [3  4] | 流体 1
+          .Cp                       = 0
+          .CpOrGammaOption          = Cp
+          .CpOrGammaOptionNITF      = gasliquid
+          .Cp_from_mat              = 0
+          .Cp_from_mat_mat          = from_mat
+          .Cp_mat                   = from_mat
+          .Fluid_material           = dommat
+          .InputType                = moistureContent
+          .Mn                       = 0
+          .Mn_mat                   = from_mat
+          .Qm                       = 0
+          .Qm_src                   = userdef
+          .Rs                       = 0
+          .Rs_from_mat              = 0
+          .Rs_from_mat_mat          = from_mat
+          .Rs_mat                   = from_mat
+          .StudyStep                = std1/stat
+          .T_cond                   = 293.15[K]
+          .T_cond_match             = 293.15[K]
+          .T_cond_match_src         = userdef
+          .T_cond_src               = userdef
+          .cpDumb                   = from_mat
+          .cref                     = 0
+          .cref_src                 = userdef
+          .crosswind                = 0
+          .densityFromNonisothermalFlow = 0
+          .densityFromNonisothermalFlow_src = userdef
+          .editModelInputs          = 0
+          .fluid                    = dommat
+          .fluidType                = gasLiquid
+          .fromNonIsothermalMixtureFlow = 0
+          .fromNonIsothermalMixtureFlow_src = userdef
+          .gammaDumb                = auto
+          .gamma_IG                 = 1
+          .gamma_IG_mat             = from_mat
+          .gamma_not_IG             = 1
+          .gamma_not_IG_mat         = auto
+          .gasConstantType          = specificGC
+          .hasPhaseChange           = 0
+          .isLTNE                   = 1
+          .k                        = 0
+          .k_mat                    = from_mat
+          .mu                       = 0
+          .mu_f                     = 0
+          .mu_f_mat                 = from_mat
+          .mu_mat                   = from_mat
+          .omega_moist              = 0
+          .omega_moist_src          = userdef
+          .p_cond                   = 1[atm]
+          .p_cond_match             = 1[atm]
+          .p_cond_match_src         = userdef
+          .p_cond_src               = userdef
+          .packedBedConvectiveHeatFlux = 0
+          .packedBedConvectiveHeatFlux_src = userdef
+          .phi_cond                 = 0
+          .phi_cond_match           = 0
+          .phi_cond_match_src       = userdef
+          .phi_cond_src             = userdef
+          .pref                     = 1[atm]
+          .pref_src                 = userdef
+          .rho                      = 0
+          .rhoDumb                  = from_mat
+          .rho_from_mat             = 0
+          .rho_from_mat_mat         = from_mat
+          .rho_mat                  = from_mat
+          .specificHeatFormulation  = cp
+          .streamline               = 0
+          .u                        = 0, 0, 0
+          .u_prime                  = 0, 0, 0
+          .u_prime_src              = userdef
+          .u_src                    = root.comp1.dl.u
+          .ug                       = 0, 0, 0
+          .ug_src                   = userdef
+          .xvap                     = 0
+          .xvap_src                 = userdef
+        Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [3  4] | 初始值 1
+             .StudyStep                = std1/stat
+             .Tinit                    = T0
+             .Tinit_resistive          = 293.15[K]
+             .Tinit_resistive_src      = userdef
+             .Tinit_src                = userdef
+        Feat ins1       | Type: ThermalInsulation      | Active: 1 | Dim: 1 | Sel: [7  11] | 热绝缘 1
+             .StudyStep                = std1/stat
+        Feat cont1      | Type: ContinuityLTNE         | Active: 1 | Dim: 1 | Sel: [] | 连续性 1
+             .StudyStep                = std1/stat
+        Feat ifl1       | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [14] | 流入 1
+             .StudyStep                = std1/stat
+             .Tustr                    = T_gas_in1
+             .Tustr_src                = userdef
+             .pustr                    = 1[atm]
+             .pustr_src                = userdef
+             .specifyUpstreamAbsolutePressure = 0
+        Feat ifl2       | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [12] | 流入 2
+             .StudyStep                = std1/stat
+             .Tustr                    = T_bed2_Top_exp
+             .Tustr_src                = userdef
+             .pustr                    = 1[atm]
+             .pustr_src                = userdef
+             .specifyUpstreamAbsolutePressure = 0
+        Feat ofl1       | Type: ConvectiveOutflow      | Active: 1 | Dim: 1 | Sel: [6  9] | 流出 1
+             .StudyStep                = std1/stat
+     Feat pm1        | Type: PorousMatrixPorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Sel: [3  4] | 多孔基体 1
+          .Cp_b                     = 0
+          .Cp_b_mat                 = from_mat
+          .Cp_in                    = 0
+          .Cp_in_mat                = from_mat
+          .Cp_sp                    = 0
+          .Cp_sp_mat                = from_mat
+          .StudyStep                = std1/stat
+          .crosswind                = 0
+          .editModelInputs          = 0
+          .hasPhaseChange           = 0
+          .isLTNE                   = 1
+          .k_b                      = 0
+          .k_b_mat                  = from_mat
+          .k_in                     = 0
+          .k_in_mat                 = from_mat
+          .k_sp                     = 0
+          .k_sp_mat                 = from_mat
+          .poro                     = 0
+          .poro_mat                 = from_mat
+          .porousMatrixPropertiesType = dryBulkProperties
+          .porousMediumHasImmobileFluids = 0
+          .porousMediumHasImmobileFluids_src = userdef
+          .pref                     = 1[atm]
+          .pref_src                 = userdef
+          .rho_b                    = 0
+          .rho_b_mat                = from_mat
+          .rho_sp                   = 0
+          .rho_sp_mat               = from_mat
+          .solid                    = dommat
+          .streamline               = 0
+        Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [3  4] | 初始值 1
+             .StudyStep                = std1/stat
+             .Tinit                    = T0
+             .Tinit_resistive          = 293.15[K]
+             .Tinit_resistive_src      = userdef
+             .Tinit_src                = userdef
+        Feat ins1       | Type: ThermalInsulation      | Active: 1 | Dim: 1 | Sel: [6   7   9  12  14] | 热绝缘 1
+             .StudyStep                = std1/stat
+        Feat hs1        | Type: HeatSource             | Active: 1 | Dim: 2 | Sel: [3  4] | 热源 1
+             .P0                       = 0
+             .Q0                       = rA * 393500 [J/mol]
+             .Q0_src                   = userdef
+             .StudyStep                = std1/stat
+             .harmonicPerturbation     = 0
+             .heatSourceType           = GeneralSource
+             .loadGroup                = default
+             .materialType             = solid
+             .qs                       = 0
+        Feat temp1      | Type: TemperatureBoundary    | Active: 1 | Dim: 1 | Sel: [11] | 温度 1
+             .ConstraintSettingsType   = ClassicConstraints
+             .StudyStep                = std1/stat
+             .T0                       = T_solid_in
+             .T0_src                   = userdef
+             .constraintGroup          = default
+     Feat pts1       | Type: PelletsPorousMediumHeatTransferModel | Active: 0 | Dim: 2 | Sel: [3  4] | 颗粒 1
+          .Cp_pe                    = 0
+          .Cp_pe_mat                = from_mat
+          .StudyStep                = std1/stat
+          .editModelInputs          = 0
+          .k_pe                     = 0
+          .k_pe_mat                 = from_mat
+          .pellet                   = dommat
+          .poro                     = 0
+          .poro_mat                 = from_mat
+          .poro_pe                  = 0
+          .poro_pe_mat              = from_mat
+          .pref                     = 1[atm]
+          .pref_src                 = userdef
+          .rho_pe                   = 0
+          .rho_pe_mat               = from_mat
+        Feat init1      | Type: init                   | Active: 0 | Dim: 2 | Sel: [3  4] | 初始值 1
+             .StudyStep                = std1/stat
+             .Tinit                    = 293.15[K]
+             .Tinit_resistive          = 293.15[K]
+             .Tinit_resistive_src      = userdef
+             .Tinit_src                = userdef
+             .subpellet                = dommat
+     Feat pfi1       | Type: PelletFluidInterfacePorousMediumHeatTransferModel | Active: 0 | Dim: 2 | Sel: [3  4] | 颗粒-流体界面 1
+          .As                       = 0
+          .StudyStep                = std1/stat
+          .couplingCondition        = ContinuousTemperature
+          .h_pef                    = 0
+          .hpefSel                  = Automatic
+          .pellet                   = dommat
+          .sbedSel                  = Automatic
+  Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [] | 初始值 1
+       .StudyStep                = std1/stat
+       .Tinit                    = T0
+       .Tinit_resistive          = 293.15[K]
+       .Tinit_resistive_src      = userdef
+       .Tinit_src                = userdef
+  Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: [] | 轴对称 1
+       .StudyStep                = std1/stat
+  Feat ins1       | Type: ThermalInsulation      | Active: 1 | Dim: 1 | Sel: [] | 热绝缘 1
+       .StudyStep                = std1/stat
+  Feat idi1       | Type: IsothermalDomainInterface | Active: 0 | Dim: 1 | Sel: [] | 等温域界面 1
+       .BenzeneSurfaceType       = Chromium
+       .BoilingFluidType         = Water
+       .ConvectiveHeatFluxChoice = HeatTransferCoefficient
+       .CpMat                    = 0
+       .CpMat_mat                = from_mat
+       .CplMat                   = 0
+       .CplMat_mat               = from_mat
+       .Csf                      = 1
+       .D                        = 0
+       .Dcyl                     = 0
+       .Dsph                     = 0
+       .Dvcyl                    = 0
+       .EthanolSurfaceType       = Copper (oxidized)
+       .ExtForcedConvectionType  = PlateAveragedTransferCoefficient
+       .ExtNaturalConvectionType = VerticalWall
+       .ExternalFluidType        = Air
+       .FlowDirectionType        = FlowDirectionPlus
+       .Hchimn                   = 0
+       .HeatTransferCoefficientType = UserDef
+       .Hvcyl                    = 0
+       .IntForcedConvectionType  = IsothermalTube
+       .IntNaturalConvectionType = NarrowChimneyParallelPlates
+       .InterfaceType            = ThermalInsulation
+       .Ldia                     = 0
+       .Ldis                     = 0
+       .Lpl                      = 0
+       .Lv                       = 0
+       .Lwall                    = 0
+       .Rt                       = 0
+       .Rt_s                     = 0
+       .StudyStep                = std1/stat
+       .Text                     = 293.15[K]
+       .Text_src                 = userdef
+       .ThermalContactChoice     = surfaceThermalResistance
+       .Tsat                     = 293.15[K]
+       .U                        = 0
+       .U_src                    = userdef
+       .VentilationBothChoice    = MassFluxBoth
+       .VentilationMinusChoice   = MassFluxMinus
+       .VentilationPlusChoice    = MassFluxPlus
+       .WaterSurfaceType         = Copper (polished)
+       .coordinateSystem         = GlobalSystem
+       .editModelInputs          = 0
+       .etaMat                   = 0
+       .etaMat_mat               = from_mat
+       .h                        = 0
+       .hth                      = 0
+       .kMat                     = 0
+       .kMat_mat                 = from_mat
+       .klMat                    = 0
+       .klMat_mat                = from_mat
+       .liqmatList               = dommat
+       .matList                  = dommat
+       .mfBothMinus              = 0
+       .mfBothPlus               = 0
+       .mfMinus                  = 0
+       .mfPlus                   = 0
+       .mrBothMinus              = 0
+       .mrBothPlus               = 0
+       .mrMinus                  = 0
+       .mrPlus                   = 0
+       .mulMat                   = 0
+       .mulMat_mat               = from_mat
+       .nPentaneSurfaceType      = Copper (emery polished)
+       .pA                       = 1[atm]
+       .pA_src                   = userdef
+       .pAmb                     = 1[atm]
+       .pAmb_src                 = userdef
+       .phi_tilt                 = 0
+       .phiext                   = 0.5
+       .phiext_src               = userdef
+       .phis                     = 0.5
+       .phis_src                 = userdef
+       .rhoMat                   = 0
+       .rhoMat_mat               = from_mat
+       .rholMat                  = 0
+       .rholMat_mat              = from_mat
+       .rhovMat                  = 0
+       .rhovMat_mat              = from_mat
+       .s                        = 1
+       .sigma                    = 0
+       .vapmatList               = dommat
+       .x_pl                     = 0
+     Feat lopac1     | Type: LayerOpacity           | Active: 0 | Dim: 1 | Sel: [] | 层不透明度 1
+          .StudyStep                = std1/stat
+          .opaque                   = 1
+          .opaqueMulti              = 1, 1
+          .opaqueSolAmb             = 1, 1
+          .spectralBandNameMulti    = [0, 2.5[, [2.5, +∞[
+          .spectralBandNameSolAmb   = Solar: [0, 2.5[um][, Ambient: [2.5[um], +∞[
+  Feat ltneb1     | Type: LocalThermalNonequilibriumBoundary | Active: 1 | Dim: 1 | Sel: [6   7   8   9  10  11  12  14] | 局部热非平衡边界 1
+       .StudyStep                = std1/stat
+  Feat os1        | Type: OpaqueSurface          | Active: 0 | Dim: 1 | Sel: [] | 不透明表面 1
+       .StudyStep                = std1/stat
+       .WallType                 = GrayWall
+       .editModelInputs          = 0
+       .epsilon_rad              = 0
+       .epsilon_rad_mat          = from_mat
+  Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: [] | 连续性 1
+       .ConstraintSettingsType   = DiscontinuousGalerkin
+       .StudyStep                = std1/stat
+       .pairDisconnect           = 0
+       .pairs                    = [empty StringArray]
+  Feat hs1        | Type: HeatSource             | Active: 1 | Dim: 2 | Sel: [] | 热源 1
+       .P0                       = 0
+       .Q0                       = rA * 393500 [J/mol]
+       .Q0_src                   = userdef
+       .StudyStep                = std1/stat
+       .harmonicPerturbation     = 0
+       .heatSourceType           = GeneralSource
+       .loadGroup                = default
+       .materialType             = solid
+       .qs                       = 0
+  Feat ifl1       | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [] | 流入 1
+       .StudyStep                = std1/stat
+       .Tustr                    = T0
+       .Tustr_src                = userdef
+       .pustr                    = 1[atm]
+       .pustr_src                = userdef
+       .specifyUpstreamAbsolutePressure = 0
+  Feat ifl2       | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [] | 流入 2
+       .StudyStep                = std1/stat
+       .Tustr                    = T0
+       .Tustr_src                = userdef
+       .pustr                    = 1[atm]
+       .pustr_src                = userdef
+       .specifyUpstreamAbsolutePressure = 0
+  Feat ofl1       | Type: ConvectiveOutflow      | Active: 1 | Dim: 1 | Sel: [] | 流出 1
+       .StudyStep                = std1/stat
+  Feat temp1      | Type: TemperatureBoundary    | Active: 1 | Dim: 1 | Sel: [] | 温度 1
+       .ConstraintSettingsType   = ClassicConstraints
+       .StudyStep                = std1/stat
+       .T0                       = T0+20
+       .T0_src                   = userdef
+       .constraintGroup          = default
+  Feat pc1        | Type: PeriodicHeat           | Active: 1 | Dim: 1 | Sel: [8  10] | 周期性条件 1
+       .ConstraintSettingsType   = DiscontinuousGalerkin
+       .DeltaT                   = 0
+       .StudyStep                = std1/stat
+       .TransformationMethod     = automatic
+       .meshSimilarity           = off
+  Feat pc2        | Type: PeriodicHeat           | Active: 0 | Dim: 1 | Sel: [9  12] | 周期性条件 2
+       .ConstraintSettingsType   = DiscontinuousGalerkin
+       .DeltaT                   = 0
+       .StudyStep                = std1/stat
+       .TransformationMethod     = automatic
+       .meshSimilarity           = off
+
+--- MESH (mesh1) ---
+MeshF size       | Type: MeshSizeDefault    | Active: 1 | Dim: -1 | Sel: []
+      .custom                 = off
+      .hauto                  = 3
+      .hcurve                 = 0.25
+      .hgrad                  = 1.1
+      .hmax                   = 0.0182
+      .hmin                   = 2.6E-4
+      .hnarrow                = 1
+      .table                  = cfd
+MeshF edg1       | Type: Edge               | Active: 1 | Dim: 1 | Sel: [8]
+      .builddetails           = [empty StringArray]
+      .buildinfo              = COMSOL 6.0.0.318 (win64)|2026-07-22T19:27:53.424253100
+      .buildinfox             = on
+      .buildnote              = 
+      .buildnotex             = off
+      .buildoutput            = [empty StringMatrix]
+      .buildoutputx           = off
+      .buildtime              = 0
+      .smoothcontrol          = on
+      .smoothmaxdepth         = 4
+      .smoothmaxiter          = 4
+MeshF copy1      | Type: Copy               | Active: 1 | Dim: -1 | Sel: []
+      .builddetails           = [empty StringArray]
+      .buildinfo              = COMSOL 6.0.0.318 (win64)|2026-07-22T19:27:53.436213400
+      .buildinfox             = on
+      .buildnote              = 
+      .buildnotex             = off
+      .buildoutput            = [empty StringMatrix]
+      .buildoutputx           = off
+      .buildsource            = off
+      .buildtime              = 0
+      .copymethod             = auto
+      .counter                = 0
+      .destination            = 几何 geom1: 尺寸 1: 边界 10
+      .dimension              = 1
+      .mesh                   = mesh1
+      .smoothcontrol          = on
+      .smoothmaxdepth         = 4
+      .smoothmaxiter          = 4
+      .source                 = 几何 geom1: 尺寸 1: 边界 8
+MeshF map1       | Type: Map                | Active: 1 | Dim: 2 | Sel: [3  4]
+      .adjustedgdistr         = off
+      .builddetails           = [empty StringArray]
+      .buildinfo              = COMSOL 6.0.0.318 (win64)|2026-07-22T19:27:53.452827800
+      .buildinfox             = on
+      .buildnote              = 
+      .buildnotex             = off
+      .buildoutput            = [empty StringMatrix]
+      .buildoutputx           = off
+      .buildtime              = 0
+      .smoothcontrol          = on
+      .smoothmaxdepth         = 4
+      .smoothmaxiter          = 4
+MeshF ftri3      | Type: FreeTri            | Active: 0 | Dim: 2 | Sel: [3  4]
+      .builddetails           = [empty StringArray]
+      .buildinfo              = COMSOL 6.0.0.318 (win64)|2025-12-31T21:48:24.811220800
+      .buildinfox             = on
+      .buildnote              = 
+      .buildnotex             = off
+      .buildoutput            = [empty StringMatrix]
+      .buildoutputx           = off
+      .buildtime              = 0
+      .method                 = auto
+      .smoothcontrol          = on
+      .smoothmaxdepth         = 4
+      .smoothmaxiter          = 4
+      .xscale                 = 1
+      .yscale                 = 1
+MeshF size1      | Type: Size               | Active: 0 | Dim: 2 | Sel: [1  2  5]
+      .custom                 = off
+      .hauto                  = 9
+      .hcurve                 = 1
+      .hcurveactive           = on
+      .hgrad                  = 2
+      .hgradactive            = on
+      .hmax                   = 1.19
+      .hmaxactive             = on
+      .hmin                   = 0.181
+      .hminactive             = on
+      .hnarrow                = 0.9
+      .hnarrowactive          = on
+      .table                  = default
+MeshF ftri2      | Type: FreeTri            | Active: 0 | Dim: 2 | Sel: [1  2  5]
+      .builddetails           = [empty StringArray]
+      .buildinfo              = COMSOL 6.0.0.318 (win64)|2025-12-31T21:43:36.650597
+      .buildinfox             = on
+      .buildnote              = 
+      .buildnotex             = off
+      .buildoutput            = [empty StringMatrix]
+      .buildoutputx           = off
+      .buildtime              = 0
+      .method                 = auto
+      .smoothcontrol          = on
+      .smoothmaxdepth         = 4
+      .smoothmaxiter          = 4
+      .xscale                 = 1
+      .yscale                 = 1
+ mesh statistics: nElem = 2652
+
+--- STUDY ---
+Study std1
+  StudyFeat stat     | Stationary       | active 1
+
+--- SOLVER ---
+Solver sol1
+  SolFeat st1        | StudyStep
+  SolFeat v1         | Variables
+    SolFeat comp1_c_C  | Field
+    SolFeat comp1_c_O2 | Field
+    SolFeat comp1_ht_porous_fluid_T | Field
+    SolFeat comp1_ht_porous_pm_T | Field
+    SolFeat comp1_p    | Field
+  SolFeat s1         | Stationary
+    SolFeat dDef       | Direct
+    SolFeat aDef       | Advanced
+    SolFeat fc1        | FullyCoupled
+    SolFeat se1        | Segregated
+      SolFeat ssDef      | SegregatedStep
+      SolFeat ll1        | LowerLimit
+    SolFeat d1         | Direct
+    SolFeat i1         | Iterative
+      SolFeat ilDef      | IncompleteLU
+      SolFeat mg1        | Multigrid
+        SolFeat pr         | PreSmoother
+        SolFeat po         | PostSmoother
+        SolFeat cs         | CoarseSolver
+    SolFeat i2         | Iterative
+      SolFeat ilDef      | IncompleteLU
+      SolFeat mg1        | Multigrid
+        SolFeat pr         | PreSmoother
+        SolFeat po         | PostSmoother
+        SolFeat cs         | CoarseSolver
+    SolFeat i3         | Iterative
+      SolFeat ilDef      | IncompleteLU
+      SolFeat mg1        | Multigrid
+        SolFeat pr         | PreSmoother
+        SolFeat po         | PostSmoother
+        SolFeat cs         | CoarseSolver
+  stored solution length getU = 0
+
+--- RESULT GROUPS ---
+Result pg1    | PlotGroup2D  | 压力 (dl)                  | nFeat  2 | surf1, str1
+Result pg2    | PlotGroup3D  | 压力，三维 (dl)               | nFeat  1 | surf1
+Result pg3    | PlotGroup3D  | 速度，三维 (dl) 1             | nFeat  2 | surf1, arws1
+Result pg4    | PlotGroup3D  | 浓度，三维 (O2)               | nFeat  1 | surf1
+Result pg5    | PlotGroup3D  | 浓度，三维 (C) 1              | nFeat  1 | surf1
+Result pg8    | PlotGroup3D  | 温度，平均 (T)                | nFeat  1 | surf1
+Result pg10   | PlotGroup3D  | 温度，温差 (T) 1.1.1          | nFeat  1 | surf1
+Result pg11   | PlotGroup3D  | 温度，气相 (T) 1.1.1.1        | nFeat  1 | surf1
+Result pg12   | PlotGroup3D  | 温度，气相 (T) 1.1.1.1.1      | nFeat  1 | surf1
+Result pg13   | PlotGroup2D  | 温度 (Tg)  1               | nFeat  2 | surf1, con1
+Result pg16   | PlotGroup2D  | 温度 (Ts)  1.1             | nFeat  2 | surf1, con1
+Result pg14   | PlotGroup2D  | 浓度 (C)  1.1              | nFeat  2 | surf1, con1
+Result pg15   | PlotGroup2D  | 浓度 (O2)  1.1.1           | nFeat  2 | surf1, con1
+Result pg6    | PlotGroup1D  | 一维绘图组 6                  | nFeat  5 | lngr1, lngr2, lngr3, lngr4, lngr5
+Result pg7    | PlotGroup1D  | 一维绘图组 7                  | nFeat  5 | lngr1, lngr2, lngr3, lngr4, lngr5
+Result pg9    | PlotGroup1D  | 一维绘图组 9                  | nFeat  5 | lngr1, lngr2, lngr3, lngr4, lngr5

@@ -1,0 +1,17 @@
+=== Removing r2, r3, ls1, ls2 from geom1 ===
+Feature before: r1 (Rectangle)
+Feature before: r2 (Rectangle)
+Feature before: r3 (Rectangle)
+Feature before: ls1 (LineSegment)
+Feature before: ls2 (LineSegment)
+Feature before: fin (Finalize)
+Successfully removed r2
+Successfully removed r3
+Successfully removed ls1
+Successfully removed ls2
+geom1 run SUCCESS!
+New geom1: Domains=1, Boundaries=4
+  Boundary 1: r=[ 1.000,  1.000], z=[ 0.000,  4.840]
+  Boundary 2: r=[ 1.000,  1.250], z=[ 0.000,  0.000]
+  Boundary 3: r=[ 1.000,  1.250], z=[ 4.840,  4.840]
+  Boundary 4: r=[ 1.250,  1.250], z=[ 0.000,  4.840]

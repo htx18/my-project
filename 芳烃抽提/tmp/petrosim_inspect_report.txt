@@ -1,0 +1,201 @@
+Connected ProgID : PetroSIM.Application.7.6 (Active)
+Case FullName    : C:\Users\Administrator\Desktop\芳烃抽提20260826.ksc
+Case Title       : 芳烃抽提20260826.ksc
+Solver CanSolve  : True
+
+=== BASIS MANAGER (FLUID PACKAGES & COMPONENTS) ===
+  [FluidPackages] count = 3
+    * FluidPackage: Basis-1 | PropertyPackage: Peng Robinson - LK
+      Components (106): ['Hydrogen', 'Nitrogen', 'CO', 'Oxygen', 'Methane', 'Ethylene', 'Ethane', 'CO2', 'H2S', 'Propene', 'Propane', 'i-Butane', 'i-Butene', '1-Butene', '13-Butadiene', 'n-Butane', 'tr2-Butene', 'cis2-Butene', 'i-Pentane', '1-Pentene', '2M-1-butene', 'n-Pentane', 'Ammonia', 'H2O', 'Hypo40*', 'Hypo50*', 'Hypo60*', 'Hypo70*', 'Hypo80*', 'Hypo90*', 'Hypo100*', 'Hypo110*', 'Hypo120*', 'Hypo130*', 'Hypo140*', 'Hypo150*', 'Hypo160*', 'Hypo170*', 'Hypo180*', 'Hypo190*', 'Hypo200*', 'Hypo210*', 'Hypo220*', 'Hypo230*', 'Hypo240*', 'Hypo250*', 'Hypo260*', 'Hypo270*', 'Hypo280*', 'Hypo290*', 'Hypo300*', 'Hypo310*', 'Hypo320*', 'Hypo330*', 'Hypo340*', 'Hypo350*', 'Hypo360*', 'Hypo370*', 'Hypo380*', 'Hypo390*', 'Hypo400*', 'Hypo410*', 'Hypo420*', 'Hypo430*', 'Hypo440*', 'Hypo450*', 'Hypo460*', 'Hypo470*', 'Hypo480*', 'Hypo490*', 'Hypo500*', 'Hypo510*', 'Hypo520*', 'Hypo530*', 'Hypo540*', 'Hypo550*', 'Hypo560*', 'Hypo570*', 'Hypo580*', 'Hypo590*', 'Hypo600*', 'Hypo610*', 'Hypo620*', 'Hypo630*', 'Hypo640*', 'Hypo650*', 'Hypo660*', 'Hypo670*', 'Hypo680*', 'Hypo690*', 'Hypo700*', 'Hypo710*', 'Hypo720*', 'Hypo730*', 'Hypo740*', 'Hypo750*', 'Hypo760*', 'Hypo770*', 'Hypo780*', 'Hypo790*', 'Hypo800*', 'Hypo810*', 'Hypo820*', 'Hypo830*', 'Hypo840*', 'Hypo850*']
+    * FluidPackage: Basis-2 | PropertyPackage: Peng Robinson - LK
+      Components (100): ['Hydrogen', 'Nitrogen', 'Oxygen', 'CO2', 'Methane', 'Ethane', 'Ethylene', 'Propane', 'Propene', 'iC4_1*', 'nC4_1*', 'C4O_1*', 'iC5_1*', 'nC5_1*', 'C5O_1*', 'CP_1*', '22DMB_1*', '23DMB_1*', '2MP_1*', '3MP_1*', 'nC6_1*', 'C6O_1*', 'MCP_1*', 'CH_1*', 'BZ_1*', '223DMB_1*', '22DMP_1*', '24DMP_1*', '33DMP_1*', '3EP_1*', '2Mhex_1*', '23DMP_1*', '3Mhex_1*', 'nC7_1*', 'C7O_1*', 'MCH_1*', 'ECP_1*', 'DiMCP_1*', 'Tol_1*', '24DMhex_1*', '2Mhep_1*', '3Mhep_1*', '4Mhep_1*', 'nC8_1*', 'C8O_1*', 'TriMCP_1*', 'DiMCH_1*', 'EB_1*', 'PX_1*', 'MX_1*', 'OX_1*', 'C9IP_1*', 'C9np_1*', 'C9N_1*', 'C9O_1*', 'Cumene', 'npb_1*', '13MEB_1*', '14MEB_1*', '12MEB_1*', '135TMB_1*', '124TMB_1*', '123TMB_1*', 'Indane', 'C10ip_1*', 'C10np_1*', 'C10N_1*', 'C10O_1*', 'MePrBz_1*', 'ButylBz_1*', 'DEB_1*', 'DMEB_1*', 'TetraMBz_1*', 'C11p_1*', 'C11N_1*', '1-Undecene', 'C11A_1*', 'Penta-M-B_1*', 'Naphthalene', '2-M-Naphtln', 'H2O', 'NFM_1*', 'SULFOLANE', 'n-C12', '1-Dodecene', 'BiCycloHexyl', 'DIPB_1*', 'C12A_1*', 'n-C13', '1-Tridecene', 'n-Heptyl-BZ', 'C13 Naphthenes', 'n-C14', '1-Tetradecen', '1245-E-BZ', 'DiaMantane', '1BNaphthalen', 'DiPhenylC2', 'c-Stilbene', 'Anthracene']
+    * FluidPackage: Basis-3 | PropertyPackage: UNIQUAC - PR
+      Components (100): ['Hydrogen', 'Nitrogen', 'Oxygen', 'CO2', 'Methane', 'Ethane', 'Ethylene', 'Propane', 'Propene', 'iC4_1*', 'nC4_1*', 'C4O_1*', 'iC5_1*', 'nC5_1*', 'C5O_1*', 'CP_1*', '22DMB_1*', '23DMB_1*', '2MP_1*', '3MP_1*', 'nC6_1*', 'C6O_1*', 'MCP_1*', 'CH_1*', 'BZ_1*', '223DMB_1*', '22DMP_1*', '24DMP_1*', '33DMP_1*', '3EP_1*', '2Mhex_1*', '23DMP_1*', '3Mhex_1*', 'nC7_1*', 'C7O_1*', 'MCH_1*', 'ECP_1*', 'DiMCP_1*', 'Tol_1*', '24DMhex_1*', '2Mhep_1*', '3Mhep_1*', '4Mhep_1*', 'nC8_1*', 'C8O_1*', 'TriMCP_1*', 'DiMCH_1*', 'EB_1*', 'PX_1*', 'MX_1*', 'OX_1*', 'C9IP_1*', 'C9np_1*', 'C9N_1*', 'C9O_1*', 'Cumene', 'npb_1*', '13MEB_1*', '14MEB_1*', '12MEB_1*', '135TMB_1*', '124TMB_1*', '123TMB_1*', 'Indane', 'C10ip_1*', 'C10np_1*', 'C10N_1*', 'C10O_1*', 'MePrBz_1*', 'ButylBz_1*', 'DEB_1*', 'DMEB_1*', 'TetraMBz_1*', 'C11p_1*', 'C11N_1*', '1-Undecene', 'C11A_1*', 'Penta-M-B_1*', 'Naphthalene', '2-M-Naphtln', 'H2O', 'NFM_1*', 'SULFOLANE', 'n-C12', '1-Dodecene', 'BiCycloHexyl', 'DIPB_1*', 'C12A_1*', 'n-C13', '1-Tridecene', 'n-Heptyl-BZ', 'C13 Naphthenes', 'n-C14', '1-Tetradecen', '1245-E-BZ', 'DiaMantane', '1BNaphthalen', 'DiPhenylC2', 'c-Stilbene', 'Anthracene']
+      Found BIP attribute on PropertyPackage: Aij -> <class 'win32com.client.CDispatch'>
+      Found BIP attribute on PropertyPackage: Bij -> <class 'win32com.client.CDispatch'>
+
+=== FLOWSHEET: Case (Main) ===
+  [MaterialStreams] count = 8
+    - Distillate Hydrotreater-CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+      NonZero MassFrac (idx, val): [(0, 0.12676), (4, 0.00931), (6, 0.01359), (8, 0.00651), (10, 0.02102), (11, 0.00938), (15, 0.01014), (18, 0.02066), (21, 0.00886), (22, 0.00399), (24, 0.00992), (25, 0.01469), (26, 0.02033), (27, 0.02331), (28, 0.02575), (29, 0.02769), (30, 0.02841), (31, 0.02949), (32, 0.03107), (33, 0.02997), (34, 0.03317), (35, 0.02707), (36, 0.02687), (37, 0.02647), (38, 0.0379), (39, 0.03051), (40, 0.03842), (41, 0.0392), (42, 0.03284), (43, 0.03342), (44, 0.02862), (45, 0.02432), (46, 0.02357), (47, 0.02285), (48, 0.01714), (49, 0.01524), (50, 0.01347), (51, 0.01169), (52, 0.00991), (53, 0.00783), (54, 0.00429), (55, 0.00375), (56, 0.00325), (57, 0.0028), (58, 0.00266), (59, 0.00241), (60, 0.00197), (61, 0.0016), (62, 0.00129), (63, 0.00103), (64, 0.00081), (65, 0.00099), (66, 0.00135), (67, 0.00042)]
+    - Distillate Hydrotreater-Vent1CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+      NonZero MassFrac (idx, val): [(0, 0.59642), (4, 0.16072), (6, 0.16003), (10, 0.08283)]
+    - Distillate Hydrotreater-Makeup1CalibrationStream | T=150.0 C | P=202.64999316562898 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+      NonZero MassFrac (idx, val): [(0, 1.0)]
+    - Hydrocracker-CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+      NonZero MassFrac (idx, val): [(0, 0.00613), (4, 0.00049), (6, 0.00134), (8, 0.09651), (10, 0.01993), (11, 0.04733), (15, 0.0322), (18, 0.00586), (21, 0.0061), (22, 0.00458), (24, 0.00644), (25, 0.0128), (26, 0.05729), (27, 0.04695), (28, 0.01743), (29, 0.00399), (30, 0.08032), (32, 0.00945), (33, 0.07668), (34, 0.01462), (35, 0.03923), (36, 0.0173), (37, 0.0254), (38, 0.01962), (39, 0.01298), (40, 0.01302), (41, 0.01135), (42, 0.01019), (43, 0.00948), (44, 0.01247), (45, 0.01563), (46, 0.01751), (47, 0.01317), (48, 0.01229), (49, 0.0121), (50, 0.00963), (51, 0.00833), (52, 0.0077), (53, 0.00749), (54, 0.00826), (55, 0.00874), (56, 0.00762), (57, 0.00639), (58, 0.00656), (59, 0.008), (60, 0.00931), (61, 0.01269), (62, 0.00947), (63, 0.01063), (64, 0.01011), (65, 0.01038), (66, 0.0102), (67, 0.00934), (68, 0.00903), (69, 0.00881), (70, 0.00811), (71, 0.00699), (72, 0.00559), (73, 0.00456), (74, 0.00364), (75, 0.00272), (76, 0.00152)]
+    - Hydrocracker-Vent1CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+      NonZero MassFrac (idx, val): [(0, 0.43344), (4, 0.16824), (6, 0.03223), (10, 0.09249), (11, 0.13545), (15, 0.04064), (18, 0.02858), (21, 0.06894)]
+    - Hydrocracker-Makeup1CalibrationStream | T=40.0 C | P=15901.324999999999 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+      NonZero MassFrac (idx, val): [(0, 1.0)]
+    - Naphtha Reformer-CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+      NonZero MassFrac (idx, val): [(0, 0.59324), (4, 0.01543), (6, 0.01727), (10, 0.02074), (11, 0.01376), (15, 0.01077), (18, 0.01166), (21, 0.00658), (25, 0.00066), (27, 0.0549), (28, 0.00117), (29, 0.0424), (30, 0.00568), (32, 0.06209), (33, 0.00081), (34, 0.07422), (35, 0.0002), (36, 5e-05), (37, 0.05058), (38, 0.00242), (39, 0.01321), (41, 0.00152), (42, 0.00034), (43, 0.00028)]
+    - Naphtha Reformer-CalibrationStream-2 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+      NonZero MassFrac (idx, val): [(0, 0.59324), (4, 0.01543), (6, 0.01727), (10, 0.02074), (11, 0.01376), (15, 0.01077), (18, 0.01166), (21, 0.00658), (25, 0.00066), (27, 0.0549), (28, 0.00117), (29, 0.0424), (30, 0.00568), (32, 0.06209), (33, 0.00081), (34, 0.07422), (35, 0.0002), (36, 5e-05), (37, 0.05058), (38, 0.00242), (39, 0.01321), (41, 0.00152), (42, 0.00034), (43, 0.00028)]
+  [EnergyStreams] count = 0
+  [Operations] count = 9
+    * Op: Distillate Hydrotreater-CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Distillate Hydrotreater-Makeup1CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Distillate Hydrotreater-Vent1CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Hydrocracker-CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Hydrocracker-Makeup1CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Hydrocracker-Vent1CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Naphtha Reformer-CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Seperation | Type: templateop | Ignored: False
+    * Op: Naphtha Reformer-CalibrationStream-2-Meter | Type: meteroperation | Ignored: False
+  [Sub-Flowsheets] count = 1
+    === FLOWSHEET: Seperation (Seperation) ===
+      [MaterialStreams] count = 0
+      [EnergyStreams] count = 0
+      [Operations] count = 1
+        * Op: Aromatics extraction | Type: templateop | Ignored: False
+      [Sub-Flowsheets] count = 1
+        === FLOWSHEET: Aromatics extraction (Aromatics extraction) ===
+          [MaterialStreams] count = 8
+            - C6 fraction TO  C0601 FEED | T=104.0 C | P=300.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+              NonZero MassFrac (idx, val): []
+            - TO C0601 SOLVENT         | T=-32767.0 C | P=900.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+              NonZero MassFrac (idx, val): []
+            - c0601_bott               | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+              NonZero MassFrac (idx, val): []
+            - wate to c0604            | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+              NonZero MassFrac (idx, val): []
+            - Raffinate oil            | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+              NonZero MassFrac (idx, val): []
+            - C0601_TOP _REFLUX        | T=38.6239 C | P=900.0 kPa | MassFlow=13590.00 kg/h | VF=0.0
+              NonZero MassFrac (idx, val): [(16, 0.01106), (17, 0.01161), (18, 0.05732), (19, 0.044), (20, 0.06533), (21, 0.00128), (22, 0.00214), (23, 0.00016), (80, 0.01539), (82, 0.79169)]
+            - C0601 TOP                | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+              NonZero MassFrac (idx, val): []
+            - C0601 BOTT               | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+              NonZero MassFrac (idx, val): []
+          [EnergyStreams] count = 3
+            - c0601_cond_Q             | HeatFlow=-32767.0 kW
+            - C0601_REB_Q              | HeatFlow=-32767.0 kW
+            - C0601 REB Q              | HeatFlow=-32767.0 kW
+          [Operations] count = 2
+            * Op: C-0601 | Type: distillation | Ignored: False
+              ColumnFlowsheet: NumberOfStages=None
+              [Column Specs] count = 11
+                - Spec 'Reflux Ratio': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Reflux Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Distillate Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec '1__Main TS Temperature': Active=False | Goal=84.5926 | Current=None | Error=0.02332887935591691
+                - Spec '76__Main TS Temperature': Active=False | Goal=174.6583 | Current=None | Error=0.31120241632069623
+                - Spec 'Condenser Temperature': Active=False | Goal=38.6239 | Current=None | Error=0.10334397513131602
+                - Spec 'c0601_bott Draw Rate': Active=True | Goal=55.55555555555556 | Current=None | Error=0.0
+                - Spec 'Raffinate oil Draw Rate': Active=True | Goal=11.11111111111111 | Current=None | Error=-32767.0
+                - Spec 'Reboiler Boilup Ratio': Active=True | Goal=0.3 | Current=None | Error=-0.2188820676149455
+              === FLOWSHEET: C-0601 (COL6) ===
+                [MaterialStreams] count = 10
+                  - Reflux                   | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - To Condenser             | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - Boilup                   | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=1.0
+                    NonZero MassFrac (idx, val): []
+                  - To Reboiler              | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - c0601_bott               | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - Liquid to Column         | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - Raffinate oil            | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - wate to c0604            | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=0.0
+                    NonZero MassFrac (idx, val): []
+                  - TO C0601 SOLVENT         | T=-32767.0 C | P=900.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - C6 fraction TO  C0601 FEED | T=-32767.0 C | P=300.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                [EnergyStreams] count = 2
+                  - c0601_cond_Q             | HeatFlow=-32767.0 kW
+                  - C0601_REB_Q              | HeatFlow=-32767.0 kW
+                [Operations] count = 3
+                  * Op: Main TS | Type: traysection | Ignored: False
+                  * Op: Condenser | Type: condenser3op | Ignored: False
+                  * Op: Reboiler | Type: bpreboiler | Ignored: False
+                [Sub-Flowsheets] count = 0
+            * Op: C-0601-1 | Type: reboiledabsorber | Ignored: False
+              ColumnFlowsheet: NumberOfStages=None
+              [Column Specs] count = 8
+                - Spec 'Ovhd Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Boilup Ratio': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec '76__Main TS Temperature': Active=False | Goal=174.6583 | Current=None | Error=0.31133315476309475
+                - Spec '1__Main TS Temperature': Active=False | Goal=84.5926 | Current=None | Error=0.1784580280602869
+                - Spec 'Reboiler Boilup Ratio': Active=True | Goal=0.3 | Current=None | Error=-32767.0
+                - Spec 'C0601 BOTT Draw Rate': Active=True | Goal=55.55555555555556 | Current=None | Error=0.0
+              === FLOWSHEET: C-0601-1 (COL7) ===
+                [MaterialStreams] count = 6
+                  - C0601 TOP                | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - To Reboiler              | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - Boilup                   | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=1.0
+                    NonZero MassFrac (idx, val): []
+                  - C0601 BOTT               | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                  - C0601_TOP _REFLUX        | T=38.62389999999988 C | P=900.0 kPa | MassFlow=13590.00 kg/h | VF=0.0
+                    NonZero MassFrac (idx, val): [(16, 0.01106), (17, 0.01161), (18, 0.05732), (19, 0.044), (20, 0.06533), (21, 0.00128), (22, 0.00214), (23, 0.00016), (80, 0.01539), (82, 0.79169)]
+                  - Liquid to Column         | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                    NonZero MassFrac (idx, val): []
+                [EnergyStreams] count = 1
+                  - C0601 REB Q              | HeatFlow=-32767.0 kW
+                [Operations] count = 2
+                  * Op: Main TS | Type: traysection | Ignored: False
+                  * Op: Reboiler | Type: bpreboiler | Ignored: False
+                [Sub-Flowsheets] count = 0
+          [Sub-Flowsheets] count = 2
+            === FLOWSHEET: C-0601 (COL6) ===
+              [MaterialStreams] count = 10
+                - Reflux                   | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - To Condenser             | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - Boilup                   | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=1.0
+                  NonZero MassFrac (idx, val): []
+                - To Reboiler              | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - c0601_bott               | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - Liquid to Column         | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - Raffinate oil            | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - wate to c0604            | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=0.0
+                  NonZero MassFrac (idx, val): []
+                - TO C0601 SOLVENT         | T=-32767.0 C | P=900.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - C6 fraction TO  C0601 FEED | T=-32767.0 C | P=300.0 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+              [EnergyStreams] count = 2
+                - c0601_cond_Q             | HeatFlow=-32767.0 kW
+                - C0601_REB_Q              | HeatFlow=-32767.0 kW
+              [Operations] count = 3
+                * Op: Main TS | Type: traysection | Ignored: False
+                * Op: Condenser | Type: condenser3op | Ignored: False
+                * Op: Reboiler | Type: bpreboiler | Ignored: False
+              [Sub-Flowsheets] count = 0
+            === FLOWSHEET: C-0601-1 (COL7) ===
+              [MaterialStreams] count = 6
+                - C0601 TOP                | T=-32767.0 C | P=149.9 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - To Reboiler              | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - Boilup                   | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=1.0
+                  NonZero MassFrac (idx, val): []
+                - C0601 BOTT               | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+                - C0601_TOP _REFLUX        | T=38.62389999999988 C | P=900.0 kPa | MassFlow=13590.00 kg/h | VF=0.0
+                  NonZero MassFrac (idx, val): [(16, 0.01106), (17, 0.01161), (18, 0.05732), (19, 0.044), (20, 0.06533), (21, 0.00128), (22, 0.00214), (23, 0.00016), (80, 0.01539), (82, 0.79169)]
+                - Liquid to Column         | T=-32767.0 C | P=236.1 kPa | MassFlow=-117961200.00 kg/h | VF=-32767.0
+                  NonZero MassFrac (idx, val): []
+              [EnergyStreams] count = 1
+                - C0601 REB Q              | HeatFlow=-32767.0 kW
+              [Operations] count = 2
+                * Op: Main TS | Type: traysection | Ignored: False
+                * Op: Reboiler | Type: bpreboiler | Ignored: False
+              [Sub-Flowsheets] count = 0

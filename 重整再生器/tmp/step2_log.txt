@@ -1,0 +1,16 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+=== [Step 2] Loading Step 1 model: step1_process_verified.mph ===
+=== [Step 2.1] Decoupling boundary conditions and deactivating stage-2 features ===
+=== [Step 2.2] Shrinking physics domain selections to Domain 4 strictly ===
+=== [Step 2.3] Re-running mesh and executing solver sol1 ===
+Mesh updated successfully for pure Domain 4!
+Step 2 decoupled solver completed successfully in 6.60 seconds!
+STEP 2 VERIFICATION METRICS:
+  - Solution Points on Domain 4: 1422
+  - Temperature Range: 713.20 K ~ 781.53 K
+  - Coke Fraction Range: 0.0211 ~ 0.0380
+Saved Step 2 decoupled model to: d:\资料-重整\学习资料\重整再生器\tmp\step2_decoupled_verified.mph

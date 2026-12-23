@@ -1,0 +1,13 @@
+== session6 start 03:50:19
+loaded
+out1 | p0= P_abs | sel= [6]
+out2 | p0= bndsim1(p) | sel= [9]
+inl1 | p0= 0 | sel= [14]
+inl2 | p0= 0 | sel= [12]
+bndsim1 | type= BoundarySimilarity | 边界= [12] | 域= []
+bndsim2 | type= BoundarySimilarity | 边界= [9] | 域= []
+param Velocity_Inward = (Q_gas_std * (1[atm]/P_abs) * ((T_gas_in1)/293.15[K])) / A_side | 一段进气速度
+param Velocity_Inward_2 = ((Q_gas_std + Q_makeup_std) * (1[atm]/P_abs) * (T_gas_in1/293.15[K])) / A_side | 二段进气速度
+param Q_gas_std = 7769[m^3/h] | 一段进气标况流量 (FI3027 - FIC3035)
+param Q_makeup_std = 31.5[m^3/h] | 二段补气标况流量 (表3-2 FIC3002)
+== done 03:50:37

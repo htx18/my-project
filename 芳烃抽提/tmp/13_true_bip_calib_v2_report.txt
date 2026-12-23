@@ -1,0 +1,136 @@
+=== 13_true_bip_calib_v2.py Started ===
+Fixed Feeds: Solvent=193.34 t/h (FIC06004), C6=65.9891 t/h (FIC06007)
+Fixed Specs: RR=0.31, Bott=213.3891 t/h (FIC06015), Boilup=0.3
+  [WarmStart] bott=198.00 t/h -> converged=True (T1=88.0C, T76=181.0C)
+  [WarmStart] bott=206.00 t/h -> converged=True (T1=88.4C, T76=159.3C)
+  [WarmStart] bott=213.39 t/h -> converged=True (T1=85.5C, T76=145.3C)
+Initial UNIQUAC BIPs: {'A_sb': 30.30213234885095, 'A_bs': 305.84555886309334, 'A_sh': 373.36562165013135, 'A_hs': 562.4696227548061, 'A_s2m': 409.66437245091026, 'A_2ms': 617.8941612105928}
+[01/50] TRYING BIPs: A_sb=30.30 A_bs=305.85 A_sh=373.37 A_hs=562.47 A_s2m=409.66 A_2ms=617.89
+
+--- Baseline (Original BIPs, Solvent=193.34 t/h) ---
+Tray | DCS_Meas (C) | Sim_Temp (C) | Err (Sim - DCS)
+   1 |        84.59 |        85.52 |      +0.93 C
+   9 |        96.76 |        96.95 |      +0.19 C
+  18 |        94.98 |        99.21 |      +4.23 C
+  32 |       100.66 |       101.48 |      +0.82 C
+  45 |       105.65 |        92.04 |     -13.61 C
+  50 |       105.65 |       116.73 |     +11.08 C
+  55 |       113.06 |       119.38 |      +6.32 C
+  62 |       116.26 |       121.01 |      +4.75 C
+  76 |       174.66 |       145.35 |     -29.31 C
+  -> RESULT: RMSE_T=11.78 C (Bz=0.26%, Qreb=11.99MW, T1=85.5C, T50=116.7C, T76=145.4C, t=2.36s) | best_RMSE=11.78 C
+[02/50] TRYING BIPs: A_sb=22.39 A_bs=517.47 A_sh=627.33 A_hs=827.60 A_s2m=508.46 A_2ms=1067.81
+  -> RESULT: RMSE_T=15.41 C (Bz=2.28%, Qreb=10.73MW, T1=85.2C, T50=106.6C, T76=135.1C, t=3.13s) | best_RMSE=11.78 C
+[03/50] TRYING BIPs: A_sb=35.71 A_bs=555.96 A_sh=532.21 A_hs=690.80 A_s2m=745.87 A_2ms=711.30
+  -> RESULT: RMSE_T=16.33 C (Bz=3.84%, Qreb=10.40MW, T1=85.2C, T50=106.2C, T76=132.1C, t=2.63s) | best_RMSE=11.78 C
+[04/50] TRYING BIPs: A_sb=33.84 A_bs=378.71 A_sh=611.99 A_hs=336.13 A_s2m=816.96 A_2ms=850.59
+  -> RESULT: RMSE_T=12.85 C (Bz=0.59%, Qreb=11.51MW, T1=85.3C, T50=111.0C, T76=141.8C, t=3.14s) | best_RMSE=11.78 C
+[05/50] TRYING BIPs: A_sb=41.05 A_bs=363.67 A_sh=713.90 A_hs=910.35 A_s2m=353.21 A_2ms=711.66
+  -> RESULT: RMSE_T=12.74 C (Bz=0.53%, Qreb=11.57MW, T1=85.3C, T50=114.1C, T76=142.2C, t=2.80s) | best_RMSE=11.78 C
+[06/50] TRYING BIPs: A_sb=40.58 A_bs=199.04 A_sh=537.41 A_hs=685.38 A_s2m=646.54 A_2ms=335.34
+  -> RESULT: RMSE_T=11.24 C (Bz=0.05%, Qreb=12.44MW, T1=85.4C, T50=120.0C, T76=149.3C, t=10.25s) | best_RMSE=11.24 C
+[07/50] TRYING BIPs: A_sb=40.31 A_bs=374.64 A_sh=432.11 A_hs=755.36 A_s2m=457.71 A_2ms=654.09
+  -> RESULT: RMSE_T=12.77 C (Bz=0.58%, Qreb=11.49MW, T1=85.3C, T50=113.1C, T76=141.7C, t=2.94s) | best_RMSE=11.24 C
+[08/50] TRYING BIPs: A_sb=41.76 A_bs=210.27 A_sh=216.13 A_hs=815.29 A_s2m=211.27 A_2ms=515.88
+  -> RESULT: RMSE_T=11.11 C (Bz=0.05%, Qreb=12.45MW, T1=85.5C, T50=118.7C, T76=148.9C, t=4.38s) | best_RMSE=11.11 C
+[09/50] TRYING BIPs: A_sb=35.30 A_bs=397.61 A_sh=255.76 A_hs=401.42 A_s2m=701.92 A_2ms=573.18
+  -> RESULT: RMSE_T=13.23 C (Bz=1.39%, Qreb=11.49MW, T1=85.7C, T50=102.9C, T76=140.5C, t=3.39s) | best_RMSE=11.11 C
+[10/50] TRYING BIPs: A_sb=54.88 A_bs=257.11 A_sh=307.49 A_hs=867.87 A_s2m=286.84 A_2ms=964.97
+  -> RESULT: RMSE_T=11.54 C (Bz=0.15%, Qreb=12.16MW, T1=85.6C, T50=117.8C, T76=146.6C, t=4.00s) | best_RMSE=11.11 C
+[11/50] TRYING BIPs: A_sb=47.65 A_bs=169.22 A_sh=715.65 A_hs=855.89 A_s2m=529.41 A_2ms=708.71
+  -> RESULT: RMSE_T=11.19 C (Bz=0.03%, Qreb=12.52MW, T1=85.4C, T50=120.9C, T76=150.1C, t=9.31s) | best_RMSE=11.11 C
+[12/50] TRYING BIPs: A_sb=48.21 A_bs=296.88 A_sh=598.48 A_hs=1052.70 A_s2m=697.92 A_2ms=829.03
+  -> RESULT: RMSE_T=12.02 C (Bz=0.27%, Qreb=11.97MW, T1=85.5C, T50=116.9C, T76=145.1C, t=3.11s) | best_RMSE=11.11 C
+[13/50] TRYING BIPs: A_sb=23.19 A_bs=384.22 A_sh=272.10 A_hs=529.78 A_s2m=721.86 A_2ms=896.21
+  -> RESULT: RMSE_T=12.53 C (Bz=0.53%, Qreb=11.56MW, T1=85.3C, T50=110.1C, T76=142.1C, t=3.05s) | best_RMSE=11.11 C
+[14/50] TRYING BIPs: A_sb=23.56 A_bs=371.89 A_sh=337.58 A_hs=505.00 A_s2m=545.68 A_2ms=858.22
+  -> RESULT: RMSE_T=12.45 C (Bz=0.50%, Qreb=11.63MW, T1=85.4C, T50=112.6C, T76=142.6C, t=2.53s) | best_RMSE=11.11 C
+[15/50] TRYING BIPs: A_sb=46.58 A_bs=284.26 A_sh=297.00 A_hs=309.53 A_s2m=567.40 A_2ms=314.45
+  -> RESULT: RMSE_T=11.90 C (Bz=0.52%, Qreb=12.13MW, T1=85.9C, T50=102.7C, T76=145.6C, t=3.91s) | best_RMSE=11.11 C
+[16/50] TRYING BIPs: A_sb=25.91 A_bs=262.13 A_sh=582.46 A_hs=871.72 A_s2m=266.37 A_2ms=621.34
+  -> RESULT: RMSE_T=11.42 C (Bz=0.11%, Qreb=12.27MW, T1=85.6C, T50=118.4C, T76=147.4C, t=3.64s) | best_RMSE=11.11 C
+[17/50] TRYING BIPs: A_sb=50.02 A_bs=536.88 A_sh=240.76 A_hs=659.45 A_s2m=564.31 A_2ms=1113.74
+  -> RESULT: RMSE_T=16.03 C (Bz=3.93%, Qreb=10.45MW, T1=85.3C, T50=105.2C, T76=132.2C, t=3.06s) | best_RMSE=11.11 C
+[18/50] TRYING BIPs: A_sb=25.97 A_bs=527.10 A_sh=329.91 A_hs=643.84 A_s2m=596.08 A_2ms=1024.84
+  -> RESULT: RMSE_T=15.39 C (Bz=2.86%, Qreb=10.66MW, T1=85.3C, T50=106.0C, T76=134.3C, t=2.61s) | best_RMSE=11.11 C
+[19/50] TRYING BIPs: A_sb=27.46 A_bs=226.18 A_sh=614.30 A_hs=896.90 A_s2m=778.19 A_2ms=465.50
+  -> RESULT: RMSE_T=11.30 C (Bz=0.08%, Qreb=12.36MW, T1=85.5C, T50=119.9C, T76=148.7C, t=3.70s) | best_RMSE=11.11 C
+[20/50] TRYING BIPs: A_sb=30.40 A_bs=486.73 A_sh=698.18 A_hs=1013.86 A_s2m=679.25 A_2ms=1007.89
+  -> RESULT: RMSE_T=15.11 C (Bz=1.71%, Qreb=10.87MW, T1=85.2C, T50=106.6C, T76=136.4C, t=3.30s) | best_RMSE=11.11 C
+[21/50] TRYING BIPs: A_sb=34.10 A_bs=189.42 A_sh=206.37 A_hs=912.00 A_s2m=244.28 A_2ms=588.59
+  -> RESULT: RMSE_T=10.94 C (Bz=0.03%, Qreb=12.52MW, T1=85.4C, T50=119.9C, T76=149.8C, t=13.25s) | best_RMSE=10.94 C
+[22/50] TRYING BIPs: A_sb=32.28 A_bs=227.63 A_sh=187.44 A_hs=970.18 A_s2m=241.14 A_2ms=575.64
+  -> RESULT: RMSE_T=11.16 C (Bz=0.07%, Qreb=12.38MW, T1=85.5C, T50=119.1C, T76=148.5C, t=7.08s) | best_RMSE=10.94 C
+[23/50] TRYING BIPs: A_sb=36.60 A_bs=162.88 A_sh=256.84 A_hs=1126.80 A_s2m=266.58 A_2ms=669.92
+  -> RESULT: RMSE_T=11.04 C (Bz=0.02%, Qreb=12.62MW, T1=85.4C, T50=120.9C, T76=150.7C, t=2.92s) | best_RMSE=10.94 C
+[24/50] TRYING BIPs: A_sb=31.19 A_bs=224.50 A_sh=198.21 A_hs=1101.34 A_s2m=276.06 A_2ms=639.80
+  -> RESULT: RMSE_T=11.15 C (Bz=0.06%, Qreb=12.40MW, T1=85.5C, T50=119.3C, T76=148.6C, t=2.77s) | best_RMSE=10.94 C
+[25/50] TRYING BIPs: A_sb=42.34 A_bs=157.33 A_sh=189.75 A_hs=979.92 A_s2m=264.56 A_2ms=625.81
+  -> RESULT: RMSE_T=11.02 C (Bz=0.02%, Qreb=12.62MW, T1=85.4C, T50=120.8C, T76=150.8C, t=3.03s) | best_RMSE=10.94 C
+[26/50] TRYING BIPs: A_sb=36.85 A_bs=189.57 A_sh=208.78 A_hs=1040.16 A_s2m=235.40 A_2ms=495.14
+  -> RESULT: RMSE_T=11.07 C (Bz=0.04%, Qreb=12.54MW, T1=85.5C, T50=119.6C, T76=149.8C, t=3.28s) | best_RMSE=10.94 C
+[27/50] TRYING BIPs: A_sb=41.70 A_bs=165.17 A_sh=231.37 A_hs=819.25 A_s2m=269.57 A_2ms=697.07
+  -> RESULT: RMSE_T=10.96 C (Bz=0.02%, Qreb=12.61MW, T1=85.4C, T50=120.3C, T76=150.5C, t=3.67s) | best_RMSE=10.94 C
+[28/50] TRYING BIPs: A_sb=38.64 A_bs=153.25 A_sh=196.42 A_hs=969.22 A_s2m=265.87 A_2ms=533.35
+  -> RESULT: RMSE_T=11.00 C (Bz=0.02%, Qreb=12.66MW, T1=85.4C, T50=120.8C, T76=151.0C, t=7.78s) | best_RMSE=10.94 C
+[29/50] TRYING BIPs: A_sb=41.77 A_bs=225.84 A_sh=256.19 A_hs=924.45 A_s2m=264.54 A_2ms=592.91
+  -> RESULT: RMSE_T=11.21 C (Bz=0.08%, Qreb=12.35MW, T1=85.5C, T50=118.9C, T76=148.3C, t=3.69s) | best_RMSE=10.94 C
+[30/50] TRYING BIPs: A_sb=27.76 A_bs=202.04 A_sh=217.97 A_hs=777.07 A_s2m=203.29 A_2ms=556.79
+  -> RESULT: RMSE_T=11.06 C (Bz=0.04%, Qreb=12.53MW, T1=85.5C, T50=119.4C, T76=149.7C, t=3.77s) | best_RMSE=10.94 C
+[31/50] TRYING BIPs: A_sb=30.97 A_bs=174.31 A_sh=216.59 A_hs=804.16 A_s2m=243.53 A_2ms=689.77
+  -> RESULT: RMSE_T=11.00 C (Bz=0.02%, Qreb=12.60MW, T1=85.5C, T50=120.7C, T76=150.5C, t=2.86s) | best_RMSE=10.94 C
+[32/50] TRYING BIPs: A_sb=38.05 A_bs=171.10 A_sh=207.74 A_hs=1088.85 A_s2m=263.69 A_2ms=617.64
+  -> RESULT: RMSE_T=11.04 C (Bz=0.03%, Qreb=12.58MW, T1=85.4C, T50=120.7C, T76=150.4C, t=2.63s) | best_RMSE=10.94 C
+[33/50] TRYING BIPs: A_sb=36.32 A_bs=169.22 A_sh=228.71 A_hs=1019.64 A_s2m=221.46 A_2ms=705.98
+  -> RESULT: RMSE_T=11.02 C (Bz=0.02%, Qreb=12.61MW, T1=85.5C, T50=120.7C, T76=150.5C, t=2.73s) | best_RMSE=10.94 C
+[34/50] TRYING BIPs: A_sb=36.10 A_bs=170.93 A_sh=189.99 A_hs=839.99 A_s2m=234.48 A_2ms=713.79
+  -> RESULT: RMSE_T=10.98 C (Bz=0.02%, Qreb=12.61MW, T1=85.5C, T50=120.5C, T76=150.5C, t=2.94s) | best_RMSE=10.94 C
+[35/50] TRYING BIPs: A_sb=37.20 A_bs=235.30 A_sh=212.92 A_hs=1046.57 A_s2m=233.55 A_2ms=729.69
+  -> RESULT: RMSE_T=11.23 C (Bz=0.08%, Qreb=12.34MW, T1=85.6C, T50=118.9C, T76=148.1C, t=4.28s) | best_RMSE=10.94 C
+[36/50] TRYING BIPs: A_sb=32.93 A_bs=177.17 A_sh=206.20 A_hs=979.65 A_s2m=258.68 A_2ms=604.48
+  -> RESULT: RMSE_T=11.02 C (Bz=0.03%, Qreb=12.59MW, T1=85.5C, T50=120.4C, T76=150.3C, t=7.70s) | best_RMSE=10.94 C
+[37/50] TRYING BIPs: A_sb=33.37 A_bs=194.27 A_sh=201.98 A_hs=910.79 A_s2m=237.53 A_2ms=574.20
+  -> RESULT: RMSE_T=11.05 C (Bz=0.04%, Qreb=12.51MW, T1=85.5C, T50=119.9C, T76=149.7C, t=2.84s) | best_RMSE=10.94 C
+[38/50] TRYING BIPs: A_sb=34.34 A_bs=183.09 A_sh=193.35 A_hs=967.43 A_s2m=252.68 A_2ms=587.61
+  -> RESULT: RMSE_T=11.04 C (Bz=0.03%, Qreb=12.55MW, T1=85.5C, T50=120.4C, T76=150.1C, t=2.69s) | best_RMSE=10.94 C
+[39/50] TRYING BIPs: A_sb=35.67 A_bs=199.51 A_sh=190.85 A_hs=961.28 A_s2m=226.19 A_2ms=620.65
+  -> RESULT: RMSE_T=11.07 C (Bz=0.04%, Qreb=12.49MW, T1=85.5C, T50=119.8C, T76=149.5C, t=2.61s) | best_RMSE=10.94 C
+[40/50] TRYING BIPs: A_sb=36.65 A_bs=181.37 A_sh=198.90 A_hs=953.77 A_s2m=227.22 A_2ms=566.92
+  -> RESULT: RMSE_T=11.02 C (Bz=0.03%, Qreb=12.54MW, T1=85.5C, T50=120.2C, T76=150.1C, t=3.17s) | best_RMSE=10.94 C
+[41/50] TRYING BIPs: A_sb=33.73 A_bs=180.97 A_sh=209.34 A_hs=842.20 A_s2m=227.74 A_2ms=556.24
+  -> RESULT: RMSE_T=11.01 C (Bz=0.03%, Qreb=12.57MW, T1=85.5C, T50=120.1C, T76=150.2C, t=2.89s) | best_RMSE=10.94 C
+[42/50] TRYING BIPs: A_sb=33.58 A_bs=196.67 A_sh=220.78 A_hs=889.67 A_s2m=235.44 A_2ms=588.75
+  -> RESULT: RMSE_T=11.04 C (Bz=0.04%, Qreb=12.51MW, T1=85.5C, T50=119.8C, T76=149.6C, t=2.61s) | best_RMSE=10.94 C
+[43/50] TRYING BIPs: A_sb=36.03 A_bs=195.33 A_sh=214.32 A_hs=979.10 A_s2m=250.96 A_2ms=547.23
+  -> RESULT: RMSE_T=11.08 C (Bz=0.04%, Qreb=12.49MW, T1=85.5C, T50=119.9C, T76=149.6C, t=2.33s) | best_RMSE=10.94 C
+[44/50] TRYING BIPs: A_sb=36.35 A_bs=180.84 A_sh=211.85 A_hs=854.86 A_s2m=257.52 A_2ms=583.03
+  -> RESULT: RMSE_T=11.04 C (Bz=0.03%, Qreb=12.56MW, T1=85.5C, T50=120.3C, T76=150.1C, t=2.72s) | best_RMSE=10.94 C
+[45/50] TRYING BIPs: A_sb=34.22 A_bs=187.86 A_sh=222.32 A_hs=925.85 A_s2m=257.45 A_2ms=627.41
+  -> RESULT: RMSE_T=10.99 C (Bz=0.03%, Qreb=12.55MW, T1=85.5C, T50=120.0C, T76=149.9C, t=3.50s) | best_RMSE=10.94 C
+[46/50] TRYING BIPs: A_sb=32.10 A_bs=194.59 A_sh=200.63 A_hs=870.02 A_s2m=240.74 A_2ms=594.45
+  -> RESULT: RMSE_T=11.04 C (Bz=0.04%, Qreb=12.52MW, T1=85.5C, T50=120.0C, T76=149.7C, t=2.92s) | best_RMSE=10.94 C
+[47/50] TRYING BIPs: A_sb=32.40 A_bs=193.87 A_sh=196.95 A_hs=847.09 A_s2m=238.54 A_2ms=579.91
+  -> RESULT: RMSE_T=11.05 C (Bz=0.04%, Qreb=12.52MW, T1=85.5C, T50=120.0C, T76=149.8C, t=2.77s) | best_RMSE=10.94 C
+[48/50] TRYING BIPs: A_sb=35.46 A_bs=178.88 A_sh=203.85 A_hs=916.05 A_s2m=246.02 A_2ms=543.40
+  -> RESULT: RMSE_T=11.07 C (Bz=0.03%, Qreb=12.57MW, T1=85.5C, T50=120.2C, T76=150.2C, t=2.58s) | best_RMSE=10.94 C
+[49/50] TRYING BIPs: A_sb=33.36 A_bs=175.18 A_sh=211.21 A_hs=863.60 A_s2m=246.75 A_2ms=578.14
+  -> RESULT: RMSE_T=11.03 C (Bz=0.03%, Qreb=12.59MW, T1=85.5C, T50=120.5C, T76=150.4C, t=2.78s) | best_RMSE=10.94 C
+[50/50] TRYING BIPs: A_sb=34.81 A_bs=204.43 A_sh=220.67 A_hs=950.94 A_s2m=233.55 A_2ms=613.24
+  -> RESULT: RMSE_T=11.10 C (Bz=0.05%, Qreb=12.46MW, T1=85.5C, T50=119.7C, T76=149.3C, t=2.80s) | best_RMSE=10.94 C
+
+=== Applying Best Calibrated BIPs & Saving ===
+Best BIPs: {'A_sb': 34.096506254881085, 'A_bs': 189.41825685239235, 'A_sh': 206.37304675989637, 'A_hs': 912.002336276366, 'A_s2m': 244.28206407111426, 'A_2ms': 588.5943699860593}
+Best Result: RMSE_T=11.03 C | Monitored Bz=0.034070803816827505 wt% | Q_reb=12.53594383979577 MW
+
+--- Best Calibrated BIPs ---
+Tray | DCS_Meas (C) | Sim_Temp (C) | Err (Sim - DCS)
+   1 |        84.59 |        85.47 |      +0.88 C
+   9 |        96.76 |        96.41 |      -0.35 C
+  18 |        94.98 |        98.72 |      +3.74 C
+  32 |       100.66 |       100.97 |      +0.31 C
+  45 |       105.65 |        94.85 |     -10.80 C
+  50 |       105.65 |       120.02 |     +14.37 C
+  55 |       113.06 |       122.23 |      +9.17 C
+  62 |       116.26 |       123.85 |      +7.59 C
+  76 |       174.66 |       149.86 |     -24.80 C
+Saved calibrated model to: C:\Users\Administrator\Desktop\芳烃抽提20260826_true_bip_v2.ksc

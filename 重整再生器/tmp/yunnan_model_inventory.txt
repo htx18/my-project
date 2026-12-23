@@ -1,0 +1,129 @@
+=== Yunnan Model Inventory & Active Status ===
+
+--- 1. Parameters ---
+  Param rho_pe               = rho_b/(1-epsilon_b)
+  Param epsilon_b            = 0.4[1]
+  Param epsilon_pe           = 1-rho_pe/rho_skel
+  Param r_pe                 = 8.5e-4[m]
+  Param H_bed                = 4.84[m]
+  Param R_in                 = 1.0[m]
+  Param R_out                = 1.25[m]
+  Param A_cross_s            = pi*(R_out^2 - R_in^2)
+  Param A_side               = 2*pi*R_out*H_bed
+  Param P_abs                = 0.59[MPa]
+  Param rho_b                = 560[kg/m^3]
+  Param M_cat                = 495.4[kg/h]
+  Param Q_gas_std            = 7769[m^3/h]*(4.84/1.41)
+  Param Q_makeup_std         = 31.5[m^3/h]
+  Param T_solid_in           = 452.6[degC]
+  Param w_coke_in            = 0.0323
+  Param T_gas_in1            = 471.3[degC]
+  Param y_O2_in1             = 0.0060
+  Param c_C_0                = rho_b * w_coke_in / 0.012[kg/mol]
+  Param z_velocity           = -(M_cat) / (rho_b * A_cross_s)
+  Param Velocity_Inward      = (Q_gas_std * (1[atm]/P_abs) * ((T_gas_in1)/293.15[K])) / A_side
+  Param c_O2_0               = (P_abs / (8.314[J/(mol*K)] * (T_gas_in1))) * y_O2_in1
+  Param Velocity_Inward_2    = ((Q_gas_std + Q_makeup_std) * (1[atm]/P_abs) * (T_gas_in1/293.15[K])) / A_side
+  Param T_bed1_F_exp         = 447.9[degC]
+  Param T_bed1_D_exp         = 509.4[degC]
+  Param T_bed1_E_exp         = 508.9[degC]
+  Param T_bed1_B_exp         = 482.0[degC]
+  Param T_bed1_C_exp         = 475.4[degC]
+  Param T_bed1_G_exp         = 452.2[degC]
+  Param T_exp_Top            = 450[degC]
+  Param T_exp_Peak           = 509[degC]
+  Param T_exp_Bot            = 479[degC]
+  Param T_out1_exp           = 476.8[degC]
+  Param T_out2_exp           = 477.3[degC]
+  Param T_bed2_Top_exp       = 468.3[degC]
+  Param y_O2_out2_exp        = 0.0032
+  Param c_O2_out2_exp        = (P_abs / (8.314[J/(mol*K)] * (T_out2_exp))) * y_O2_out2_exp
+  Param DP_bed_exp           = 1210[Pa]
+  Param rho_skel             = 3900[kg/m^3]
+  Param alpha_h_gs           = 3850[W/m^3/K]
+  Param alpha_reaction       = 11.18e-3[m^3/(mol*s)]
+  Param E_a                  = -130000[J/mol]
+  Param Ra1                  = 1.0[m]
+  Param Ra2                  = 1.25[m]
+  Param Ra3                  = 1.375[m]
+  Param H1                   = 4.84[m]
+  Param H                    = 4.84[m]
+
+--- 2. Geometry Features & Active State ---
+  Geom r1        : active=1, type=Rectangle
+  Geom r2        : active=1, type=Rectangle
+  Geom r3        : active=1, type=Rectangle
+  Geom ls1       : active=1, type=LineSegment
+  Geom ls2       : active=1, type=LineSegment
+  Geom fin       : active=1, type=Finalize
+
+--- 3. Coupling Operators & Active State ---
+  Cpl intop1         : active=1, type=Integration
+  Cpl aveop1         : active=1, type=Average
+  Cpl aveop2         : active=1, type=Average
+  Cpl bndsim1        : active=1, type=BoundarySimilarity
+  Cpl bndsim2        : active=1, type=BoundarySimilarity
+  Cpl builder_integrate1: active=1, type=Integration
+  Cpl builder_integrate2: active=1, type=Integration
+  Cpl builder_average1: active=1, type=Average
+  Cpl builder_integrate3: active=1, type=Integration
+  Cpl builder_integrate4: active=1, type=Integration
+  Cpl builder_average2: active=1, type=Average
+  Cpl builder_integrate5: active=1, type=Integration
+  Cpl builder_integrate6: active=1, type=Integration
+  Cpl builder_integrate7: active=1, type=Integration
+  Cpl builder_integrate8: active=1, type=Integration
+  Cpl builder_integrate9: active=1, type=Integration
+  Cpl src_avg_pc11   : active=1, type=Average
+  Cpl dst_avg_pc11   : active=1, type=Average
+  Cpl src2dst_pc11   : active=1, type=BoundarySimilarity
+  Cpl dst2src_pc11   : active=1, type=BoundarySimilarity
+  Cpl builder_integrate10: active=1, type=Integration
+  Cpl builder_integrate11: active=1, type=Integration
+  Cpl builder_integrate12: active=1, type=Integration
+  Cpl builder_integrate13: active=1, type=Integration
+  Cpl builder_integrate14: active=1, type=Integration
+  Cpl builder_integrate15: active=1, type=Integration
+  Cpl builder_integrate16: active=1, type=Integration
+  Cpl builder_integrate17: active=1, type=Integration
+  Cpl builder_integrate18: active=1, type=Integration
+  Cpl builder_integrate19: active=1, type=Integration
+  Cpl builder_integrate20: active=1, type=Integration
+  Cpl builder_integrate21: active=1, type=Integration
+  Cpl builder_integrate22: active=1, type=Integration
+  Cpl builder_integrate23: active=1, type=Integration
+  Cpl builder_integrate24: active=1, type=Integration
+  Cpl builder_integrate25: active=1, type=Integration
+  Cpl builder_integrate26: active=1, type=Integration
+  Cpl builder_integrate27: active=1, type=Integration
+  Cpl builder_integrate28: active=1, type=Integration
+  Cpl builder_integrate29: active=1, type=Integration
+  Cpl builder_integrate30: active=1, type=Integration
+  Cpl builder_integrate31: active=1, type=Integration
+  Cpl builder_integrate32: active=1, type=Integration
+  Cpl builder_integrate33: active=1, type=Integration
+  Cpl builder_integrate34: active=1, type=Integration
+  Cpl builder_integrate35: active=1, type=Integration
+  Cpl builder_integrate36: active=1, type=Integration
+  Cpl builder_integrate37: active=1, type=Integration
+  Cpl builder_integrate38: active=1, type=Integration
+  Cpl builder_integrate39: active=1, type=Integration
+  Cpl builder_integrate40: active=1, type=Integration
+  Cpl builder_integrate41: active=1, type=Integration
+  Cpl builder_integrate42: active=1, type=Integration
+  Cpl builder_integrate43: active=1, type=Integration
+  Cpl builder_integrate44: active=1, type=Integration
+  Cpl builder_integrate45: active=1, type=Integration
+  Cpl src_avg_pc12   : active=1, type=Average
+  Cpl dst_avg_pc12   : active=1, type=Average
+  Cpl src2dst_pc12   : active=1, type=BoundarySimilarity
+  Cpl dst2src_pc12   : active=1, type=BoundarySimilarity
+
+--- 4. Mesh Features & Active State ---
+  Mesh size           : active=1, type=MeshSizeDefault
+  Mesh edg1           : active=1, type=Edge
+  Mesh copy1          : active=1, type=Copy
+  Mesh map1           : active=1, type=Map
+  Mesh ftri3          : active=0, type=FreeTri
+  Mesh size1          : active=0, type=Size
+  Mesh ftri2          : active=0, type=FreeTri

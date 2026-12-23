@@ -1,0 +1,151 @@
+===== YUNNAN CONE REBUILD  25-Nov-2026 17:47:20 =====
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[SOP] COMSOL server handshake + model load OK (attempt 1)
+
+[A] parameter injection
+    H_bed=4.84 m  R_out=1.25  R_in_top=1.00  R_in_bot=0.75
+    A_side=38.0133 m2   U_in=0.09743 m/s   c_O2_0=0.3760 mol/m3   c_C_0=1773.33 mol/m3
+
+[B] variable injection: u_solid_z(z)
+    R_in_local    = R_in_bot+(R_in_top-R_in_bot)*(z/H_bed)
+    A_cross_local = pi*(R_out^2-R_in_local^2)
+    u_solid_z     = -(M_cat)/(rho_b*A_cross_local)
+    A_top=1.767146 m2 -> |u_z,top|=0.000309 m/s (0.3088 mm/s)
+    A_bot=3.141593 m2 -> |u_z,bot|=0.000174 m/s (0.1737 mm/s)
+
+[C] deactivating cross-stage coupling operators
+    deactivated tds.in2
+    deactivated tds.pc1
+    deactivated tds2.pc1
+    deactivated ht.pc1
+    deactivated ht.pc2
+    deactivated dl.inl2
+    deactivated dl.out1
+    deactivated ht.porous1.fluid1.ifl2
+    deactivated cpl intop1
+    deactivated cpl aveop1
+    deactivated cpl aveop2
+    deactivated cpl bndsim1
+    deactivated cpl bndsim2
+
+[D] geometry: remove two-stage block, build trapezoid pol1
+    removed geometry feature ls2
+    removed geometry feature ls1
+    removed geometry feature r3
+    removed geometry feature r2
+    removed geometry feature r1
+    remaining geometry features: fin
+    new geometry: 1 domain(s), 4 boundary(ies)
+
+[E] boundary re-identification by coordinate bounding box
+    Boundary 1: r[0.750,1.000] z[0.000,4.840] L=4.846  -> BND_GAS_OUT1 (inner cone, gas outlet)
+    Boundary 2: r[0.750,1.250] z[0.000,0.000] L=0.500  -> BND_CAT_OUT1 (bottom, solid outlet)
+    Boundary 3: r[1.000,1.250] z[4.840,4.840] L=0.250  -> BND_CAT_IN1  (top, solid inlet)
+    Boundary 4: r[1.250,1.250] z[0.000,4.840] L=4.840  -> BND_GAS_IN1  (outer screen, gas inlet)
+    MAP: gasOut=1 catOut=2 catIn=3 gasIn=4
+
+[F] four-layer re-anchoring
+    material pmat2 -> [1]  (mat1 stays [] : gas reference)
+    dl  : inl1->4  out2->1  nf1->[3  2]  p0=0[Pa]
+    tds : in1->4  out1->1  reac1->[1]  nflx1->auto
+    tds2: in1->3  out1->2  reac1->[1]  u={0,0,u_solid_z}
+    ht  : hs1->[1]  temp1->3  (pm1.ins1, fluid1.ins1, ltneb1 = auto)
+    ht  : ifl1->4  ofl1->1  fluid1.ins1->auto  ltneb1->auto
+
+[F2] static audit of selection sets
+    dl                                 dim 2  sel [1]
+    dl.porous1                         dim 2  sel [1]
+    dl.inl1                            dim 1  sel [4]
+    dl.out2                            dim 1  sel [1]
+    dl.nf1                             dim 1  sel [2  3]
+    tds                                dim 2  sel [1]
+    tds.cdm1                           dim 2  sel [1]
+    tds.reac1                          dim 2  sel [1]
+    tds.in1                            dim 1  sel [4]
+    tds.out1                           dim 1  sel [1]
+    tds.nflx1                          dim 1  sel [2  3]
+    tds2                               dim 2  sel [1]
+    tds2.cdm1                          dim 2  sel [1]
+    tds2.reac1                         dim 2  sel [1]
+    tds2.in1                           dim 1  sel [3]
+    tds2.out1                          dim 1  sel [2]
+    tds2.nflx1                         dim 1  sel [1  4]
+    ht                                 dim 2  sel [1]
+    ht.porous1                         dim 2  sel [1]
+    ht.porous1.pm1.hs1                 dim 2  sel [1]
+    ht.porous1.pm1.temp1               dim 1  sel [3]
+    ht.porous1.pm1.ins1                dim 1  sel [1  2  4]
+    ht.porous1.fluid1.ifl1             dim 1  sel [4]
+    ht.porous1.fluid1.ofl1             dim 1  sel [1]
+    ht.porous1.fluid1.ins1             dim 1  sel [2  3]
+    ht.ltneb1                          dim 1  sel [1  2  3  4]
+
+[G] mapped quad mesh
+    edg1 deactivated
+    copy1 deactivated
+    attempt 1: hmax=0.0450 -> 1296 elements
+
+[H] stationary solve (single runAll)
+    lowerlimit update failed: 名称 'lowerlimit' 不是类 'com.comsol.clientapi.impl.SolverFeatureClient' 的实例可以访问的属性。
+    solve done in 31.8 s
+    nElem=1296  dofs(getU)=12069
+
+[I] field extraction
+    expressions: Ts=ht.porous.pm.T  Tf=ht.porous.fluid.T  coke=mass_frac_C  cO2=c_O2  p=p  uz=u_solid_z
+
+[J] verification gates
+    w_coke(z) profile [wt%, top->bottom]: 3.6048 3.1644 2.7765 2.4160 2.0754 1.7247 1.4044 1.0853 0.7408 0.4599 0.2539 0.1275
+    Ts(z)     profile [degC, top->bottom]: 484.89 507.75 507.81 506.64 504.78 502.25 499.61 496.49 492.38 487.81 483.40 480.68
+
+    GATE                                           VALUE          RESULT   DETAIL
+    G1 mesh/solution integrity                     12069          PASS     nElem=1296, DOF(getU)=12069, field nodes=1417, allFinite=1
+    G2 variable-section velocity conservation      1.7778         PASS     |uz_top|=0.3088 mm/s, |uz_bot|=0.1737 mm/s, ratio=1.7778 (theory 1.7778), flux_top=1100.0 kg/h, flux_bot=1100.0 kg/h (target 1100)
+    G3 combustion exotherm (peak Ts)               510.84         PASS     Ts_in=440.0 degC, Ts_max=510.8 degC, Tf_max=507.4 degC, Tg_out=499.8 degC
+    G4 decoking + O2 consumption                   0.087583       PASS     w_coke_in=3.800 wt%, w_coke_out=0.0876 wt%, c_O2 max=0.3770, min(pos)=0.00102 (ratio 370.7), negNodes=152, w_coke(z) monotone=1
+    G5 Darcy pressure drop                         821.01         PASS     p_max=821.0 Pa, p_out=0.0 Pa, dP_total=821.0 Pa (mean-inlet dP=618.2 Pa), monotone-violations=0
+    ALL GATES PASS = 1
+
+[K] rendering 2x3 cone field montage
+    written D:\资料-重整\学习资料\重整再生器\tmp\ds_benchmark_workspace\yunnan_cone_fields.png
+    png 2268x1766 px
+      tile(1,1): std=  48.1  non-white=30.0%
+      tile(1,2): std=  49.4  non-white=30.1%
+      tile(1,3): std=  70.6  non-white=30.0%
+      tile(2,1): std=  60.1  non-white=30.0%
+      tile(2,2): std=  64.2  non-white=30.6%
+      tile(2,3): std=  69.7  non-white=30.8%
+
+[L] cleaning stale plot groups and saving model
+    removed result group pg1
+    removed result group pg2
+    removed result group pg3
+    removed result group pg4
+    removed result group pg5
+    removed result group pg8
+    removed result group pg10
+    removed result group pg11
+    removed result group pg12
+    removed result group pg13
+    removed result group pg16
+    removed result group pg14
+    removed result group pg15
+    removed result group pg6
+    removed result group pg7
+    removed result group pg9
+    written D:\资料-重整\学习资料\重整再生器\tmp\ds_benchmark_workspace\yunnan_cone_solved.mph
+
+===== SUMMARY =====
+nElem            = 1296
+DOF (getU)       = 12069
+field nodes      = 1417
+solve time       = 31.8 s
+total wall time  = 88.7 s
+u_top/u_bot      = 1.77778 (theory 1.77778)
+Ts_max           = 510.84 degC
+w_coke_out       = 0.0876 wt%
+dP               = 821.0 Pa
+ALL GATES PASS   = 1

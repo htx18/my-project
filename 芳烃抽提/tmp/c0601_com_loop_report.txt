@@ -1,0 +1,20 @@
+=== C-0601 Python COM Closed-Loop Verification ===
+Connected (Dispatched): PetroSIM.Application.7.6
+Stepped c0601_bott Draw Rate -> 200.0 t/h
+Stepped c0601_bott Draw Rate -> 208.0 t/h
+Stepped c0601_bott Draw Rate -> 215.2 t/h
+Outlet 'Raffinate oil  ': T=83.61056054768648 C | MassFlow=50637.30571343584 kg/h
+  [KPI] Raffinate Benzene = 5.2762 wt% (Spec <= 1.80 wt%)
+Outlet 'wate to c0604  ': T=-32767.0 C | MassFlow=0.0 kg/h
+Outlet 'c0601_bott     ': T=154.26893900819 C | MassFlow=215191.79428656498 kg/h
+
+=== C-0601 Tray Profile vs MODEL_filled.xlsx ===
+  Tray  9: Model = 104.25 C | Excel DCS =  96.76 C | Diff =  +7.49 C
+  Tray 18: Model = 108.03 C | Excel DCS =  94.98 C | Diff = +13.05 C
+  Tray 32: Model = 109.18 C | Excel DCS = 100.66 C | Diff =  +8.52 C
+  Tray 45: Model = 101.54 C | Excel DCS = 105.65 C | Diff =  -4.11 C
+  Tray 50: Model = 118.45 C | Excel DCS = 105.65 C | Diff = +12.80 C
+  Tray 55: Model = 119.63 C | Excel DCS = 113.06 C | Diff =  +6.57 C
+  Tray 62: Model = 120.95 C | Excel DCS = 116.26 C | Diff =  +4.69 C
+
+[BIP Readback] UNIQUAC A(SULFOLANE, BZ_1*) = 30.30213234885095, A(BZ_1*, SULFOLANE) = 305.84555886309334

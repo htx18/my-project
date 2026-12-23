@@ -1,0 +1,68 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+After geom.run: NDomains = 1, NBoundaries = 4
+  Boundary 1: r=[0.75, 1.00], z=[0.00, 4.84]
+  Boundary 2: r=[0.75, 1.25], z=[0.00, 0.00]
+  Boundary 3: r=[1.00, 1.25], z=[4.84, 4.84]
+  Boundary 4: r=[1.25, 1.25], z=[0.00, 4.84]
+mesh1.map1 entities right after geom.run (before explicit set): []
+mesh1.map1 entities after explicit set([1]): [1]
+Before explicit set on ht.porous1 3rd-level subfeatures:
+  fluid1.ifl1: []
+  fluid1.ofl1: []
+  pm1.hs1    : [1]
+  pm1.temp1  : []
+After explicit set on ht.porous1 3rd-level subfeatures:
+  fluid1.ifl1: [4]
+  fluid1.ofl1: [1]
+  pm1.hs1    : [1]
+  pm1.temp1  : [3]
+Mesh built! Num elements = 12492
+{错误使用 my_step2_diagnose_direct_cone
+Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	以下特征遇到问题：
+	- 特征: 稳态求解器 1 (sol1/s1)
+
+	无法计算分离步骤 1 的初始残差。
+
+	未定义“多孔基体 1”所需的材料属性“kappa”
+
+Stack trace:
+	at xoperators.cpp. Row: 7608(Detail: :1)
+	at segregstatic.cpp. Row: 555(Detail: :0)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(Native Method)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(SourceFile:29)
+	at com.comsol.nativemph.d.j.a(SourceFile:30)
+	at com.comsol.nativeutil.runnable.h.run(SourceFile:129)
+	at com.comsol.solver.solution.SolverBase.a(SourceFile:256)
+	at com.comsol.solver.solution.SolverStationary.a(SourceFile:317)
+	at com.comsol.solver.solution.SolverBase.doExecute(SourceFile:75)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:280)
+	at com.comsol.solver.SolverOperation.addError(SourceFile:540)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:284)
+	at com.comsol.model.method.SolverSequenceMethod.doRun(SourceFile:2280)
+	at com.comsol.model.method.SolverSequenceMethod.doRunAll(SourceFile:3002)
+	at com.comsol.model.dbmodel.SolverSequenceDb.runAll(SourceFile:283)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 

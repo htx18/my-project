@@ -1,0 +1,370 @@
+========================================================================
+=== 1. GLOBAL PARAMETERS (model.param) ===
+========================================================================
+  rho_pe             = rho_b/(1-epsilon_b)       | Density individual pellet
+  epsilon_b          = 0.4[1]                    | Porosity of bed
+  epsilon_pe         = 1-rho_pe/rho_skel         | Porosity of pellet
+  r_pe               = 8.5e-4[m]                 | 颗粒半径
+  H_bed              = 1.41[m]                   | 单段床层高度
+  R_in               = 0.25[m]                   | 中心管半径 (目测)
+  R_out              = 0.55[m]                   | 外筛网半径 (目测)
+  A_cross_s          = pi*(R_out^2 - R_in^2)     | 固相流通截面积
+  A_side             = 2*pi*R_out*H_bed          | 气相入口侧面积
+  P_abs              = 0.59[MPa]                 | 绝对压力 (表3-2 PI3003A: 0.49+0.1)
+  rho_b              = 560[kg/m^3]               | 催化剂堆积密度 (文本)
+  M_cat              = 495.4[kg/h]               | 催化剂循环速率 (表3-2 11.19数据)
+  Q_gas_std          = 7769[m^3/h]               | 一段进气标况流量 (FI3027 - FIC3035)
+  Q_makeup_std       = 31.5[m^3/h]               | 二段补气标况流量 (表3-2 FIC3002)
+  T_solid_in         = 452.6[degC]               | 催化剂入口温度 (表3-2 TI3004)
+  w_coke_in          = 0.0323                    | 待生积碳量 3.68% (表3-2)
+  T_gas_in1          = 471.3[degC]               | 一段进气温度 (表3-2 TI3070)
+  y_O2_in1           = 0.0060                    | 一段进气氧含量 0.60% (表3-2 AIC3001)
+  c_C_0              = rho_b * w_coke_in / 0.012[kg/mol] | 焦炭浓度
+  z_velocity         = -(M_cat) / (rho_b * A_cross_s) | 催化剂流速
+  Velocity_Inward    = (Q_gas_std * (1[atm]/P_abs) * ((T_gas_in1)/293.15[K])) / A_side | 一段进气速度
+  c_O2_0             = (P_abs / (8.314[J/(mol*K)] * (T_gas_in1))) * y_O2_in1 | 一段进气浓度
+  Velocity_Inward_2  = ((Q_gas_std + Q_makeup_std) * (1[atm]/P_abs) * (T_gas_in1/293.15[K])) / A_side | 二段进气速度
+  T_bed1_F_exp       = 447.9[degC]               | 一段床层温度 (上部/预热区) - TI3005F
+  T_bed1_D_exp       = 509.4[degC]               | 一段床层温度 (峰值/燃烧区) - TI3005D
+  T_bed1_E_exp       = 508.9[degC]               | 一段床层温度 (峰值/燃烧区) - TI3005E
+  T_bed1_B_exp       = 482.0[degC]               | 一段床层温度 (下部) - TI3005B
+  T_bed1_C_exp       = 475.4[degC]               | 一段床层温度 (下部) - TI3005C
+  T_bed1_G_exp       = 452.2[degC]               | 一段床层温度 (上部/预热区) - TI3005G
+  T_exp_Top          = 450[degC]                 | "上部温度目标 (TI3005 F/G 均值)"
+  T_exp_Peak         = 509[degC]                 | "峰值温度目标 (TI3005 D/E 均值)"
+  T_exp_Bot          = 479[degC]                 | "下部温度目标 (TI3005 B/C 均值)"
+  T_out1_exp         = 476.8[degC]               | 一段烧焦气出口温度 (TI3005)
+  T_out2_exp         = 477.3[degC]               | 二段烧焦气出口温度 (TI3050)
+  T_bed2_Top_exp     = 468.3[degC]               | 二段烧焦区上部温度 (TI3006)
+  y_O2_out2_exp      = 0.0032                    | 二段出口氧摩尔分数 0.32% (AIC3003)
+  c_O2_out2_exp      = (P_abs / (8.314[J/(mol*K)] * (T_out2_exp))) * y_O2_out2_exp | 二段出口氧浓度目标值 (mol/m^3)
+  DP_bed_exp         = 1210[Pa]                  | "烧焦段压差 1.21kPa (PDIC3006-DCS图1)"
+  rho_skel           = 3900[kg/m^3]              | "氧化铝骨架真密度"
+  alpha_h_gs         = 3850[W/m^3/K]             | 
+  alpha_reaction     = 11.18e-3[m^3/(mol*s)]     | 
+  E_a                = -130000[J/mol]            | 
+  Ra1                = 0.25[m]                   | 
+  Ra2                = 0.55[m]                   | 
+  Ra3                = 0.65[m]                   | 
+  H1                 = 1.41[m]                   | 
+
+========================================================================
+=== 2. VARIABLES (model.variable) ===
+========================================================================
+  [Variable Group] var1 (Entities [])
+    ├── T0                 = 709[K]                                        | 
+    ├── rA                 = alpha_reaction * exp((E_a / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * max(1e-5,c_O2 * c_C/1[mol^2/m^6])^0.5 * 1[mol^2/m^6] * flc2hs(c_O2, 0.01) | 
+    ├── rA3                = 777.8[mol*kg/(m^3*min)] * 0.0402[1/min] * exp((-166135[J/mol] / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * (P_O2_bar^0.8128) * (mass_frac_C^0.61) * flc2hs(c_O2, 0.01[mol/m^3]) | 
+    ├── P_O2_bar           = max(c_O2 * 8.314[J/(mol*K)] * T / 1e5[Pa], 1e-5) | 
+    ├── mass_frac_C        = max((c_C * 0.012[kg/mol]) / 560[kg/m^3], 1e-6) | 
+    ├── rA4                = 5e-4[m^3/(mol*s)] * exp((-130000[J/mol] / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * c_O2 * c_C * flc2hs(c_O2, 0.01[mol/m^3]) | 
+
+========================================================================
+=== 3. GEOMETRY (geom1) ===
+========================================================================
+  NDomains = 5, NBoundaries = 18
+  [Geom Feature] r1       | Type: Rectangle       | Active: 1
+  [Geom Feature] r2       | Type: Rectangle       | Active: 1
+  [Geom Feature] r3       | Type: Rectangle       | Active: 1
+  [Geom Feature] ls1      | Type: LineSegment     | Active: 1
+  [Geom Feature] ls2      | Type: LineSegment     | Active: 1
+  [Geom Feature] fin      | Type: Finalize        | Active: 1
+
+========================================================================
+=== 4. COUPLING OPERATORS (model.cpl) ===
+========================================================================
+  [CPL] intop1                 | Type: Integration          | Active: 1 | Entities: [9]
+    ├── opname = intop1
+    ├── method = integration
+  [CPL] aveop1                 | Type: Average              | Active: 1 | Entities: [12]
+    ├── opname = aveop1
+  [CPL] aveop2                 | Type: Average              | Active: 1 | Entities: [9]
+    ├── opname = aveop2
+  [CPL] bndsim1                | Type: BoundarySimilarity   | Active: 1 | Entities: [12]
+    ├── opname = bndsim1
+    ├── method = usetol
+    ├── exttol = 0.3
+  [CPL] bndsim2                | Type: BoundarySimilarity   | Active: 1 | Entities: [9]
+    ├── opname = bndsim2
+    ├── method = usetol
+    ├── exttol = 0.3
+  [CPL] builder_integrate1     | Type: Integration          | Active: 1 | Entities: [6]
+    ├── opname = root.comp1.dl.out1.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate2     | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.dl.out1.intIntBnd
+    ├── method = integration
+  [CPL] builder_average1       | Type: Average              | Active: 1 | Entities: [12]
+    ├── opname = root.comp1.dl.inl2.ave
+  [CPL] builder_integrate3     | Type: Integration          | Active: 1 | Entities: [9]
+    ├── opname = root.comp1.dl.out2.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate4     | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.dl.out2.intIntBnd
+    ├── method = integration
+  [CPL] builder_average2       | Type: Average              | Active: 1 | Entities: [14]
+    ├── opname = root.comp1.dl.inl1.ave
+  [CPL] builder_integrate5     | Type: Integration          | Active: 1 | Entities: [14]
+    ├── opname = root.comp1.tds.in1.int
+    ├── method = integration
+  [CPL] builder_integrate6     | Type: Integration          | Active: 1 | Entities: [12]
+    ├── opname = root.comp1.tds.in2.int
+    ├── method = integration
+  [CPL] builder_integrate7     | Type: Integration          | Active: 1 | Entities: [6  9]
+    ├── opname = root.comp1.tds.out1.int
+    ├── method = integration
+  [CPL] builder_integrate8     | Type: Integration          | Active: 1 | Entities: [11]
+    ├── opname = root.comp1.tds2.in1.int
+    ├── method = integration
+  [CPL] builder_integrate9     | Type: Integration          | Active: 1 | Entities: [7]
+    ├── opname = root.comp1.tds2.out1.int
+    ├── method = integration
+  [CPL] src_avg_pc11           | Type: Average              | Active: 1 | Entities: [8]
+    ├── opname = src_avg_pc1
+  [CPL] dst_avg_pc11           | Type: Average              | Active: 1 | Entities: [10]
+    ├── opname = dst_avg_pc1
+  [CPL] src2dst_pc11           | Type: BoundarySimilarity   | Active: 1 | Entities: [8]
+    ├── opname = src2dst_pc1
+    ├── method = usetol
+    ├── exttol = 0.3
+  [CPL] dst2src_pc11           | Type: BoundarySimilarity   | Active: 1 | Entities: [10]
+    ├── opname = dst2src_pc1
+    ├── method = usetol
+    ├── exttol = 0.3
+  [CPL] builder_integrate10    | Type: Integration          | Active: 1 | Entities: [6   7   8   9  10  11  12  14]
+    ├── opname = intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate11    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = intIntBnd
+    ├── method = integration
+  [CPL] builder_integrate12    | Type: Integration          | Active: 1 | Entities: [3  4]
+    ├── opname = intDom
+    ├── method = integration
+  [CPL] builder_integrate13    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = intIntLine
+    ├── method = integration
+  [CPL] builder_integrate14    | Type: Integration          | Active: 1 | Entities: [4   5   6   7   8   9  10  11]
+    ├── opname = intLine
+    ├── method = integration
+  [CPL] builder_integrate15    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = intAxis
+    ├── method = integration
+  [CPL] builder_integrate16    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = intPnt
+    ├── method = integration
+  [CPL] builder_integrate17    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.intBndUp
+    ├── method = integration
+  [CPL] builder_integrate18    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.intExtBndUp
+    ├── method = integration
+  [CPL] builder_integrate19    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.intIntBnd
+    ├── method = integration
+  [CPL] builder_integrate20    | Type: Integration          | Active: 1 | Entities: [3  4]
+    ├── opname = root.comp1.ht.porous1.intDom
+    ├── method = integration
+  [CPL] builder_integrate21    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.intIntLine
+    ├── method = integration
+  [CPL] builder_integrate22    | Type: Integration          | Active: 1 | Entities: [6   7   8   9  10  11  12  14]
+    ├── opname = root.comp1.ht.porous1.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate23    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.intExtBndDown
+    ├── method = integration
+  [CPL] builder_integrate24    | Type: Integration          | Active: 1 | Entities: [6   7   8   9  10  11  12  14]
+    ├── opname = root.comp1.ht.porous1.intBndDown
+    ├── method = integration
+  [CPL] builder_integrate25    | Type: Integration          | Active: 1 | Entities: [7  11]
+    ├── opname = root.comp1.ht.porous1.fluid1.ins1.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate26    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.fluid1.ins1.intIntBnd
+    ├── method = integration
+  [CPL] builder_integrate27    | Type: Integration          | Active: 1 | Entities: [7  11]
+    ├── opname = root.comp1.ht.porous1.fluid1.ins1.intBnd
+    ├── method = integration
+  [CPL] builder_integrate28    | Type: Integration          | Active: 1 | Entities: [14]
+    ├── opname = root.comp1.ht.porous1.fluid1.ifl1.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate29    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.fluid1.ifl1.intIntBnd
+    ├── method = integration
+  [CPL] builder_integrate30    | Type: Integration          | Active: 1 | Entities: [14]
+    ├── opname = root.comp1.ht.porous1.fluid1.ifl1.intBnd
+    ├── method = integration
+  [CPL] builder_integrate31    | Type: Integration          | Active: 1 | Entities: [12]
+    ├── opname = root.comp1.ht.porous1.fluid1.ifl2.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate32    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.fluid1.ifl2.intIntBnd
+    ├── method = integration
+  [CPL] builder_integrate33    | Type: Integration          | Active: 1 | Entities: [12]
+    ├── opname = root.comp1.ht.porous1.fluid1.ifl2.intBnd
+    ├── method = integration
+  [CPL] builder_integrate34    | Type: Integration          | Active: 1 | Entities: [6  9]
+    ├── opname = root.comp1.ht.porous1.fluid1.ofl1.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate35    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.fluid1.ofl1.intIntBnd
+    ├── method = integration
+  [CPL] builder_integrate36    | Type: Integration          | Active: 1 | Entities: [6  9]
+    ├── opname = root.comp1.ht.porous1.fluid1.ofl1.intBnd
+    ├── method = integration
+  [CPL] builder_integrate37    | Type: Integration          | Active: 1 | Entities: [6   7   9  12  14]
+    ├── opname = root.comp1.ht.porous1.pm1.ins1.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate38    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.pm1.ins1.intIntBnd
+    ├── method = integration
+  [CPL] builder_integrate39    | Type: Integration          | Active: 1 | Entities: [6   7   9  12  14]
+    ├── opname = root.comp1.ht.porous1.pm1.ins1.intBnd
+    ├── method = integration
+  [CPL] builder_integrate40    | Type: Integration          | Active: 1 | Entities: [11]
+    ├── opname = root.comp1.ht.porous1.pm1.temp1.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate41    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.porous1.pm1.temp1.intIntBnd
+    ├── method = integration
+  [CPL] builder_integrate42    | Type: Integration          | Active: 1 | Entities: [11]
+    ├── opname = root.comp1.ht.porous1.pm1.temp1.intBnd
+    ├── method = integration
+  [CPL] builder_integrate43    | Type: Integration          | Active: 1 | Entities: [8  10]
+    ├── opname = root.comp1.ht.pc1.intExtBnd
+    ├── method = integration
+  [CPL] builder_integrate44    | Type: Integration          | Active: 1 | Entities: []
+    ├── opname = root.comp1.ht.pc1.intIntBnd
+    ├── method = integration
+  [CPL] builder_integrate45    | Type: Integration          | Active: 1 | Entities: [8  10]
+    ├── opname = root.comp1.ht.pc1.intBnd
+    ├── method = integration
+  [CPL] src_avg_pc12           | Type: Average              | Active: 1 | Entities: [8]
+    ├── opname = src_avg_pc1
+  [CPL] dst_avg_pc12           | Type: Average              | Active: 1 | Entities: [10]
+    ├── opname = dst_avg_pc1
+  [CPL] src2dst_pc12           | Type: BoundarySimilarity   | Active: 1 | Entities: [8]
+    ├── opname = src2dst_pc1
+    ├── method = usetol
+    ├── exttol = 0.3
+  [CPL] dst2src_pc12           | Type: BoundarySimilarity   | Active: 1 | Entities: [10]
+    ├── opname = dst2src_pc1
+    ├── method = usetol
+    ├── exttol = 0.3
+
+========================================================================
+=== 5. PHYSICS INTERFACES & FEATURES (model.physics) ===
+========================================================================
+
+  [Physics] dl     | Type: PorousMediaFlowDarcy         | Active: 1 | Domains: [3  4]
+    ├── [Feature] porous1    | Type: PorousMedium                     | Active: 1 | Selection: [3  4]
+    ├── [Feature] axi1       | Type: AxialSymmetry                    | Active: 1 | Selection: []
+    ├── [Feature] nf1        | Type: NoFlow                           | Active: 1 | Selection: [7   8  10  11]
+    ├── [Feature] gr1        | Type: Gravity                          | Active: 0 | Selection: []
+    ├── [Feature] init1      | Type: init                             | Active: 1 | Selection: [3  4]
+    ├── [Feature] dcont1     | Type: Continuity                       | Active: 0 | Selection: []
+    ├── [Feature] out1       | Type: Outlet                           | Active: 1 | Selection: [6]
+    │     • BoundaryCondition    = Pressure
+    │     • p0                   = P_abs
+    ├── [Feature] inl2       | Type: Inlet                            | Active: 1 | Selection: [12]
+    │     • BoundaryCondition    = Velocity
+    │     • U0                   = Velocity_Inward_2-Velocity_Inward
+    │     • p0                   = 0
+    ├── [Feature] out2       | Type: Outlet                           | Active: 1 | Selection: [9]
+    │     • BoundaryCondition    = Pressure
+    │     • p0                   = bndsim1(p)
+    ├── [Feature] inl1       | Type: Inlet                            | Active: 1 | Selection: [14]
+    │     • BoundaryCondition    = Velocity
+    │     • U0                   = Velocity_Inward
+    │     • p0                   = 0
+
+  [Physics] tds    | Type: DilutedSpecies               | Active: 1 | Domains: [3  4]
+    ├── [Feature] cdm1       | Type: ConvectionDiffusionMigration     | Active: 1 | Selection: [3  4]
+    │     • u_src                = root.comp1.dl.u
+    │     • u                    = 0
+    ├── [Feature] axi1       | Type: AxialSymmetry                    | Active: 1 | Selection: []
+    ├── [Feature] nflx1      | Type: NoFlux                           | Active: 1 | Selection: [7   8  10  11]
+    ├── [Feature] init1      | Type: init                             | Active: 1 | Selection: [3  4]
+    │     • initc                = 0.
+    ├── [Feature] dcont1     | Type: Continuity                       | Active: 0 | Selection: []
+    ├── [Feature] in1        | Type: Inflow                           | Active: 1 | Selection: [14]
+    │     • c0                   = c_O2_0
+    ├── [Feature] in2        | Type: Inflow                           | Active: 1 | Selection: [12]
+    │     • c0                   = aveop2(c_O2)+0.21*Q_makeup_std/Q_gas_std*P_abs/R_const/aveop2(T)
+    ├── [Feature] out1       | Type: Outflow                          | Active: 1 | Selection: [6  9]
+    ├── [Feature] reac1      | Type: Reactions                        | Active: 1 | Selection: [3  4]
+    │     • R_c_O2               = -rA
+    ├── [Feature] pc1        | Type: PeriodicCondition                | Active: 0 | Selection: [9  12]
+
+  [Physics] tds2   | Type: DilutedSpecies               | Active: 1 | Domains: [3  4]
+    ├── [Feature] cdm1       | Type: ConvectionDiffusionMigration     | Active: 1 | Selection: [3  4]
+    │     • u_src                = userdef
+    │     • u                    = 0
+    ├── [Feature] axi1       | Type: AxialSymmetry                    | Active: 1 | Selection: []
+    ├── [Feature] nflx1      | Type: NoFlux                           | Active: 1 | Selection: [6   9  12  14]
+    ├── [Feature] init1      | Type: init                             | Active: 1 | Selection: [3  4]
+    │     • initc                = c_C_0
+    ├── [Feature] dcont1     | Type: Continuity                       | Active: 0 | Selection: []
+    ├── [Feature] in1        | Type: Inflow                           | Active: 1 | Selection: [11]
+    │     • c0                   = c_C_0
+    ├── [Feature] out1       | Type: Outflow                          | Active: 1 | Selection: [7]
+    ├── [Feature] reac1      | Type: Reactions                        | Active: 1 | Selection: [3  4]
+    │     • R_c_C                = -rA
+    ├── [Feature] pc1        | Type: PeriodicCondition                | Active: 1 | Selection: [8  10]
+
+  [Physics] ht     | Type: PorousMediaHeatTransfer      | Active: 1 | Domains: [3  4]
+    ├── [Feature] porous1    | Type: PorousMediumHeatTransferModel    | Active: 1 | Selection: [3  4]
+    │     • PorousMediumType     = LocalThermalNonequilibrium
+    │     • q_sf                 = alpha_h_gs
+    │     • d_p                  = r_pe*2
+    ├── [Feature] init1      | Type: init                             | Active: 1 | Selection: []
+    │     • Tinit                = T0
+    ├── [Feature] axi1       | Type: AxialSymmetry                    | Active: 1 | Selection: []
+    ├── [Feature] ins1       | Type: ThermalInsulation                | Active: 1 | Selection: []
+    ├── [Feature] idi1       | Type: IsothermalDomainInterface        | Active: 0 | Selection: []
+    ├── [Feature] ltneb1     | Type: LocalThermalNonequilibriumBoundary | Active: 1 | Selection: [6   7   8   9  10  11  12  14]
+    ├── [Feature] os1        | Type: OpaqueSurface                    | Active: 0 | Selection: []
+    ├── [Feature] dcont1     | Type: Continuity                       | Active: 0 | Selection: []
+    ├── [Feature] hs1        | Type: HeatSource                       | Active: 1 | Selection: []
+    │     • Q0                   = rA * 393500 [J/mol]
+    ├── [Feature] ifl1       | Type: Inflow                           | Active: 1 | Selection: []
+    │     • Tustr                = T0
+    ├── [Feature] ifl2       | Type: Inflow                           | Active: 1 | Selection: []
+    │     • Tustr                = T0
+    ├── [Feature] ofl1       | Type: ConvectiveOutflow                | Active: 1 | Selection: []
+    ├── [Feature] temp1      | Type: TemperatureBoundary              | Active: 1 | Selection: []
+    │     • T0                   = T0+20
+    ├── [Feature] pc1        | Type: PeriodicHeat                     | Active: 1 | Selection: [8  10]
+    ├── [Feature] pc2        | Type: PeriodicHeat                     | Active: 0 | Selection: [9  12]
+
+========================================================================
+=== 6. MESH SEQUENCE (mesh1) ===
+========================================================================
+  [Mesh Feature] size       | Type: MeshSizeDefault    | Active: 1 | Selection: []
+  [Mesh Feature] edg1       | Type: Edge               | Active: 1 | Selection: [8]
+  [Mesh Feature] copy1      | Type: Copy               | Active: 1 | Selection: []
+  [Mesh Feature] map1       | Type: Map                | Active: 1 | Selection: [3  4]
+  [Mesh Feature] ftri3      | Type: FreeTri            | Active: 0 | Selection: [3  4]
+  [Mesh Feature] size1      | Type: Size               | Active: 0 | Selection: [1  2  5]
+  [Mesh Feature] ftri2      | Type: FreeTri            | Active: 0 | Selection: [1  2  5]
+
+========================================================================
+=== 7. STUDY & SOLVER SEQUENCE (std1 / sol1) ===
+========================================================================
+  [Study Step] stat       | Type: Stationary         | Active: 1
+  [Solver Feature] st1        | Type: StudyStep          | Active: 1
+  [Solver Feature] v1         | Type: Variables          | Active: 1
+    ├── [Sub] comp1_c_C    | Type: Field              | Active: 1 | Sel: []
+    ├── [Sub] comp1_c_O2   | Type: Field              | Active: 1 | Sel: []
+    ├── [Sub] comp1_ht_porous_fluid_T | Type: Field              | Active: 1 | Sel: []
+    ├── [Sub] comp1_ht_porous_pm_T | Type: Field              | Active: 1 | Sel: []
+    ├── [Sub] comp1_p      | Type: Field              | Active: 1 | Sel: []
+  [Solver Feature] s1         | Type: Stationary         | Active: 1
+    ├── [Sub] dDef         | Type: Direct             | Active: 0 | Sel: []
+    ├── [Sub] aDef         | Type: Advanced           | Active: 1 | Sel: []
+    ├── [Sub] fc1          | Type: FullyCoupled       | Active: 0 | Sel: []
+    ├── [Sub] se1          | Type: Segregated         | Active: 1 | Sel: []
+    ├── [Sub] d1           | Type: Direct             | Active: 1 | Sel: []
+    ├── [Sub] i1           | Type: Iterative          | Active: 0 | Sel: []
+    ├── [Sub] i2           | Type: Iterative          | Active: 0 | Sel: []
+    ├── [Sub] i3           | Type: Iterative          | Active: 0 | Sel: []

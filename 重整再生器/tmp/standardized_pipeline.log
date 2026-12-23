@@ -1,0 +1,137 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[SOP Step 0] Connected to COMSOL Multiphysics Server on port 2036.
+
+>>> [Step 1/5] Loading Qilu benchmark model: Regenerator14.mph...
+Qilu benchmark model loaded successfully!
+
+>>> [Step 2/5] Injecting realistic Yunnan DCS industrial feed parameters...
+Industrial parameters successfully updated!
+
+>>> [Step 3/5] Decoupling inter-stage operators and shrinking physics domains...
+Shrinking physics domain selection to Domain 4...
+Coupling operators deactivated successfully!
+
+>>> [Step 4/5] Performing geometric surgery: Polygon conical bed...
+Removed redundant geometric features (r1, r2, r3, ls1, ls2).
+Conical trapezoid polygon pol1 built and geometry finalized!
+Rewiring functional boundary conditions to new boundaries (1~4)...
+Defining height-dependent mass conservation velocity field u_solid_z...
+
+>>> [Step 5/5] Re-meshing and solving Yunnan conical model...
+{错误使用 standardized_pipeline
+Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: A problem occurred when building mesh feature X in Y#复制 1#网格 1
+Messages:
+	在“网格 1”中构建网格特征“复制 1”时出现问题。
+
+	必须指定源。
+
+Stack trace:
+	at meshcopy.cpp. Row: 652(Detail: :0)
+	at com.comsol.nativejni.mesh.Mesh.copy(Native Method)
+	at com.comsol.nativejni.mesh.Mesh.copy(SourceFile:364)
+	at com.comsol.nativemph.mesh.Mesh.a(SourceFile:213)
+	at com.comsol.nativemph.mesh.Mesh.a(SourceFile:228)
+	at com.comsol.nativemph.mesh.a.a(SourceFile:31)
+	at com.comsol.nativeutil.runnable.h.run(SourceFile:129)
+	at com.comsol.geommesh.mesh.MeshCopyGeneral.doBuild(SourceFile:437)
+	at com.comsol.geommesh.mesh.MeshOperation.build(SourceFile:509)
+	at com.comsol.model.method.MeshSequenceMethod.a(SourceFile:2566)
+	at com.comsol.model.method.MeshSequenceMethod.a(SourceFile:2483)
+	at com.comsol.model.method.MeshSequenceMethod.run(SourceFile:2273)
+	at com.comsol.model.method.MeshSequenceMethod.run(SourceFile:2326)
+	at com.comsol.model.method.MeshSequenceMethod.run(SourceFile:2038)
+	at com.comsol.model.dbmodel.MeshSequenceDb.run(SourceFile:547)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[SOP Step 0] Connected to COMSOL Multiphysics Server on port 2036.
+
+>>> [Step 1/5] Loading Qilu benchmark model: Regenerator14.mph...
+Qilu benchmark model loaded successfully!
+
+>>> [Step 2/5] Injecting realistic Yunnan DCS industrial feed parameters...
+Industrial parameters successfully updated!
+
+>>> [Step 3/5] Decoupling inter-stage operators and shrinking physics domains...
+Mesh feature copy1 deactivated successfully!
+Coupling operators and stage-2 physics deactivated successfully!
+
+>>> [Step 4/5] Performing geometric surgery: Polygon conical bed...
+Removed redundant geometric features (r1, r2, r3, ls1, ls2).
+Conical trapezoid polygon pol1 built and geometry finalized!
+Shrinking physics domains to single domain 1...
+Rewiring functional boundary conditions to new boundaries (1~4)...
+Defining height-dependent mass conservation velocity field u_solid_z...
+
+>>> [Step 5/5] Re-meshing and solving Yunnan conical model...
+Mapped mesh built successfully!
+Executing solver sequence sol1...
+*** SOLVER CONVERGED SUCCESSFULLY! Elapsed time: 3.38 seconds ***
+Extracting solution fields and validating convergence...
+Saved solution fields to: Regenerator14_yunnan_cone_verified_res.mat
+Saved solved model to: Regenerator14_yunnan_cone_verified.mph
+
+=========================================================================
+=== STANDARDIZED RE-MODELING PIPELINE COMPLETED IN A SINGLE PASS! ===
+=========================================================================
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[SOP Step 0] Connected to COMSOL Multiphysics Server on port 2036.
+
+>>> [Step 1/5] Loading Qilu benchmark model: Regenerator14.mph...
+Qilu benchmark model loaded successfully!
+
+>>> [Step 2/5] Injecting realistic Yunnan DCS industrial feed parameters...
+Industrial parameters successfully updated!
+
+>>> [Step 3/5] Decoupling inter-stage operators and shrinking physics domains...
+Mesh feature copy1 deactivated successfully!
+Coupling operators and stage-2 physics deactivated successfully!
+
+>>> [Step 4/5] Performing geometric surgery: Polygon conical bed...
+Removed redundant geometric features (r1, r2, r3, ls1, ls2).
+Conical trapezoid polygon pol1 built and geometry finalized!
+Shrinking physics domains to single domain 1...
+Explicitly assigning Domain 1 to reactions, heat sources, and porous properties...
+Rewiring functional boundary conditions to new boundaries (1~4)...
+Defining height-dependent mass conservation velocity field u_solid_z...
+
+>>> [Step 5/5] Re-meshing and solving Yunnan conical model...
+Mesh built successfully!
+Updating solution sequence and solving study std1...
+*** SOLVER CONVERGED SUCCESSFULLY! Elapsed time: 3.21 seconds ***
+Extracting solution fields and validating convergence...
+Saved solution fields to: Regenerator14_yunnan_cone_verified_res.mat
+Saved solved model to: Regenerator14_yunnan_cone_verified.mph
+
+=========================================================================
+=== STANDARDIZED RE-MODELING PIPELINE COMPLETED IN A SINGLE PASS! ===
+=========================================================================

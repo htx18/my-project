@@ -1,0 +1,30 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+====================================================================
+=== 1. 物理场激活特征及选择集对账 (Physics Features & Selections) ===
+====================================================================
+
+>>> 物理场: dl
+{错误使用 diff_models
+Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: Variable refers to an object which is no longer in the model
+Messages:
+	变量指向了一个不再存在于模型的对象。
+
+Stack trace:
+	at com.comsol.bridge.command.c.run(SourceFile:60)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 

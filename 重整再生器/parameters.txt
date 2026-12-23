@@ -1,0 +1,47 @@
+rho_pe 0.68[g/cm^3] "Density individual pellet"
+epsilon_b 1-rho_b/rho_pe "Porosity of bed"
+epsilon_pe 0.70[1] "Porosity of pellet"
+r_pe 8.5e-4[m] 颗粒半径
+H_bed 1.41[m] 单段床层高度
+R_in 0.25[m] "中心管半径 (目测)"
+R_out 0.55[m] "外筛网半径 (目测)"
+A_cross_s "pi*(R_out^2 - R_in^2)" 固相流通截面积
+A_side 2*pi*R_out*H_bed 气相入口侧面积
+P_abs 0.59[MPa] "绝对压力 (表3-2 PI3003A: 0.49+0.1)"
+rho_b 560[kg/m^3] "催化剂堆积密度 (文本)"
+	M_cat 495.4[kg/h] "催化剂循环速率 (表3-2 11.19数据)"
+	Q_gas_std 7769[m^3/h] "一段进气标况流量 (FI3027 - FIC3035)"
+	Q_makeup_std 31.5[m^3/h] "二段补气标况流量 (表3-2 FIC3002)"
+	T_solid_in 452.6[degC] "催化剂入口温度 (表3-2 TI3004)"
+	w_coke_in 0.0368 "待生积碳量 3.68% (表3-2)"
+T_gas_in1 471.3[degC] "一段进气温度 (表3-2 TI3070)"
+y_O2_in1 0.0060 "一段进气氧含量 0.60% (表3-2 AIC3001)"
+c_C_0 "rho_b * w_coke_in / 0.012[kg/mol]" 焦炭浓度
+z_velocity "-(M_cat) / (rho_b * A_cross_s)" 催化剂流速
+Velocity_Inward "(Q_gas_std * (1[atm]/P_abs) * ((T_gas_in1)/273.15[K])) / A_side" 一段进气速度
+c_O2_0 "(P_abs / (8.314[J/(mol*K)] * (T_gas_in1))) * y_O2_in1" 一段进气浓度
+Velocity_Inward_2 "((Q_gas_std + Q_makeup_std) * (1[atm]/P_abs) * (T_gas_in1/273.15[K])) / A_side" 二段进气速度
+
+
+T_bed1_F_exp 447.9[degC] "一段床层温度 (上部/预热区) - TI3005F"
+T_bed1_D_exp 509.4[degC] "一段床层温度 (峰值/燃烧区) - TI3005D"
+T_bed1_E_exp 508.9[degC] "一段床层温度 (峰值/燃烧区) - TI3005E"
+T_bed1_B_exp 482.0[degC] "一段床层温度 (下部) - TI3005B"
+T_bed1_C_exp 475.4[degC] "一段床层温度 (下部) - TI3005C"
+T_bed1_G_exp 452.2[degC] "一段床层温度 (上部/预热区) - TI3005G"
+T_exp_Top    450[degC]         "上部温度目标 (TI3005 F/G 均值)"
+T_exp_Peak   509[degC]         "峰值温度目标 (TI3005 D/E 均值)"
+T_exp_Bot    479[degC]         "下部温度目标 (TI3005 B/C 均值)"
+T_out1_exp 476.8[degC] "一段烧焦气出口温度 (TI3005)"
+T_out2_exp 477.3[degC] "二段烧焦气出口温度 (TI3050)"
+T_bed2_Top_exp 468.3[degC] "二段烧焦区上部温度 (TI3006)"
+y_O2_out2_exp 0.0032 "二段出口氧摩尔分数 0.32% (AIC3003)"
+c_O2_out2_exp "(P_abs / (8.314[J/(mol*K)] * (T_out2_exp))) * y_O2_out2_exp" "二段出口氧浓度目标值 (mol/m^3)"
+DP_bed_exp   1210[Pa]          "烧焦段压差 1.21kPa (PDIC3006-DCS图1)"
+
+
+1. 调整烧炭反应动力学
+2. 调整烧氢反应动力学
+3. 调整气固换热系数
+4. 调整床层导热系数
+5. 调整反应热值

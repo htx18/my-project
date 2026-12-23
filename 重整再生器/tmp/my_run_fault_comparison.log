@@ -1,0 +1,22 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+=== [STEP 1] Loading Base Model & Running Arbitrary-Depth Recursive Inspection ===
+Exported 135 DAG nodes to my_full_recursive_dag.txt
+
+=== [STEP 2] Applying Conical Geometry & 4-Layer Explicit Re-anchoring ===
+[REBIND] Auto-detected boundaries: gas_out=1, cat_out=2, cat_in=3, gas_in=4
+[REBIND] Four-layer explicit re-anchoring and stale PlotGroup cleanup completed.
+
+=== [STEP 3A] Solving CASE A: Normal Conical Operation (Sparse Mesh hauto=5) ===
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.00 (z=2.60m, L=1.30m), alpha_skew=0.00
+[VERIFY PASS] Solved in 19.81s | Elem=4968 | DOFs=43111 | Ts=[440.0, 510.8]C | DP=819.5 Pa | Outlet Coke=0.024 wt%
+
+=== [STEP 3B] Solving CASE B: Johnson Screen Clogging (92%) + Catalyst Maldistribution (0.45) ===
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.92 (z=2.60m, L=1.30m), alpha_skew=0.45
+[VERIFY PASS] Solved in 20.80s | Elem=4968 | DOFs=43111 | Ts=[440.0, 510.3]C | DP=973.2 Pa | Outlet Coke=0.000 wt%
+
+=== [STEP 4] Rendering Side-by-Side Comparison Plot (Normal vs. Fault) ===
+[DONE] Saved comparison figure to: d:\资料-重整\学习资料\重整再生器\tmp\my_yunnan_fault_comparison.png

@@ -1,0 +1,8 @@
+== session3b start 02:44:29
+loaded
+boundary 1 r= None z= None
+boundary 2 r= None z= None
+boundary 3 r= None z= None
+boundary 4 r= None z= None
+boundary 5 r= None z= None
+FAILED: FlException('com.comsol.model.data.SelectionOutOfBoundsException: Illegal_input_vector_illegal_entity_number')

@@ -1,0 +1,9 @@
+=== Aspen Plus V11.0 UNIQUAC (UNIQ-1) Binary Interaction Parameters ===
+Temperature Unit (TUNITLABEL): F
+Total component pairs in UNIQ-1 (VAL3\UNIQ): 0
+
+
+--- After Run2 ---
+Temperature Unit (TUNITLABEL): F
+Total component pairs in UNIQ-1 (VAL3\UNIQ): 0
+

@@ -1,0 +1,21 @@
+=== solve_c0601_standalone.py v5 Started ===
+Report Path: C:\Users\Administrator\c0601_solve_report.txt
+Opened Case: C:\Users\Administrator\Desktop\芳烃抽提20260826.ksc
+Basis-3 Components loaded: 100
+Set redundant 'C-0601-1' IsIgnored = True
+Temporarily set 'C-0601' IsIgnored = True during feed flash...
+  [Comp Set OK] 'TO C0601 SOLVENT' via ComponentMassFraction.SetValues(vec, '') (sum=1.0000)
+[BIP Check] Checked 11 components -> missing (-32767) pairs: 2
+  Sample missing pairs: [('C6O_1*', 'SULFOLANE'), ('SULFOLANE', 'C6O_1*')]
+  [Comp Set OK] 'C6 fraction TO  C0601 FEED' via ComponentMassFraction.SetValues(vec, '') (sum=1.0000)
+[Flash Test 9-comp] 'C6 fraction TO C0601 FEED' VF = -32767.0
+[Diagnostic] 9-comp did not flash! Testing 2-comp (nC6_1*=0.67, BZ_1*=0.33)...
+  [Comp Set OK] 'C6 fraction TO  C0601 FEED' via ComponentMassFraction.SetValues(vec, '') (sum=1.0000)
+[Flash Test 2-comp] 'C6 fraction TO C0601 FEED' VF = -32767.0
+[Diagnostic] Even 2-comp failed! T=104.01, P=300.0, MassFlow=18.330305555555558, MolarFlow=-32767.0, Enthalpy=-32767.0
+[ERROR] C6进料流股在2组分下仍未闪蒸，请检查该流股属性！
+Traceback (most recent call last):
+  File "C:\Users\Administrator\solve_c0601_standalone4.py", line 257, in main
+    raise RuntimeError("C6进料流股在2组分下仍未闪蒸，请检查该流股属性！")
+RuntimeError: C6进料流股在2组分下仍未闪蒸，请检查该流股属性！
+

@@ -1,0 +1,49 @@
+% Test MATLAB script for COMSOL LiveLink connection
+addpath('D:\COMSOL60\Multiphysics\mli');
+disp('Testing mphstart connection...');
+
+connected = false;
+
+% Attempt 1: mphstart(2036)
+try
+    mphstart(2036);
+    disp('mphstart(2036) SUCCESS');
+    connected = true;
+catch ME1
+    disp(['mphstart(2036) error: ', ME1.message]);
+end
+
+% Attempt 2: mphstart('127.0.0.1', 2036)
+if ~connected
+    try
+        mphstart('127.0.0.1', 2036);
+        disp('mphstart(127.0.0.1, 2036) SUCCESS');
+        connected = true;
+    catch ME2
+        disp(['mphstart(127.0.0.1) error: ', ME2.message]);
+    end
+end
+
+% Attempt 3: mphstart('localhost', 2036)
+if ~connected
+    try
+        mphstart('localhost', 2036);
+        disp('mphstart(localhost, 2036) SUCCESS');
+        connected = true;
+    catch ME3
+        disp(['mphstart(localhost) error: ', ME3.message]);
+    end
+end
+
+if connected
+    try
+        tags = ModelUtil.tags;
+        disp(['Connected successfully! Tags: ', num2str(length(tags))]);
+    catch ME
+        disp(['ModelUtil error: ', ME.message]);
+    end
+else
+    disp('All mphstart connection attempts failed.');
+end
+
+exit;

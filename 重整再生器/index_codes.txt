@@ -1,0 +1,3266 @@
+
+--- Block 1 --- (101 lines)
+import mph
+import pandas as pd
+import multiprocessing
+import time  # 引入时间模块
+
+velocities = ['0.15[m/s]', '0.2[m/s]', '0.25[m/s]']
+radii = ['8e-4[m]', '1e-3[m]', '1.2e-3[m]']
+
+data_collected = []
+
+core_count = multiprocessing.cpu_count()
+print(f"CPU核心数: {core_count}")
+
+# 记录总开始时间
+total_start_time = time.time()
+
+--- Block 2 --- (37 lines)
+try:
+                # 1. 强制求解
+                model.solve()
+                
+                # 2. 检查是否有解（防止假死）
+                if not model.solutions():
+                    print("   [错误] 求解看似完成，但没有生成解！")
+                    continue 
+
+                print("   -> 求解完成，开始提取 av1 数据...")
+
+                # =======================================================
+                # 【修正】：直接调用 Java 底层接口获取 av1 的结果
+                # =======================================================
+                # 解释：mph 封装库有时无法完美处理“派生值”节点。
+
+--- Block 3 --- (114 lines)
+import mph
+import pandas as pd
+import multiprocessing
+import time
+import sys
+
+# ================= 配置区域 =================
+# 1. 进气速度：根据 source 40 和 source 1 的差异，覆盖 0.15 到 0.25 范围
+velocities = ['0.18[m/s]', '0.20[m/s]', '0.22[m/s]']
+
+# 2. 积碳量：覆盖 3.68% (设计值) 到 4.7% (DCS值) 的范围
+coke_contents = ['0.037', '0.042', '0.047']
+
+# 固定的颗粒半径 (根据 source 41, 平均 1.7mm -> r=0.85mm)
+fixed_r_pe = '0.85e-3[m]'
+
+--- Block 4 --- (57 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load the dataframe
+df = pd.read_csv('calibration_results_final.csv')
+
+# Display basic info to check columns
+print(df.info())
+print(df.head())
+
+# Clean up units from strings if necessary
+# The previous code saved inputs as strings like '0.18[m/s]', need to parse them for plotting
+def clean_velocity(val):
+    if isinstance(val, str):
+
+--- Block 5 --- (58 lines)
+import ast
+
+# Function to parse the list-string to float
+def parse_result_val(val):
+    if isinstance(val, str):
+        try:
+            # It looks like "[0.232...]", evaluate it as a list and take first element
+            parsed = ast.literal_eval(val)
+            if isinstance(parsed, list) and len(parsed) > 0:
+                return float(parsed[0])
+            return float(val) # Try direct float conversion
+        except:
+            return None # Handle error
+    return float(val)
+
+
+--- Block 6 --- (21 lines)
+import os
+
+def get_unique_filename(base_name):
+    """
+    如果 base_name (如 'result.csv') 已存在，则返回 'result_1.csv', 'result_2.csv' 等。
+    """
+    if not os.path.exists(base_name):
+        return base_name
+    
+    name, ext = os.path.splitext(base_name)
+    counter = 1
+    while True:
+        new_name = f"{name}_{counter}{ext}"
+        if not os.path.exists(new_name):
+            return new_name
+
+--- Block 7 --- (48 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import ast
+
+# 读取数据
+df = pd.read_csv('calibration_results_final.csv')
+
+# 数据清洗函数
+def parse_val(val):
+    if isinstance(val, str):
+        # 处理类似 "[0.232]" 的字符串格式
+        try:
+            clean = val.replace('[m/s]', '').replace('%', '')
+            if '[' in clean:
+                return float(ast.literal_eval(clean)[0])
+
+--- Block 8 --- (128 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+from scipy.optimize import minimize
+
+# ================= 配置区域 =================
+# 目标值 (Target Values)
+TARGETS = {
+    'c_O2_out2': 0.3026,   # 目标1
+    # 'T_out2': 500.0      # 目标2 (请填写实际值，如有)
+}
+
+# 待优化参数的初始猜测值 (Initial Guess)
+
+--- Block 9 --- (111 lines)
+import mph
+import pandas as pd
+import time
+from scipy.optimize import minimize
+import os
+
+# ================= 配置区域 =================
+# 目标值
+TARGETS = {'c_O2_out2': 0.3026}
+
+# 初始猜测 [Velocity, Coke_in, T_in]
+x0 = [0.22, 0.04, 450.0] 
+
+# 限制条件
+MAX_COMSOL_RUNS = 30  # 严格限制最多算 30 次
+
+--- Block 10 --- (10 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load data
+df = pd.read_csv('calibration_optimization_log.csv')
+
+# Display info to identify columns
+print(df.head())
+print(df.columns)
+
+--- Block 11 --- (38 lines)
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Set style
+sns.set(style="whitegrid")
+
+fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+
+# Plot 1: Optimization Path (Velocity vs Coke)
+# Color points by Error (log scale for better visibility of gradients near minimum)
+sc = axes[0].scatter(df['Velocity_Inward'], df['w_coke_in'], c=df['Error'], cmap='viridis_r', s=100, edgecolors='k')
+# Add line to show the path
+axes[0].plot(df['Velocity_Inward'], df['w_coke_in'], 'k--', alpha=0.5)
+# Mark start and best
+axes[0].text(df['Velocity_Inward'].iloc[0], df['w_coke_in'].iloc[0], ' Start', color='blue', fontweight='bold')
+
+--- Block 12 --- (49 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 读取数据
+df = pd.read_csv('calibration_optimization_log.csv')
+
+# 设置绘图风格
+sns.set(style="whitegrid")
+fig, axes = plt.subplots(1, 2, figsize=(15, 6))
+
+# --- 图1: 参数优化路径 (Velocity vs Coke) ---
+# 散点图，颜色代表误差大小
+sc = axes[0].scatter(df['Velocity_Inward'], df['w_coke_in'], 
+                     c=df['Error'], cmap='viridis_r', s=100, edgecolors='k', zorder=2)
+
+--- Block 13 --- (109 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from mpl_toolkits.mplot3d import Axes3D
+
+# Load data
+df = pd.read_csv('calibration_optimization_log.csv')
+
+# Create a figure with a grid layout
+fig = plt.figure(figsize=(16, 12))
+plt.suptitle('3-Variable Optimization Process Visualization', fontsize=20)
+
+# Define the variables
+vars = ['Velocity_Inward', 'w_coke_in', 'T_gas_in1']
+labels = ['Velocity [m/s]', 'Coke_in [frac]', 'T_gas_in [C]']
+
+--- Block 14 --- (87 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from mpl_toolkits.mplot3d import Axes3D
+
+# 读取数据
+df = pd.read_csv('calibration_optimization_log.csv')
+
+# ================= 图1: 3D 轨迹 + 2D 投影 (综合视图) =================
+fig = plt.figure(figsize=(16, 12))
+fig.suptitle('Optimization Trajectory: 3-Variable View', fontsize=20, fontweight='bold')
+
+# 定义变量和标签
+vars = ['Velocity_Inward', 'w_coke_in', 'T_gas_in1']
+labels = ['Velocity [m/s]', 'Coke_in [frac]', 'T_gas_in [C]']
+
+--- Block 15 --- (101 lines)
+import pandas as pd
+import ast
+import matplotlib.pyplot as plt
+import seaborn as sns
+from mpl_toolkits.mplot3d import Axes3D
+import numpy as np
+
+# Load the dataframe
+df = pd.read_csv('calibration_results_final.csv')
+
+# Display info to understand structure
+print(df.info())
+print(df.head())
+
+# Data Cleaning
+
+--- Block 16 --- (90 lines)
+import pandas as pd
+import ast
+import matplotlib.pyplot as plt
+import seaborn as sns
+from mpl_toolkits.mplot3d import Axes3D
+import numpy as np
+
+# 1. 读取并清洗数据
+df = pd.read_csv('calibration_results_final.csv')
+
+def clean_val(val):
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('%', '')
+        # 处理可能的列表格式 "[0.123]"
+        if val.startswith('[') and val.endswith(']'):
+
+--- Block 17 --- (79 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from mpl_toolkits.mplot3d import Axes3D
+from pandas.plotting import parallel_coordinates
+import numpy as np
+
+# Load data
+df = pd.read_csv('calibration_optimization_log.csv')
+
+# Normalize Error for better coloring (log scale often works better for error)
+df['Log_Error'] = np.log10(df['Error'] + 1e-9)
+
+# Create a figure with a layout
+fig = plt.figure(figsize=(18, 12))
+
+--- Block 18 --- (83 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from mpl_toolkits.mplot3d import Axes3D
+from pandas.plotting import parallel_coordinates
+import numpy as np
+
+# 读取数据
+df = pd.read_csv('calibration_optimization_log.csv')
+
+# 计算对数误差，方便用颜色区分数量级
+df['Log_Error'] = np.log10(df['Error'] + 1e-9)
+
+# 创建画布
+fig = plt.figure(figsize=(18, 12))
+
+--- Block 19 --- (120 lines)
+import mph
+import pandas as pd
+import time
+import itertools
+import os
+
+# ================= 配置区域 (请根据需要调整范围) =================
+# 1. 进气速度 (Velocity_Inward) [m/s]
+# 之前的优化结果暗示需要更大流速，建议范围：
+v_range = [0.20, 0.22, 0.24] 
+
+# 2. 积碳量 (w_coke_in) [小数]
+# 之前的优化结果暗示需要更低积碳，建议范围：
+c_range = [0.035, 0.040, 0.045]
+
+
+--- Block 20 --- (92 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+# Load the data
+try:
+    df = pd.read_csv('scan_3params_2targets.csv')
+    print("Data loaded successfully.")
+    print(df.info())
+    print(df.head())
+except Exception as e:
+    print(f"Error loading data: {e}")
+    df = pd.DataFrame() # Empty df to avoid crash in next steps if load fails
+
+
+--- Block 21 --- (101 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+import ast
+
+# Function to clean data strings
+def clean_val(val):
+    if pd.isna(val):
+        return np.nan
+    if isinstance(val, (int, float)):
+        return float(val)
+    if isinstance(val, str):
+        # Remove common units
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '')
+
+--- Block 22 --- (49 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+from pandas.plotting import parallel_coordinates
+import ast
+import numpy as np
+
+# Re-define clean_val to be safe
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '')
+        val = val.strip()
+        if val.startswith('[') and val.endswith(']'):
+            try:
+
+--- Block 23 --- (73 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+import ast
+
+# --- 数据加载与清洗 ---
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+        try:
+            # 处理列表格式 "[0.123]"
+            if val.startswith('[') and val.endswith(']'):
+
+--- Block 24 --- (97 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+import numpy as np
+import ast
+
+# 1. Data Loading and Cleaning
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+        try:
+            if val.startswith('[') and val.endswith(']'):
+                parsed = ast.literal_eval(val)
+
+--- Block 25 --- (109 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+import numpy as np
+import ast
+
+# 1. Data Loading & Cleaning Function
+def clean_val(val):
+    if pd.isna(val):
+        return np.nan
+    if isinstance(val, (int, float)):
+        return float(val)
+    if isinstance(val, str):
+        # Remove units and extra characters
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+
+--- Block 26 --- (79 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+import numpy as np
+import ast
+
+# 1. 数据加载与清洗函数
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+        if val.startswith('[') and val.endswith(']'):
+            try:
+                parsed = ast.literal_eval(val)
+
+--- Block 27 --- (157 lines)
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np
+import ast
+
+# 1. Clean Data Function
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+        if val.startswith('[') and val.endswith(']'):
+            try:
+                parsed = ast.literal_eval(val)
+
+--- Block 28 --- (62 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+import ast
+
+# 1. Clean Data Function
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        # Remove units
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+        # Handle lists "[0.123]"
+        if val.startswith('[') and val.endswith(']'):
+
+--- Block 29 --- (51 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+import ast
+
+# 1. 数据清洗
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+        if val.startswith('[') and val.endswith(']'):
+            try:
+                parsed = ast.literal_eval(val)
+
+--- Block 30 --- (116 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import matplotlib.tri as tri
+import numpy as np
+import ast
+
+# 1. Data Loading & Cleaning
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+        if val.startswith('[') and val.endswith(']'):
+            try:
+                parsed = ast.literal_eval(val)
+
+--- Block 31 --- (127 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import matplotlib.tri as tri
+import numpy as np
+import ast
+
+# 1. Clean Data Function
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+        if val.startswith('[') and val.endswith(']'):
+            try:
+                parsed = ast.literal_eval(val)
+
+--- Block 32 --- (88 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import matplotlib.tri as tri
+import numpy as np
+import ast
+
+# --- 1. 数据加载与归一化 ---
+def clean_val(val):
+    if pd.isna(val): return np.nan
+    if isinstance(val, (int, float)): return float(val)
+    if isinstance(val, str):
+        val = val.replace('[m/s]', '').replace('[degC]', '').replace('%', '').strip()
+        if val.startswith('[') and val.endswith(']'):
+            try:
+                parsed = ast.literal_eval(val)
+
+--- Block 33 --- (12 lines)
+def systematic_calibration():
+    # 1. 粗扫描：寻找物理合理的"甜点区"
+    initial_candidates = grid_search(velocity_range, coke_range, rho_b_range) 
+    
+    # 2. 多起点并发优化：确保结果一致性
+    results = []
+    for start_point in initial_candidates:
+        res = minimize(objective_func, start_point, method='Nelder-Mead')
+        results.append(res)
+        
+    # 3. 结果对齐：如果不同起点收敛到了不同的值，说明模型在该区域极度非凸，需报警
+    check_consistency(results)
+
+--- Block 34 --- (11 lines)
+# 定义参数配置文件
+config = {
+    "FIXED": {"T_in": 500, "P_abs": 0.59},  # 绝对不动的条件
+    "PHYSICAL": {"rho_b": 560},            # 黄工提到的需要纳入研究的物性
+    "CALIBRATE": {"alpha": 1.0, "beta": 1.2} # 真正让优化器乱动的"阿尔法参数"
+}
+
+def objective_func(x):
+    # 仅将 x 映射到 CALIBRATE 字典，保持物理常数纯净
+    update_model(config["FIXED"], config["PHYSICAL"], x)
+    ...
+
+--- Block 35 --- (10 lines)
+# 第一阶段：干净数据标定
+best_params = run_optimization(clean_data)
+
+# 第二阶段：引入扰动验证鲁棒性
+noises = [0.95, 1.0, 1.05]
+for noise in noises:
+    perturbed_data = field_data * noise
+    new_params = run_optimization(perturbed_data)
+    # 记录偏移量：如果偏移过大，说明模型对该传感器数据过度依赖（鲁棒性差）
+    calculate_sensitivity(best_params, new_params)
+
+--- Block 36 --- (7 lines)
+try:
+    model.solve()
+except ComsolError:
+    # 针对吴老师提到的数据不匹配导致的崩溃，尝试放宽容差重试
+    model.solver_config(tolerance=1e-3) 
+    model.solve()
+    log_failed_case(params, "Solver Relaxed")
+
+--- Block 37 --- (49 lines)
+import mph
+import numpy as np
+from scipy.optimize import minimize
+
+class RegeneratorCalibrator:
+    def __init__(self, model_path):
+        self.client = mph.start()
+        self.model = self.client.load(model_path)
+        # 基础参数定义 (黄工提到的潜在卡点)
+        self.base_configs = {"rho_b": 560, "rho_pe": 680} 
+        
+    def objective_function(self, alpha_params, dcs_data):
+        """
+        alpha_params: 正在调整的阿尔法参数 [alpha_1, alpha_2]
+        dcs_data: 现场测量值，用于计算误差
+
+--- Block 38 --- (33 lines)
+# 核心方向：建立一个能够模拟“级联标定”的逻辑框架
+class CascadeCalibrator:
+    def __init__(self, model):
+        self.model = model
+        # 笔记中的物性常数锚点
+        self.fixed_params = {'rho_b': 560, 'rho_pe': 680}
+        
+    def step_1_primary_zone(self, alpha_1_guess):
+        """
+        第一阶段：标定一段反应强度 (Alpha_1)
+        目标：使一段中心管出口氧浓度与中间采样点/推算值对齐
+        """
+        # ... 逻辑：只运行一段求解，快速收敛初值 ...
+        pass
+
+
+--- Block 39 --- (29 lines)
+# 方向：基于 Twin Experiment 逻辑的自洽性验证框架
+
+def run_twin_experiment():
+    # --- 1. 生成黄金标准数据 ---
+    alpha_true = 0.5  # 假设这是真实的换热系数
+    test_conditions = [480, 500, 520] # 不同的 X 条件 (入口温度)
+    
+    # 运行模拟产生 "合成现场数据" (Synthetic Field Data)
+    synthetic_data = generate_synthetic_results(alpha_true, test_conditions)
+    
+    # --- 2. 扰动与恢复测试 ---
+    # 给定一个错误的初值 alpha_guess
+    alpha_guess = alpha_true * 1.5 
+    
+    # 定义多点同步目标函数
+
+--- Block 40 --- (112 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+from scipy.optimize import minimize
+
+# =================================================================
+# 模块 1: 配置与参数映射 (!!! 需根据你的 Comsol 模型手动修改 !!!)
+# =================================================================
+
+# 1. 待标定的 Alpha 参数 (你想找回的目标)
+# 建议选择反应速率修正和换热修正，因为它们对结果最敏感且物理意义明确
+ALPHA_TRUE = {
+    'alpha_reaction': 1.2,  # 比如：反应速率修正因子
+    'alpha_h_gs': 0.8       # 比如：气固传热系数修正因子
+
+--- Block 41 --- (133 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+from scipy.optimize import minimize
+
+# =================================================================
+# 1. 实验配置区 (!!! 这里是您最需要关注的地方 !!!)
+# =================================================================
+
+# [需核对] 待标定的 Alpha 参数名 (必须与 COMSOL 全局定义中的名称完全一致)
+ALPHA_NAMES = ['alpha_reaction', 'alpha_h_gs']
+
+# [已填入] 预设的真值 (ALPHA_TRUE)
+ALPHA_TRUE_VALS = [7.5e-3, 100.0]
+
+--- Block 42 --- (136 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+from scipy.optimize import minimize
+
+# =================================================================
+# 1. 实验配置区
+# =================================================================
+
+# [需核对] 待标定的 Alpha 参数名
+ALPHA_NAMES = ['alpha_reaction', 'alpha_h_gs']
+
+# [真值]
+ALPHA_TRUE_VALS = [7.5e-3, 100.0]
+
+--- Block 43 --- (185 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+from scipy.optimize import minimize
+
+# =================================================================
+# 1. 实验配置区 (标注 [需核对] 的地方请检查名称是否与模型一致)
+# =================================================================
+
+# [需核对] 待标定的 Alpha 参数名 (COMSOL 全局定义中)
+ALPHA_NAMES = ['alpha_reaction', 'alpha_h_gs']
+ALPHA_TRUE_VALS = [7.5e-3, 100.0]
+ALPHA_UNITS = ['[m^3/(mol*s)]', '[W/m^3/K]']
+
+--- Block 44 --- (157 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+from scipy.optimize import minimize
+
+# =================================================================
+# 1. 实验配置区
+# =================================================================
+ALPHA_NAMES = ['alpha_reaction', 'alpha_h_gs']
+ALPHA_TRUE_VALS = [7.5e-3, 100.0]
+ALPHA_UNITS = ['[m^3/(mol*s)]', '[W/m^3/K]']
+
+# 归一化系数：让优化器在 1.0 附近搜索，解决量纲失衡导致的变慢问题
+
+--- Block 45 --- (175 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+from scipy.optimize import minimize
+
+# =================================================================
+# 1. 配置区 (标注 [需核对] 的地方请检查名称是否与模型一致)
+# =================================================================
+ALPHA_NAMES = ['alpha_reaction', 'alpha_h_gs']
+ALPHA_TRUE_VALS = [7.5e-3, 100.0]
+ALPHA_UNITS = ['[m^3/(mol*s)]', '[W/m^3/K]']
+
+# 归一化比例 (非常重要：让优化器在 1.0 附近工作)
+
+--- Block 46 --- (169 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+from scipy.optimize import minimize
+
+# =================================================================
+# 1. 实验配置区 (请直接在此修改您手动调整后的初值)
+# =================================================================
+ALPHA_NAMES = ['alpha_reaction', 'alpha_h_gs']
+ALPHA_TRUE_VALS = [7.5e-3, 100.0]
+ALPHA_UNITS = ['[m^3/(mol*s)]', '[W/m^3/K]']
+
+# [重点] 这里的 ALPHA_GUESS 将直接用于优化，不经过任何归一化转换
+
+--- Block 47 --- (176 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+from scipy.optimize import minimize
+
+# =================================================================
+# 1. 实验配置区 (已替换为 rho_pe 和 alpha_h_gs)
+# =================================================================
+
+# [需核对] 请确保参数名与 COMSOL 全局定义中的变量名完全一致
+ALPHA_NAMES = ['rho_pe', 'alpha_h_gs']
+ALPHA_TRUE_VALS = [0.68, 100.0]  # 您给出的真值
+ALPHA_UNITS = ['[g/cm^3]', '[W/m^3/K]']
+
+--- Block 48 --- (140 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+from bayes_opt import BayesianOptimization
+
+# 配置区
+ALPHA_NAMES = ['rho_pe', 'alpha_h_gs']
+ALPHA_TRUE_VALS = [0.68, 100.0]
+ALPHA_UNITS = ['[g/cm^3]', '[W/m^3/K]']
+
+# 定义搜索空间：贝叶斯优化会在这个范围内寻找最优解
+# 建议范围包含真值，且避开已知的物理崩溃极值
+PBOUNDS = {
+
+--- Block 49 --- (31 lines)
+import pandas as pd
+
+# Load the log file
+df = pd.read_csv('bayesian_twin_test_log.csv')
+
+# Show summary of the data
+print("Data head:")
+print(df.head())
+
+# Group by iteration to see which ones are complete
+iter_counts = df.groupby('iter')['case'].count()
+failed_iters = iter_counts[iter_counts < 3].index.tolist()
+complete_iters = iter_counts[iter_counts == 3].index.tolist()
+
+print(f"\nTotal iterations attempted: {df['iter'].max()}")
+
+--- Block 50 --- (55 lines)
+import pandas as pd
+import numpy as np
+
+# Load the Bayesian log
+df_bayes = pd.read_csv('bayesian_twin_test_log.csv')
+
+# Find the total number of iterations
+iters = df_bayes['iter'].unique()
+
+results_summary = []
+
+for i in iters:
+    subset = df_bayes[df_bayes['iter'] == i]
+    max_case = subset['case'].max()
+    rho = subset['rho_pe'].iloc[0]
+
+--- Block 51 --- (9 lines)
+# Sort all successful iterations by loss
+successful_iters = res_df[res_df['success']].sort_values('loss')
+print("Top 5 Successful Iterations:")
+print(successful_iters.head(5))
+
+# Check parameters for Iteration 19 specifically
+iter19 = res_df[res_df['iter'] == 19]
+print("\nIteration 19 Details:")
+print(iter19)
+
+--- Block 52 --- (88 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+# Set style
+sns.set_theme(style="whitegrid")
+
+# Load data
+df = pd.read_csv('bayesian_twin_test_log.csv')
+
+# Inspect
+print(df.info())
+print(df.head())
+
+
+--- Block 53 --- (91 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+# Load the Bayesian log
+try:
+    df = pd.read_csv('bayesian_twin_test_log.csv')
+    print("Data loaded. Info:")
+    print(df.info())
+    print(df.head())
+except Exception as e:
+    print(f"Error: {e}")
+    df = pd.DataFrame()
+
+
+--- Block 54 --- (46 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load the new log
+df = pd.read_csv('bayesian_twin_test_log.csv')
+
+# Pre-process: each iter now has 2 cases
+iter_summary = df.groupby('iter').agg({
+    'rho_pe': 'first',
+    'alpha_h': 'first',
+    'total_loss': 'last',
+    'case': 'max'
+}).reset_index()
+
+--- Block 55 --- (86 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Load data
+df = pd.read_csv('bayesian_twin_test_log.csv')
+
+# 2. Pre-process: Group by iteration
+# Each iteration now only has 2 cases (1 and 2)
+# We take the total_loss from the last completed case of each iteration
+iter_summary = df.groupby('iter').agg({
+    'rho_pe': 'first',
+    'alpha_h': 'first',
+    'total_loss': 'last',
+    'case': 'max'
+
+--- Block 56 --- (23 lines)
+import pandas as pd
+
+df = pd.read_csv('bayesian_twin_test_log.csv')
+iter_summary = df.groupby('iter').agg({
+    'rho_pe': 'first',
+    'alpha_h': 'first',
+    'total_loss': 'last',
+    'case': 'max'
+}).reset_index()
+
+# Sort by total_loss to see the "best" points
+best_points = iter_summary.sort_values('total_loss')
+print("Best points in the whole run:")
+print(best_points.head(10))
+
+
+--- Block 57 --- (51 lines)
+import pandas as pd
+import numpy as np
+
+# Load the Bayesian log
+df_bayes = pd.read_csv('bayesian_twin_test_log.csv')
+
+# Find the total number of iterations
+iters = df_bayes['iter'].unique()
+
+results_summary = []
+
+for i in iters:
+    subset = df_bayes[df_bayes['iter'] == i]
+    max_case = subset['case'].max()
+    rho = subset['rho_pe'].iloc[0]
+
+--- Block 58 --- (15 lines)
+import pandas as pd
+
+df = pd.read_csv('bayesian_twin_test_log.csv')
+# Look at successful full iterations (case 2 since user removed case 3)
+full_runs = df[df['case'] == 2].copy()
+full_runs = full_runs.sort_values(by='total_loss')
+
+print("Top 10 iterations by loss:")
+print(full_runs[['iter', 'rho_pe', 'alpha_h', 'total_loss']].head(10))
+
+# Check points near the truth (0.68, 100)
+truth_vicinity = full_runs[(full_runs['rho_pe'] > 0.65) & (full_runs['rho_pe'] < 0.71) & 
+                           (full_runs['alpha_h'] > 90) & (full_runs['alpha_h'] < 110)]
+print("\nPoints near the truth (0.68, 100):")
+print(truth_vicinity[['iter', 'rho_pe', 'alpha_h', 'total_loss']])
+
+--- Block 59 --- (32 lines)
+import pandas as pd
+import numpy as np
+
+# Load the latest log file
+df = pd.read_csv('bayesian_twin_test_log.csv')
+
+# Summary of iterations
+iter_summary = df.groupby('iter').agg({
+    'rho_pe': 'first',
+    'alpha_h': 'first',
+    'total_loss': 'last',
+    'case': 'max'
+}).reset_index()
+
+# Sort by loss to find the best ones
+
+--- Block 60 --- (6 lines)
+import pandas as pd
+df = pd.read_csv('bayesian_twin_test_log.csv')
+print("Unique iterations:", df['iter'].unique())
+print("Max case per iteration:\n", df.groupby('iter')['case'].max())
+print("Head of the dataframe:\n", df.head())
+print("Tail of the dataframe:\n", df.tail())
+
+--- Block 61 --- (101 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import rcParams
+
+# 设置科研绘图风格
+rcParams['font.family'] = 'serif'
+rcParams['font.serif'] = ['Times New Roman']
+rcParams['font.size'] = 13
+rcParams['axes.linewidth'] = 1.5  # 加粗边框
+rcParams['xtick.major.width'] = 1.5
+rcParams['ytick.major.width'] = 1.5
+rcParams['axes.grid'] = False     # 移除网格
+
+# 加载数据
+
+--- Block 62 --- (115 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles for Scientific Publishing
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 13
+mpl.rcParams['axes.linewidth'] = 1.5
+mpl.rcParams['xtick.major.width'] = 1.5
+mpl.rcParams['ytick.major.width'] = 1.5
+
+# Load data
+df = pd.read_csv('bayesian_twin_test_log.csv')
+
+--- Block 63 --- (72 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles for Scientific Publishing
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 13
+mpl.rcParams['axes.linewidth'] = 1.5
+mpl.rcParams['xtick.major.width'] = 1.5
+mpl.rcParams['ytick.major.width'] = 1.5
+
+# Load data
+df = pd.read_csv('bayesian_twin_test_log.csv')
+
+--- Block 64 --- (78 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles for Scientific Publishing
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 13
+mpl.rcParams['axes.linewidth'] = 1.5
+mpl.rcParams['xtick.major.width'] = 1.5
+mpl.rcParams['ytick.major.width'] = 1.5
+
+# Load data
+df = pd.read_csv('bayesian_twin_test_log.csv')
+
+--- Block 65 --- (108 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+
+# =================================================================
+# 1. 实验参数配置
+# =================================================================
+MODEL_NAME = 'Regenerator8.mph'
+LOG_FILE = 'sensitivity_scan.csv'
+
+# 基准工况 (根据你提供的 Untitled2.txt 整理)
+BASELINE = {
+    'Q_gas_std': 7769.0,   # m^3/h
+
+--- Block 66 --- (110 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+import numpy as np
+
+# Set Scientific Style
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 13
+mpl.rcParams['axes.linewidth'] = 1.5
+mpl.rcParams['xtick.major.width'] = 1.5
+mpl.rcParams['ytick.major.width'] = 1.5
+
+# Load data
+df = pd.read_csv('sensitivity_scan1.csv')
+
+--- Block 67 --- (94 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+import matplotlib as mpl
+
+# Set Global Font Styles for Scientific Publishing
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 13
+mpl.rcParams['axes.linewidth'] = 1.5
+mpl.rcParams['xtick.major.width'] = 1.5
+mpl.rcParams['ytick.major.width'] = 1.5
+
+# Load sensitivity scan data
+df = pd.read_csv('sensitivity_scan1.csv')
+
+--- Block 68 --- (28 lines)
+import fitz  # PyMuPDF
+
+def search_pdf_for_keywords(pdf_path, keywords):
+    doc = fitz.open(pdf_path)
+    results = []
+    for page_num in range(len(doc)):
+        page = doc.load_page(page_num)
+        text = page.get_text()
+        for kw in keywords:
+            if kw.lower() in text.lower():
+                # Extract a snippet around the keyword
+                idx = text.lower().find(kw.lower())
+                start = max(0, idx - 100)
+                end = min(len(text), idx + 100)
+                snippet = text[start:end].replace('\n', ' ')
+
+--- Block 69 --- (31 lines)
+import PyPDF2
+
+def search_pdf(file_path, keywords):
+    results = []
+    try:
+        with open(file_path, 'rb') as f:
+            reader = PyPDF2.PdfReader(f)
+            for page_num in range(len(reader.pages)):
+                text = reader.pages[page_num].extract_text()
+                if text:
+                    for keyword in keywords:
+                        if keyword.lower() in text.lower():
+                            # get a snippet
+                            idx = text.lower().find(keyword.lower())
+                            snippet = text[max(0, idx-50):min(len(text), idx+50)].replace('\n', ' ')
+
+--- Block 70 --- (21 lines)
+import PyPDF2
+
+def get_assumptions(file_path):
+    try:
+        with open(file_path, 'rb') as f:
+            reader = PyPDF2.PdfReader(f)
+            for page_num in range(len(reader.pages)):
+                text = reader.pages[page_num].extract_text()
+                if "假设" in text or "assum" in text.lower():
+                    lines = text.split('\n')
+                    for i, line in enumerate(lines):
+                        if "假设" in line or "assum" in line.lower():
+                            print(f"Page {page_num+1}: {' '.join(lines[max(0, i-3):min(len(lines), i+6)])}")
+                            print("-" * 50)
+    except Exception as e:
+
+--- Block 71 --- (132 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+
+# =================================================================
+# 1. 实验配置
+# =================================================================
+MODEL_NAME = 'Regenerator8.mph'
+LOG_FILE = 'mobo_optuna_log.csv'
+
+ALPHA_NAMES = ['rho_pe', 'alpha_h_gs']
+ALPHA_TRUE_VALS = [0.68, 100.0]
+
+--- Block 72 --- (129 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+from bayes_opt import BayesianOptimization
+
+# =================================================================
+# 1. 实验配置区
+# =================================================================
+MODEL_NAME = 'Regenerator8.mph'
+LOG_FILE = 'bayesian_finetune_log.csv'
+
+# 目标实验值 (工厂数据)
+TARGETS = {
+
+--- Block 73 --- (75 lines)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+import matplotlib as mpl
+
+# 设置字体格式
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.linewidth'] = 1.2
+
+# 1. 加载数据
+df = pd.read_csv('bayesian_finetune_log.csv')
+
+
+--- Block 74 --- (80 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles for Scientific Publishing
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 13
+mpl.rcParams['axes.linewidth'] = 1.5
+mpl.rcParams['xtick.major.width'] = 1.5
+mpl.rcParams['ytick.major.width'] = 1.5
+
+# Load data
+df = pd.read_csv('bayesian_finetune_log.csv')
+
+--- Block 75 --- (55 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles for Scientific Publishing
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 13
+mpl.rcParams['axes.linewidth'] = 1.5
+
+# Load data
+df = pd.read_csv('bayesian_finetune_log.csv')
+
+# Find the best result
+
+--- Block 76 --- (54 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+import matplotlib as mpl
+
+# Set Global Font Styles for Scientific Publishing
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('bayesian_finetune_log.csv')
+df['log_loss'] = np.log10(df['total_loss'])
+
+
+--- Block 77 --- (58 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+import matplotlib as mpl
+
+# Set Global Font Styles for Scientific Publishing
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('bayesian_finetune_log.csv')
+df['log_loss'] = np.log10(df['total_loss'])
+
+
+--- Block 78 --- (64 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+import matplotlib as mpl
+
+# Set Global Font Styles for Scientific Publishing
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('bayesian_finetune_log.csv')
+df['log_loss'] = np.log10(df['total_loss'])
+
+
+--- Block 79 --- (178 lines)
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+from bayes_opt import BayesianOptimization
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'multi_case_calibration_log.csv'
+
+# 假定的物理真值 (Ground Truth Alphas) - 算法需要蒙着眼睛找回这组数字
+TRUE_ALPHAS = {
+
+--- Block 80 --- (23 lines)
+import pandas as pd
+
+# Load the log
+df = pd.read_csv('multi_case_calibration_log.csv')
+
+# Find the best result (min total_loss)
+best_idx = df['total_loss'].idxmin()
+best_run = df.loc[best_idx]
+
+print("--- MULTI-CASE BEST RUN ---")
+print(f"Iteration: {best_run['iter']}")
+print(f"Best total_loss: {best_run['total_loss']:.4e}")
+print("\n--- PARAMETER COMPARISON ---")
+print(f"alpha_reac : {best_run['alpha_reac']:.4e} (True: 6.0000e-03)")
+print(f"alpha_h    : {best_run['alpha_h']:.2f} (True: 1000.00)")
+
+--- Block 81 --- (19 lines)
+import pandas as pd
+
+# Load the correct CSV
+df = pd.read_csv('multi_case_calibration_log.csv')
+
+# Find the row with the minimum total_loss
+best_idx = df['total_loss'].idxmin()
+best_run = df.loc[best_idx]
+
+print("--- NEW MULTI-CASE BEST RUN ---")
+print(f"Iteration: {best_run['iter']}")
+print(f"alpha_reac: {best_run['alpha_reac']:.4e} (Target: 6.00e-3)")
+print(f"alpha_h: {best_run['alpha_h']:.2f} (Target: 1000.0)")
+print(f"w_coke: {best_run['w_coke']:.4f} (Target: 0.0350)")
+print(f"Total Loss: {best_run['total_loss']:.4e}")
+
+--- Block 82 --- (156 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import time
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'mobo_multicase_log.csv'
+
+# 假定的物理真值 (Ground Truth Alphas)
+TRUE_ALPHAS = {
+
+--- Block 83 --- (24 lines)
+import pandas as pd
+import numpy as np
+
+# Load the MOBO multicase log
+df = pd.read_csv('mobo_multicase_log.csv')
+
+# Calculate the sum of the three losses just for an easy ranking proxy
+df['Sum_Loss'] = df['Loss_O2'] + df['Loss_T2'] + df['Loss_T1p']
+
+top_runs = df.sort_values('Sum_Loss').head(5)
+
+true_reac = 6.0e-3
+true_h = 1000.0
+true_coke = 0.0350
+
+
+--- Block 84 --- (19 lines)
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv('mobo_multicase_log.csv')
+
+# Calculate the sum of losses across the 3 independent objectives
+df['Sum_Loss'] = df['Loss_O2'] + df['Loss_T2'] + df['Loss_T1p']
+
+# Print the top 5 runs with the lowest sum of losses
+top_runs = df.sort_values('Sum_Loss').head(5)
+print("--- MOBO (NSGA-II) TOP 5 RESULTS ---")
+for idx, row in top_runs.iterrows():
+    print(f"Trial {row['trial']}:")
+    print(f"  alpha_reac : {row['alpha_reac']:.4e} (Target: 6.00e-3)")
+    print(f"  alpha_h    : {row['alpha_h']:.2f} (Target: 1000.0)")
+
+--- Block 85 --- (60 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.linewidth'] = 1.5
+
+# Load data
+df = pd.read_csv('mobo_multicase_log.csv')
+df['Sum_Loss'] = df['Loss_O2'] + df['Loss_T2'] + df['Loss_T1p']
+df['log_Sum_Loss'] = np.log10(df['Sum_Loss'])
+
+--- Block 86 --- (68 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.linewidth'] = 1.5
+
+# Load data
+df = pd.read_csv('multi_case_calibration_log.csv')
+df['log_loss'] = np.log10(df['total_loss'])
+
+
+--- Block 87 --- (64 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+from mpl_toolkits.mplot3d import Axes3D
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.linewidth'] = 1.5
+
+# Load data
+df = pd.read_csv('multi_case_calibration_log.csv')
+df['log_loss'] = np.log10(df['total_loss'])
+
+--- Block 88 --- (68 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.linewidth'] = 1.5
+
+df = pd.read_csv('mobo_multicase_log.csv')
+df['Sum_Loss'] = df['Loss_O2'] + df['Loss_T2'] + df['Loss_T1p']
+df['log_Sum_Loss'] = np.log10(df['Sum_Loss'])
+
+
+--- Block 89 --- (73 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.linewidth'] = 1.5
+
+df = pd.read_csv('mobo_multicase_log.csv')
+# Total number of iterations check
+print(f"Total number of trials in the dataset: {len(df)}")
+
+
+--- Block 90 --- (124 lines)
+import mph
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'sensitivity_alpha_h_log.csv'
+
+# 锁死的最佳参数 (来自之前 MOBO 的 Trial 6)
+FIXED_REAC = 5.7278e-3
+FIXED_COKE = 0.0361
+
+--- Block 91 --- (169 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'mobo_robustness_test_log.csv'
+
+# 上帝视角 (Ground Truth Alphas) - 算法需要透过噪声找回它们
+TRUE_ALPHAS = {
+    'alpha_reac': 6.0e-3,
+
+--- Block 92 --- (121 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区 (建议在实战时将 true_data 替换为齐鲁石化DCS真实数据)
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'mobo_multicase_rawdata_log.csv'
+
+# 【工程降维策略】：如果我们决定不标定 alpha_h，可以将其从 PBOUNDS 移除并在模型中写死常数。
+# 这里为了代码通用性，仍保留 3 变量搜索，您可以自行决定是否缩窄 alpha_h 的边界。
+PBOUNDS = {
+
+--- Block 93 --- (147 lines)
+import mph
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'fast_sensitivity_raw_log.csv'
+
+# 上帝视角的真理参数
+TRUE_ALPHAS = {'alpha_reac': 6.0e-3, 'alpha_h': 1000.0, 'w_coke': 0.0350}
+
+
+--- Block 94 --- (80 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.linewidth'] = 1.5
+
+# Load the data
+df = pd.read_csv('fast_sensitivity_raw_log.csv')
+
+# Create a figure with 3 subplots
+
+--- Block 95 --- (52 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+df = pd.read_csv('fast_sensitivity_raw_log.csv')
+
+# Calculate percentage contributions to Sum_Loss
+df['Loss_O2_pct'] = df['Loss_O2'] / df['Sum_Loss'] * 100
+df['Loss_T2_pct'] = df['Loss_T2'] / df['Sum_Loss'] * 100
+
+--- Block 96 --- (171 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'motpe_multicase_raw_log.csv'
+
+# 假定的上帝真理 (仅用于双胞胎测试，实战时请替换为真实化验单数据)
+TRUE_ALPHAS = {
+    'alpha_reac': 6.0e-3,
+
+--- Block 97 --- (31 lines)
+import pandas as pd
+import numpy as np
+
+# Load data
+df = pd.read_csv('motpe_multicase_raw_log.csv')
+
+# Calculate Sum_Loss
+df['Sum_Loss'] = df['Loss_O2'] + df['Loss_T2'] + df['Loss_T1p']
+
+# Get the best run
+best_idx = df['Sum_Loss'].idxmin()
+best_run = df.loc[best_idx]
+
+# Ground truth
+true_reac = 6.0e-3
+
+--- Block 98 --- (33 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Load data
+df = pd.read_csv('motpe_multicase_raw_log.csv')
+
+# Calculate Sum_Loss
+df['Sum_Loss'] = df['Loss_O2'] + df['Loss_T2'] + df['Loss_T1p']
+
+# Get the best run
+best_idx = df['Sum_Loss'].idxmin()
+best_run = df.loc[best_idx]
+
+
+--- Block 99 --- (76 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+from mpl_toolkits.mplot3d import Axes3D
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+df = pd.read_csv('motpe_multicase_raw_log.csv')
+df['Sum_Loss'] = df['Loss_O2'] + df['Loss_T2'] + df['Loss_T1p']
+df['log_Sum_Loss'] = np.log10(df['Sum_Loss'])
+
+
+--- Block 100 --- (10 lines)
+# 设定工业仪表的固有物理误差容限 (Tolerance)
+TOL_O2 = 0.01  
+TOL_T = 2.0    
+
+# 重构残差计算：计算“偏离了几个标准差”
+err_o2 = ((s_o2 - truth_data[i]['O2_out']) / TOL_O2)**2
+err_t2 = ((s_t2 - truth_data[i]['T2_out']) / TOL_T)**2
+err_t1p = ((s_t1p - truth_data[i]['T1_peak']) / TOL_T)**2
+
+case_loss = err_o2 + err_t2 + err_t1p
+
+--- Block 101 --- (148 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'fast_weighted_tpe_log.csv'
+
+# 【核心修正】：用“期望精度”代替真实的“仪表容限”，强制对齐量纲！
+# 我们期望的绝对误差界限：氧气 0.01 mol/m^3，温度 2.0 ℃
+TOL_O2 = 0.01  
+
+--- Block 102 --- (90 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+from mpl_toolkits.mplot3d import Axes3D
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('fast_weighted_tpe_log.csv')
+
+# Ground truth
+
+--- Block 103 --- (86 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# 1. Load the new data
+df = pd.read_csv('fast_weighted_tpe_log.csv')
+best_idx = df['Total_Weighted_Loss'].idxmin()
+best_run = df.loc[best_idx]
+
+
+--- Block 104 --- (158 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'motpe_standardized_log.csv'
+
+# 【工程级标准化权重】：用期望容差统一几何量纲
+TOL_O2 = 0.01  # 氧气容差：0.01 mol/m^3
+TOL_T = 2.0    # 温度容差：2.0 ℃
+
+--- Block 105 --- (18 lines)
+# ==================== 代码中应进行的修正 ====================
+
+# 1. 设定原生仪表的容差 (Native Instrument Tolerances)
+TOL_Y_O2 = 0.001   # 氧气摩尔分数误差限 (例如 0.1 vol%)
+TOL_T = 2.0        # 温度误差限 (2.0 ℃)
+R_CONST = 8.314    # 理想气体常数
+
+# 2. 在求解循环中的残差计算部分：
+s_c_o2 = extract_val(model, RESULT_TAGS['O2_out']) # 单位: mol/m^3
+s_t2 = extract_val(model, RESULT_TAGS['T2_out'])   # 单位: ℃
+
+# 必须通过状态方程，将浓度反算回无量纲的 y_O2 (单位: 1)
+# 假设工况操作压力 P_abs 已知 (如 450000 Pa)
+sim_y_o2 = s_c_o2 * (R_CONST * (s_t2 + 273.15)) / P_abs
+
+
+--- Block 106 --- (106 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+from mpl_toolkits.mplot3d import Axes3D
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.linewidth'] = 1.5
+
+# 1. Load the new standardized MOTPE data
+df = pd.read_csv('motpe_standardized_log.csv')
+
+
+--- Block 107 --- (101 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# 1. Load the new data
+df = pd.read_csv('motpe_standardized_log.csv')
+df['Total_Std_Loss'] = df['Loss_O2_std'] + df['Loss_T2_std'] + df['Loss_T1p_std']
+df['log_Std_Loss'] = np.log10(df['Total_Std_Loss'])
+
+
+--- Block 108 --- (170 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'motpe_decoupled_factor_log.csv'
+
+# 【工程级标准化权重】：回归仪表原生量纲！
+TOL_Y_O2 = 0.001   # 氧分析仪绝对容差：0.1 vol% (摩尔分数 0.001)
+TOL_T = 2.0        # 热电偶绝对容差：2.0 ℃
+
+--- Block 109 --- (84 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('motpe_decoupled_factor_log.csv')
+
+# Calculate Total Standardized Loss
+df['Total_Std_Loss'] = df['Loss_O2_std'] + df['Loss_T2_std'] + df['Loss_T1p_std']
+
+--- Block 110 --- (84 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('motpe_decoupled_factor_log.csv')
+
+# Calculate Total Standardized Loss
+df['Total_Std_Loss'] = df['Loss_O2_std'] + df['Loss_T2_std'] + df['Loss_T1p_std']
+
+--- Block 111 --- (167 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'calibration_2d_100trials.csv'
+
+# 物理容差 (作为分母，把不同量纲的误差拉平到同一个碗里)
+TOL_Y_O2 = 0.001   # 出口氧摩尔分数的容差 (0.1%)
+TOL_T = 2.0        # 温度的容差 (2.0 ℃)
+
+--- Block 112 --- (56 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# 1. Load the data
+df = pd.read_csv('calibration_2d_100trials.csv')
+
+# Ground Truth
+true_reac = 6.0e-3
+
+--- Block 113 --- (68 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('calibration_2d_100trials.csv')
+
+# Verify the DataFrame columns
+print("Columns in data:", df.columns)
+
+--- Block 114 --- (21 lines)
+import pandas as pd
+
+df = pd.read_csv('calibration_2d_100trials.csv')
+print("Total rows:", len(df))
+
+# Let's look at Trial 51 and Trial 91
+if 51 in df['trial'].values and 91 in df['trial'].values:
+    t51 = df[df['trial'] == 51].iloc[0]
+    t91 = df[df['trial'] == 91].iloc[0]
+    
+    print("\n--- Trial 51 (Min Loss) ---")
+    print(f"Loss: {t51['Total_Std_Loss']:.4e}")
+    print(f"alpha_reac: {t51['alpha_reac']:.5e} (Error: {abs(t51['alpha_reac']-6e-3)/6e-3*100:.3f}%)")
+    print(f"alpha_h: {t51['alpha_h']:.2f} (Error: {abs(t51['alpha_h']-1000)/1000*100:.3f}%)")
+    
+
+--- Block 115 --- (24 lines)
+import pandas as pd
+
+df = pd.read_csv('calibration_2d_100trials.csv')
+true_reac = 6.0e-3
+true_h = 1000.0
+
+df['err_reac_pct'] = abs(df['alpha_reac'] - true_reac) / true_reac * 100
+df['err_h_pct'] = abs(df['alpha_h'] - true_h) / true_h * 100
+
+best_loss_idx = df['Total_Std_Loss'].idxmin()
+
+# Look at trial 51 (best loss) and whatever is around 91 if it exists
+print("Best by Loss (Trial 51 or similar):")
+print(df.loc[best_loss_idx, ['trial', 'alpha_reac', 'alpha_h', 'Total_Std_Loss', 'err_reac_pct', 'err_h_pct']])
+
+
+--- Block 116 --- (12 lines)
+import pandas as pd
+df = pd.read_csv('calibration_2d_100trials.csv')
+print("Total rows:", len(df))
+print("Max trial:", df['trial'].max())
+if 91 in df['trial'].values:
+    print("Trial 91 exists!")
+    print(df[df['trial'] == 91][['trial', 'alpha_reac', 'alpha_h', 'Total_Std_Loss']])
+else:
+    print("Trial 91 does not exist in 'trial' column.")
+    if len(df) > 91:
+        print("Row 91 exists:")
+        print(df.iloc[91][['trial', 'alpha_reac', 'alpha_h', 'Total_Std_Loss']])
+
+--- Block 117 --- (77 lines)
+import pandas as pd
+import numpy as np
+from scipy.optimize import minimize
+
+# Load the data
+df = pd.read_csv('calibration_2d_100trials.csv')
+
+# We know the loss function was:
+# total_loss = sum_{i=1..3} [ ((yO2_i - true_yO2_i)/0.001)^2 + ((T2_i - true_T2_i)/2.0)^2 + ((T1p_i - true_T1p_i)/2.0)^2 ]
+# Let's find the true targets by minimizing the difference between computed loss and Total_Std_Loss in the dataframe.
+
+def objective(targets):
+    true_yO2 = targets[0:3]
+    true_T2 = targets[3:6]
+    true_T1p = targets[6:9]
+
+--- Block 118 --- (93 lines)
+import pandas as pd
+import numpy as np
+from scipy.optimize import least_squares
+
+df = pd.read_csv('calibration_2d_100trials.csv')
+
+# The loss is defined as:
+# Total_Std_Loss = sum_i( (yO2_i - true_O2_i)^2 / 0.001^2 + (T2_i - true_T2_i)^2 / 2.0^2 + (T1p_i - true_T1p_i)^2 / 2.0^2 )
+# Let's find the true values by minimizing the difference between the reported loss and the calculated one.
+# Wait, even better, we can use a trial closest to truth to guess, but least_squares works well.
+
+def calc_loss(targets, row):
+    o1, t21, t1p1, o2, t22, t1p2, o3, t23, t1p3 = targets
+    loss = 0
+    loss += ((row['c1_sim_yO2'] - o1) / 0.001)**2
+
+--- Block 119 --- (171 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'robustness_noisy_5cases_100trials.csv'
+
+# 【极其严苛的物理标尺】(基于您的伟大发现，T_TOL 压紧到 0.2)
+TOL_Y_O2 = 0.001   # 出口氧摩尔分数的容差 (0.1%)
+TOL_T = 0.2        # 温度的容差收紧到 0.2 ℃
+
+--- Block 120 --- (101 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('robustness_noisy_5cases_100trials.csv')
+
+# Ground Truth 
+true_reac = 6.0e-3
+
+--- Block 121 --- (97 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# 1. Load Data
+df = pd.read_csv('robustness_noisy_5cases_100trials.csv')
+
+# Ground Truth
+true_reac = 6.0e-3
+
+--- Block 122 --- (178 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator9.5.mph'
+LOG_FILE = 'decoupled_single_tpe_50trials.csv'
+
+# 【工程级精细标尺】
+TOL_Y_O2 = 0.001   # 氧分析仪绝对容差：0.1 vol%
+TOL_T = 0.3        # 温度容差：放宽至 0.3 ℃ (防止过度敏感导致的震荡)
+
+--- Block 123 --- (101 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# 1. Load Data
+df = pd.read_csv('decoupled_single_tpe_50trials.csv')
+
+# Ground Truth
+true_reac = 6.0e-3
+
+--- Block 124 --- (103 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# 1. Load Data
+df = pd.read_csv('decoupled_single_tpe_50trials.csv')
+
+# Ground Truth
+true_reac = 6.0e-3
+
+--- Block 125 --- (58 lines)
+def print_loss_components(trial_data):
+    loss_o2 = sum([((trial_data[f'c{i}_sim_yO2'] - df.loc[best_idx, f'c{i}_sim_yO2']) / 0.001)**2 for i in range(1, 5)]) # Wait, I don't have true_tar
+    # actually, I can just calculate them using the original formula.
+    # The truth data is not exactly known without re-running the loop or using least_squares. Let's just do least squares to get the true Ys for the 4
+    pass
+
+import pandas as pd
+from scipy.optimize import least_squares
+
+df = pd.read_csv('decoupled_single_tpe_50trials.csv')
+
+# Find true targets using least squares to reverse engineer the truth
+TOL_O2 = 0.001
+TOL_T = 0.3
+
+
+--- Block 126 --- (85 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+df = pd.read_csv('decoupled_single_tpe_50trials.csv')
+
+trial_0 = df.iloc[0]
+best_idx = df['Total_Std_Loss'].idxmin()
+best_trial = df.loc[best_idx]
+
+--- Block 127 --- (120 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+df = pd.read_csv('decoupled_single_tpe_50trials.csv')
+
+true_reac = 6.0e-3
+true_h = 1000.0
+true_factor = 1.05
+
+--- Block 128 --- (126 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+df = pd.read_csv('decoupled_single_tpe_50trials.csv')
+
+# Verify optimal solutions
+print("Top 5 runs by Total_Std_Loss:")
+print(df.sort_values('Total_Std_Loss').head(5)[['trial', 'alpha_reac', 'alpha_h', 'w_coke_factor', 'Total_Std_Loss']])
+
+--- Block 129 --- (33 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load Data
+df = pd.read_csv('decoupled_single_tpe_50trials.csv')
+
+# Ensure it's sorted by trial number for cumulative min calculation
+df = df.sort_values('trial').reset_index(drop=True)
+
+--- Block 130 --- (72 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+df = pd.read_csv('decoupled_single_tpe_50trials.csv')
+
+# Sort to ensure plotting in trial order
+df = df.sort_values('trial').reset_index(drop=True)
+
+
+--- Block 131 --- (218 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator10.mph'
+LOG_FILE = 'spatial_constrained_tpe_100trials.csv'
+
+# 【工业级容差标尺】
+TOL_Y_O2 = 0.001   # 氧气绝对容差：0.1 vol%
+TOL_T = 0.5        # 温度容差：采纳吴老师建议，放宽至 0.5 ℃
+
+--- Block 132 --- (13 lines)
+def extract_pev_vector(model, tag):
+    """专门用于提取点计算节点(如pev1)的多点向量输出"""
+    try:
+        # computeResult() 返回 3D 数组: [实/虚部][求解步骤][数据点]
+        # 取 [0] 获取实部，取 [-1] 获取最终求解步的结果
+        raw_array = model.java.result().numerical(tag).computeResult()[0][-1]
+        
+        # 将 Java 的 double[] 遍历并转换为 Python 的 float 列表
+        return [float(val) for val in raw_array]
+        
+    except Exception as e:
+        print(f"[警告] 提取 {tag} 失败: {e}")
+        return [np.nan] * 4
+
+--- Block 133 --- (92 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('spatial_constrained_tpe_100trials.csv')
+
+# True values
+TRUE_ALPHAS = {
+
+--- Block 134 --- (95 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Load data
+df = pd.read_csv('spatial_constrained_tpe_100trials.csv')
+
+# Sort to ensure plotting in trial order
+df = df.sort_values('trial').reset_index(drop=True)
+
+--- Block 135 --- (219 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator10.mph'
+LOG_FILE = 'robustness_EIV_noisy_100trials.csv'
+
+# 【工业级容差标尺】(吴老师建议的 0.5K 心理预期)
+TOL_Y_O2 = 0.001
+TOL_T = 0.5        
+
+--- Block 136 --- (35 lines)
+import pandas as pd
+import numpy as np
+
+# Load the user's data
+df = pd.read_csv('robustness_EIV_noisy_100trials.csv')
+
+# True values
+TRUE_ALPHAS = {
+    'alpha_reac': 6.0e-3, 
+    'alpha_h': 1000.0, 
+    'w_coke_factor': 1.015,
+    'Q_gas_factor': 0.985,
+    'y_O2_factor': 1.012
+}
+
+
+--- Block 137 --- (39 lines)
+import pandas as pd
+import numpy as np
+
+# Load data
+df = pd.read_csv('robustness_EIV_noisy_100trials.csv')
+
+# True values
+TRUE_ALPHAS = {
+    'alpha_reac': 6.0e-3, 
+    'alpha_h': 1000.0, 
+    'w_coke_factor': 1.015,
+    'Q_gas_factor': 0.985,
+    'y_O2_factor': 1.012
+}
+
+
+--- Block 138 --- (7 lines)
+# Print Trial 20, Trial 31, Trial 37
+t_opt = df.iloc[36] # Trial 37
+t_deceptive = df.iloc[30] # Trial 31
+t_truth_ish = df.iloc[19] # Trial 20
+print(t_opt[['trial', 'Total_Std_Loss', 'Total_Param_Err', 'err_reac', 'err_h', 'err_coke']])
+print(t_deceptive[['trial', 'Total_Std_Loss', 'Total_Param_Err', 'err_reac', 'err_h', 'err_coke']])
+print(t_truth_ish[['trial', 'Total_Std_Loss', 'Total_Param_Err', 'err_reac', 'err_h', 'err_coke']])
+
+--- Block 139 --- (96 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+df = pd.read_csv('robustness_EIV_noisy_100trials.csv')
+
+TRUE_ALPHAS = {
+    'alpha_reac': 6.0e-3, 
+    'alpha_h': 1000.0, 
+
+--- Block 140 --- (203 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator10.mph'
+LOG_FILE = 'wallfacer_clean_tpe_100trials.csv'
+
+# 【工业级容差标尺】(吴老师定调：0.5K 心理预期)
+TOL_Y_O2 = 0.001   # 氧气容差：0.1%
+TOL_T = 0.5        # 温度容差：0.5 ℃
+
+--- Block 141 --- (95 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# ... [前面所有的 常量定义、CASE_X、TRUE_ALPHAS、PBOUNDS 和 数据提取函数 保持完全不变] ...
+# ... [generate_ground_truth 函数也保持不变] ...
+
+# =================================================================
+# 4. 阶段二：使用 CMA-ES 进行极速空间约束标定
+# =================================================================
+def run_wallfacer_cmaes():
+    client = mph.start()
+    truth_data = generate_ground_truth(client)
+
+--- Block 142 --- (94 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+df = pd.read_csv('wallfacer_clean_tpe_100trials.csv')
+df = df.sort_values('trial').reset_index(drop=True)
+
+TRUE_ALPHAS = {
+    'alpha_reac': 6.0e-3, 
+    'alpha_h': 1000.0, 
+
+--- Block 143 --- (99 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# Set Global Font Styles
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+
+# Read the uploaded data
+df = pd.read_csv('wallfacer_clean_tpe_100trials.csv')
+df = df.sort_values('trial').reset_index(drop=True)
+
+# True values from the prompt
+
+--- Block 144 --- (153 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator10.mph'
+LOG_FILE = 'real_dcs_regression_cmaes.csv'
+
+# 【工业级容差标尺】
+TOL_Y_O2 = 0.001   # 氧气容差：0.1%
+TOL_T = 0.5        # 温度容差：0.5 ℃
+
+--- Block 145 --- (154 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator10.mph'
+LOG_FILE = 'real_dcs_regression_tpe.csv'  # <--- 修改了日志名称
+
+# 【工业级容差标尺】
+TOL_Y_O2 = 0.001   # 氧气容差：0.1%
+TOL_T = 0.5        # 温度容差：0.5 ℃
+
+--- Block 146 --- (166 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator11.mph'
+LOG_FILE = 'real_dcs_regression_tpe.csv'  
+
+# 【工业级容差标尺】
+TOL_Y_O2 = 0.0002   # 氧气容差：0.02% (拉平惩罚权重)
+TOL_T = 1           # 温度容差：1.0 ℃
+
+--- Block 147 --- (165 lines)
+import optuna
+import mph
+import numpy as np
+import pandas as pd
+import os
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator11.mph'
+LOG_FILE = 'real_dcs_regression_tpe.csv'  
+
+# 【工业级容差标尺】
+TOL_Y_O2 = 0.0002   # 氧气容差：0.02% (拉平与温度的惩罚权重)
+TOL_T = 1.0         # 温度容差：1.0 ℃
+
+--- Block 148 --- (144 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+from scipy.stats import qmc
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator11.mph'
+OUTPUT_FILE = 'padsim_dataset_1000.csv'
+N_SAMPLES = 1000
+
+P_ABS = 300000.0   
+R_CONST = 8.314    
+
+--- Block 149 --- (176 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+from scipy.stats import qmc
+
+# =================================================================
+# 1. 核心配置区
+# =================================================================
+MODEL_NAME = 'Regenerator11.mph'
+OUTPUT_FILE = 'padsim_dataset_omniscient_1000.csv'
+N_SAMPLES = 1000
+
+P_ABS = 300000.0   
+R_CONST = 8.314    
+
+--- Block 150 --- (66 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+
+# 设置全局绘图格式
+mpl.rcParams['font.family'] = 'sans-serif'
+mpl.rcParams['font.sans-serif'] = ['Arial', 'SimHei'] # 兼容中英文
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.unicode_minus'] = False 
+
+# 读取数据
+df = pd.read_csv('padsim_dataset_omniscient_1000.csv')
+
+
+--- Block 151 --- (88 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+
+# Set font styling
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.unicode_minus'] = False 
+
+# Read data
+try:
+    df = pd.read_csv('padsim_dataset_omniscient_1000.csv')
+
+--- Block 152 --- (7 lines)
+import pandas as pd
+
+try:
+    df = pd.read_csv('padsim_dataset_omniscient_1000.csv')
+    print("Columns in CSV:", df.columns.tolist())
+except Exception as e:
+    print(f"Error reading CSV: {e}")
+
+--- Block 153 --- (81 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+
+# Set font styling
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.unicode_minus'] = False 
+
+df = pd.read_csv('padsim_dataset_omniscient_1000.csv')
+
+# Coerce everything (except Status) to numeric
+
+--- Block 154 --- (126 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+from pandas.plotting import parallel_coordinates
+
+# Set font styling
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.unicode_minus'] = False 
+
+# Read and prepare data
+df = pd.read_csv('padsim_dataset_omniscient_1000.csv')
+
+--- Block 155 --- (116 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+
+# Set font styling
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 11
+mpl.rcParams['axes.unicode_minus'] = False 
+
+df = pd.read_csv('padsim_dataset_omniscient_1000.csv')
+cols = [c for c in df.columns if c not in ['sample_id', 'Status']]
+for c in cols:
+
+--- Block 156 --- (191 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+from scipy.stats import qmc
+
+# =================================================================
+# 1. 基础参数配置
+# =================================================================
+MODEL_NAME = 'Regenerator11.mph'
+OUTPUT_FILE = 'padsim_dataset_9params_1000.csv'
+N_SAMPLES = 1000
+
+P_ABS = 300000.0   
+R_CONST = 8.314
+
+--- Block 157 --- (224 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+import time
+from scipy.stats import qmc
+
+# =================================================================
+# 1. 基础参数与常数配置
+# =================================================================
+MODEL_NAME = 'Regenerator12.mph'
+OUTPUT_FILE = 'padsim_dataset_9params_10000.csv'
+N_SAMPLES = 10000
+
+P_ABS = 300000.0   
+
+--- Block 158 --- (234 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+import time
+from datetime import datetime
+from scipy.stats import qmc
+
+# =================================================================
+# 1. 基础参数与常数配置
+# =================================================================
+MODEL_NAME = 'Regenerator12.mph'
+OUTPUT_FILE = 'padsim_dataset_9params_10000.csv'
+N_SAMPLES = 10000
+
+
+--- Block 159 --- (222 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+import time
+from datetime import datetime
+from scipy.stats import qmc
+
+# =================================================================
+# 1. 基础参数与常数配置
+# =================================================================
+MODEL_NAME = 'Regenerator12.mph'
+OUTPUT_FILE = 'padsim_dataset_9params_10000.csv'
+N_SAMPLES = 10000
+
+
+--- Block 160 --- (9 lines)
+import pandas as pd
+
+try:
+    with open('padsim_dataset_9params_10000.csv', 'r', encoding='utf-8') as f:
+        print("First 3 lines of raw CSV:")
+        for _ in range(3):
+            print(repr(f.readline()))
+except Exception as e:
+    print(f"Error: {e}")
+
+--- Block 161 --- (7 lines)
+import pandas as pd
+
+df = pd.read_csv('padsim_dataset_9params_10000.csv')
+print(df.head(2).to_dict(orient='records'))
+with open('padsim_dataset_9params_10000.csv', 'r') as f:
+    print(f.readline())
+    print(f.readline())
+
+--- Block 162 --- (230 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+import time
+from datetime import datetime
+from scipy.stats import qmc
+
+# =================================================================
+# 1. 基础参数与常数配置
+# =================================================================
+MODEL_NAME = 'Regenerator12.mph'
+# 因为增加了二段入口温度，现在总共有 10 个采样参数，文件名自动更新
+OUTPUT_FILE = 'padsim_dataset_10params_10000.csv'  
+N_SAMPLES = 10000
+
+--- Block 163 --- (242 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+import time
+from datetime import datetime
+from scipy.stats import qmc
+
+# =================================================================
+# 1. 基础参数与常数配置
+# =================================================================
+MODEL_NAME = 'Regenerator12.mph'
+OUTPUT_FILE = 'padsim_dataset_10params_10000.csv'
+N_SAMPLES = 10000
+
+
+--- Block 164 --- (8 lines)
+def generate_lhs_samples(n_samples, bounds):
+    dim = len(bounds)
+    # 利用当前时间戳的微秒级数据生成动态种子
+    import time
+    dynamic_seed = int(time.time() * 1000000) % (2**32 - 1)
+    
+    sampler = qmc.LatinHypercube(d=dim, seed=dynamic_seed)
+    # ... 后面的代码保持不变 ...
+
+--- Block 165 --- (58 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+
+# Set font styling
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 10
+mpl.rcParams['axes.unicode_minus'] = False 
+
+# Read the data
+df = pd.read_csv('padsim_dataset_10params_10000.csv')
+
+
+--- Block 166 --- (68 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+import math
+
+# Set global font styling
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 10
+mpl.rcParams['axes.unicode_minus'] = False 
+
+# Read data
+df = pd.read_csv('padsim_dataset_10params_10000.csv')
+
+--- Block 167 --- (76 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+import math
+
+# Set global font styling
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 10
+mpl.rcParams['axes.unicode_minus'] = False 
+
+# Read data
+df = pd.read_csv('padsim_dataset_10params_10000.csv')
+
+--- Block 168 --- (79 lines)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+import math
+
+# Set global font styling
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.serif'] = ['Times New Roman']
+mpl.rcParams['font.size'] = 10
+mpl.rcParams['axes.unicode_minus'] = False 
+
+# Read data
+df = pd.read_csv('padsim_dataset_10params_10000.csv')
+
+--- Block 169 --- (251 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+import time
+from datetime import datetime
+from scipy.stats import qmc
+
+# =================================================================
+# 1. 基础参数与常数配置
+# =================================================================
+MODEL_NAME = 'Regenerator12.mph'
+OUTPUT_FILE = 'padsim_dataset_10params_2D_10000.csv'  # 文件名已更新，标记包含2D阵列
+N_SAMPLES = 10000
+
+
+--- Block 170 --- (268 lines)
+import mph
+import numpy as np
+import pandas as pd
+import os
+import time
+from datetime import datetime
+from scipy.stats import qmc
+
+# =================================================================
+# 0. 环境初始化配置
+# =================================================================
+# 将工作目录切换到当前脚本所在文件夹
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+# =================================================================
+
+--- Block 171 --- (242 lines)
+import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import TensorDataset, DataLoader
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+from tqdm import tqdm
+import os
+import matplotlib as mpl
+
+# 设置全局中文字体防乱码
+mpl.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+
+--- Block 172 --- (194 lines)
+import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+from sklearn.preprocessing import StandardScaler
+import mph
+import time
+import os
+
+# ==========================================
+# 0. 环境与配置
+# ==========================================
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+MODEL_NAME = 'Regenerator12.mph'
+
+--- Block 173 --- (16 lines)
+class DualHeadMLP(nn.Module):
+    def __init__(self, input_dim, temp_dim, frac_dim):
+        super(DualHeadMLP, self).__init__()
+        # 这里必须和训练脚本里的名字严格保持一致：shared_layers
+        self.shared_layers = nn.Sequential(
+            nn.Linear(input_dim, 256), nn.Mish(),
+            nn.Linear(256, 256), nn.Mish(),
+            nn.Linear(256, 128), nn.Mish()
+        )
+        self.head_temp = nn.Linear(128, temp_dim)
+        self.head_frac = nn.Sequential(nn.Linear(128, frac_dim), nn.Sigmoid())
+        
+    def forward(self, x):
+        # 这里也要对应改成 shared_layers
+        shared_features = self.shared_layers(x)
+
+--- Block 174 --- (44 lines)
+# -----------------
+# 战区 1：AI 推理
+# -----------------
+print("[AI] 代理模型正在预测...")
+ai_start = time.perf_counter()
+
+with torch.no_grad():
+    # 修复：手动进行特征名映射
+    x_mapped = {
+        'X_alpha_reac': random_x['alpha_reac'],
+        'X_alpha_h_gs': random_x['alpha_h_gs'],
+        'X_E_a':        random_x['E_a'],
+        'X_Q_gas_in':   random_x['Q_gas_meas'],
+        'X_T_gas_in':   random_x['T_gas_in'],
+        'X_T_sol_in':   random_x['T_sol_in'],
+
+--- Block 175 --- (5 lines)
+print(f"\n【随机生成全新工况挑战】(全 10 维参数)")
+print(f" > 本征动力学: alpha_reac={random_x['alpha_reac']:.5e} | alpha_h={random_x['alpha_h_gs']:.1f} | E_a={random_x['E_a']:.1f}")
+print(f" > 气相条件: Q_gas={random_x['Q_gas_meas']:.1f} | T_gas_in={random_x['T_gas_in']:.1f} | T_bed2_in={random_x['T_bed2_in']:.1f} | yO2_in={random_x['
+print(f" > 固相条件: T_sol_in={random_x['T_sol_in']:.1f} | w_coke_in={random_x['w_coke_meas']*100:.3f}% | M_cat={random_x['M_cat']:.1f}")
+print("-" * 60)
+
+--- Block 176 --- (9 lines)
+def extract_pev_vector(m, tag):
+    try:
+        raw = m.java.result().numerical(tag).computeResult()[0][-1]
+        return [float(v) for v in raw]
+    except: return []
+
+def calc_o2_fraction(c_o2, t_celsius):
+    if pd.isna(c_o2) or pd.isna(t_celsius): return np.nan
+    return float(c_o2 * (R_CONST * (t_celsius + 273.15)) / P_ABS)
+
+--- Block 177 --- (9 lines)
+# 解析 AI 结果 (4个宏观温度)
+ai_t_gas_out = pred_temp[0]; ai_t_sol_out = pred_temp[1]
+ai_t_gas_s1 = pred_temp[2];  ai_t_sol_s1 = pred_temp[3]
+# 阵列探针最高温 (前20个是二段，后20个是一段)
+ai_max_t_s2 = np.max(pred_temp[4:24])
+ai_max_t_s1 = np.max(pred_temp[24:44])
+# 解析 AI 分率结果
+ai_decoke_s1 = pred_frac[0]; ai_decoke_tot = pred_frac[1]
+ai_yO2_out = pred_frac[2];   ai_yO2_s1 = pred_frac[3]; ai_yO2_s2_in = pred_frac[4]
+
+--- Block 178 --- (25 lines)
+# 提取结果 (宏观温度)
+    co_t_gas_out = extract_val(comsol_model, 'av3')
+    co_t_sol_out = extract_val(comsol_model, 'av4')
+    co_t_gas_s1  = extract_val(comsol_model, 'av6')
+    co_t_sol_s1  = extract_val(comsol_model, 'av7')
+    
+    # 提取探针阵列并求极值
+    co_pev = extract_pev_vector(comsol_model, 'pev1')
+    co_valid_pev = [v for v in co_pev if not pd.isna(v)]
+    co_max_t_s2 = np.max(co_valid_pev[0:20]) if len(co_valid_pev) >= 20 else np.nan
+    co_max_t_s1 = np.max(co_valid_pev[20:40]) if len(co_valid_pev) >= 40 else np.nan
+    
+    # 计算转化率与摩尔分数
+    co_c_coke_out = extract_val(comsol_model, 'av2')
+    co_c_coke_s1  = extract_val(comsol_model, 'av9')
+
+--- Block 179 --- (34 lines)
+print_compare("一段出口气温", "℃", ai_t_gas_s1, co_t_gas_s1)
+print_compare("一段出口固温", "℃", ai_t_sol_s1, co_t_sol_s1)
+print_compare("总出口气温", "℃", ai_t_gas_out, co_t_gas_out)
+print_compare("总出口固温", "℃", ai_t_sol_out, co_t_sol_out)
+print_compare("一段探针最高温", "℃", ai_max_t_s1, co_max_t_s1)
+print_compare("二段探针最高温", "℃", ai_max_t_s2, co_max_t_s2)
+print("-" * 30)
+print_compare("一段脱碳率", "%", ai_decoke_s1*100, co_decoke_s1*100)
+print_compare("总计脱碳率", "%", ai_decoke_tot*100, co_decoke_tot*100)
+print_compare("一段出口氧分率", "%", ai_yO2_s1*100, co_yO2_s1*100)
+print_compare("二段入口氧分率", "%", ai_yO2_s2_in*100, co_yO2_s2_in*100)
+print_compare("总出口氧分率", "%", ai_yO2_out*100, co_yO2_out*100)
+
+print("-" * 60)
+print(f"🚀 【性能碾压】 Padsim 速度是 COMSOL 的 {int((phy_time*1000)/ai_time)} 倍！")
+
+--- Block 180 --- (18 lines)
+# ----------------------------------------------------
+        # 替换这段计算 Loss 的代码
+        # ----------------------------------------------------
+        loss_temp = criterion(pred_temp, batch_y_temp)
+        
+        # 物理手术：将 Frac 阵营再次精准劈开
+        # pred_frac 的前两列 [:, 0:2] 是脱碳率，后三列 [:, 2:5] 是氧分率
+        loss_decoke = criterion(pred_frac[:, 0:2], batch_y_frac[:, 0:2])
+        loss_o2 = criterion(pred_frac[:, 2:5], batch_y_frac[:, 2:5])
+        
+        # 终极权重配平：
+        # 1. 温度 (量级 10^-2)：权重保持 1
+        # 2. 脱碳率 (量级 10^-3)：权重放大 10 倍
+        # 3. 氧分率 (量级 10^-6)：极小值，权重狂暴放大 1000 倍！
+        total_loss = 1.0 * loss_temp + 10.0 * loss_decoke + 1000.0 * loss_o2
+
+--- Block 181 --- (50 lines)
+# =========== 从这里向下覆盖替换 ===========
+
+for epoch in range(epochs):
+    model.train()
+    batch_losses = []
+    
+    for batch_x, batch_y_temp, batch_y_frac in train_loader:
+        batch_x, batch_y_temp, batch_y_frac = batch_x.to(device), batch_y_temp.to(device), batch_y_frac.to(device)
+        
+        optimizer.zero_grad()
+        pred_temp, pred_frac = model(batch_x)
+        
+        # 1. 计算温度的 Loss
+        loss_temp = criterion(pred_temp, batch_y_temp)
+        
+
+--- Block 182 --- (29 lines)
+class PhysicsInformedMLP(nn.Module):
+    def __init__(self, input_dim, temp_dim):
+        super().__init__()
+        self.shared = nn.Sequential(...)
+        self.head_temp = nn.Linear(128, temp_dim)
+        
+        # 【修改点 1】只预测 2 个转化率了！参数减少！
+        self.head_reaction = nn.Sequential(
+            nn.Linear(128, 2), 
+            nn.Sigmoid()
+        )
+        
+    def forward(self, x):
+        shared_features = self.shared(x)
+        out_temp = self.head_temp(shared_features)
+
+--- Block 183 --- (48 lines)
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+import numpy as np
+
+# 1. 读取数据
+df = pd.read_csv('padsim_dataset_10params_2D_10000.csv')
+df = df[df['Status'] == 'Success'].copy()
+
+# 目标变量：总出口氧分率
+y_true = df['Y_yO2_out'].values
+
+print("="*50)
+print(" 独立性与线性表出求证实验")
+print("="*50)
+
+--- Block 184 --- (82 lines)
+import os
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+import matplotlib as mpl
+
+# ---------------------------------------------------------
+# 0. 环境与配置
+# ---------------------------------------------------------
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+mpl.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+mpl.rcParams['axes.unicode_minus'] = False 
+
+
+--- Block 185 --- (10 lines)
+# ---------------------------------------------------------
+# 1. 数据读取与预处理
+# ---------------------------------------------------------
+print("正在读取数据并计算...")
+df = pd.read_csv('padsim_dataset_10params_2D_10000.csv')
+df = df[df['Status'] == 'Success'].copy()
+
+# 【修改这里】：强制转换为 float 类型
+y_true = df['Y_yO2_out'].astype(float).values * 100  
+temp_color = df['Y_Tgas_out'].astype(float).values
+
+--- Block 186 --- (14 lines)
+# --- 添加颜色条 (Colorbar) ---
+# 修复：直接附着在第二个子图 (axes[1]) 右侧，避免全局排版打架
+cbar = fig.colorbar(sc_b, ax=axes[1], shrink=0.8, pad=0.03)
+cbar.set_label('总出口气温 (Y_Tgas_out) [℃]', fontsize=12, fontweight='bold')
+
+# 添加全局标题 (去掉硬编码的 y 高度参数，让系统自动安排)
+plt.suptitle('出口氧分率独立性求证：热力学非线性带来的残差撕裂', fontsize=18, fontweight='bold')
+
+# 修复：去掉 rect 压缩，增加 bbox_inches='tight' 保证保存图片时绝不裁切边缘
+plt.tight_layout()
+plt.savefig('O2_independence_analysis.png', dpi=300, bbox_inches='tight')
+print("\n✅ 可视化图表已完美排版并生成：'O2_independence_analysis.png'")
+
+input("\n按下回车键退出程序...")
+
+--- Block 187 --- (26 lines)
+# ==========================================
+# 6. 将详细对比记录追加到 CSV (仅记录原始值，不进行后处理)
+# ==========================================
+log_file = 'benchmark_log.csv'
+log_data = {
+    **random_x,  # 展开输入参数
+    'AI_Time_ms': ai_time * 1000, 'COMSOL_Time_s': phy_time,
+    
+    # 宏观温度对比
+    'AI_Tgas_s1': ai_t_gas_s1, 'CO_Tgas_s1': co_t_gas_s1,
+    'AI_Tsol_s1': ai_t_sol_s1, 'CO_Tsol_s1': co_t_sol_s1,
+    'AI_Tgas_out': ai_t_gas_out, 'CO_Tgas_out': co_t_gas_out,
+    'AI_Tsol_out': ai_t_sol_out, 'CO_Tsol_out': co_t_sol_out,
+    
+    # 探针阵列最高温对比
+
+--- Block 188 --- (69 lines)
+# ==========================================
+# 5. 可视化评估与模型保存
+# ==========================================
+print(">>> [5/5] 训练完毕，正在生成模型诊断报告...")
+
+# 数据反归一化准备
+val_pred_temp_real = scaler_Y_temp.inverse_transform(val_pred_temp.cpu().numpy())
+Y_temp_val_real = scaler_Y_temp.inverse_transform(Y_temp_val)
+
+val_pred_frac_cpu = val_pred_frac.cpu().numpy()
+Y_frac_val_cpu = Y_frac_val
+
+# 画图：2x2 诊断面板
+fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+
+
+--- Block 189 --- (47 lines)
+import os
+import optuna
+import torch
+import torch.nn as nn
+import torch.optim as optim
+
+# 环境初始化配置
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+def objective(trial):
+    # 1. 让 Optuna 自动建议超参数
+    n_layers = trial.suggest_int('n_layers', 2, 4)
+    lr = trial.suggest_float('lr', 1e-4, 1e-2, log=True)
+    
+    # 2. 动态构建网络结构
+
+--- Block 190 --- (293 lines)
+import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import TensorDataset, DataLoader
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+from tqdm import tqdm
+import os
+import matplotlib as mpl
+from sklearn.metrics import r2_score
+import joblib  # 【新增】用于持久化保存 StandardScaler
+
+
+--- Block 191 --- (86 lines)
+import os
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import matplotlib as mpl
+
+# =================================================================
+# 0. 环境初始化配置
+# =================================================================
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+# 设置全局中文字体防乱码
+mpl.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+mpl.rcParams['axes.unicode_minus'] = False 
+
+--- Block 192 --- (132 lines)
+import os
+import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+import joblib
+
+# =================================================================
+# 0. 环境初始化配置
+# =================================================================
+# 将工作目录切换到当前脚本所在文件夹
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+DATA_FILE = 'padsim_dataset_10params_2D_20000.csv'
+WEIGHTS_FILE = 'padsim_dual_head_model.pth'
+
+--- Block 193 --- (13 lines)
+# 2. 读取数据与还原特征列
+print(f">>> [2/4] 正在读取数据集: {DATA_FILE} ...")
+df = pd.read_csv(DATA_FILE)
+
+# 【强制修复】：确保所有列都转换为数值类型，无法转换的变为 NaN
+# 这一步能彻底扫除“字符串干扰”
+for col in df.columns:
+    if col != 'Status': # Status 列是字符串，不要转换它
+        df[col] = pd.to_numeric(df[col], errors='coerce')
+
+# 排除发散失败的行
+df = df[df['Status'] == 'Success'].copy()
+print(f"有效数据量: {len(df)} 组")
+
+--- Block 194 --- (136 lines)
+import os
+import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+import joblib
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# =================================================================
+# 0. 环境初始化配置
+# =================================================================
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+# 设置全局中文字体防乱码
+
+--- Block 195 --- (147 lines)
+import os
+import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+import joblib
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+# =================================================================
+# 0. 环境初始化配置
+# =================================================================
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+mpl.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+mpl.rcParams['axes.unicode_minus'] = False 
+
+--- Block 196 --- (128 lines)
+import os
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+import matplotlib.cm as cm
+from matplotlib.colors import Normalize
+
+# =================================================================
+# 0. 环境初始化配置
+# =================================================================
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+mpl.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+mpl.rcParams['axes.unicode_minus'] = False 
+
+
+--- Block 197 --- (135 lines)
+import os
+import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+import joblib
+from scipy.optimize import minimize
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+mpl.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+mpl.rcParams['axes.unicode_minus'] = False 
+
+# ==========================================
+
+--- Block 198 --- (134 lines)
+import os
+import time
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import mph
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+plt.rcParams['axes.unicode_minus'] = False 
+
+def main():
+    print(">>> 正在启动 COMSOL 后台客户端 (这可能需要几十秒)...")
+    # 启动 COMSOL 客户端 (默认占用多核计算)
+    client = mph.start()
+
+--- Block 199 --- (155 lines)
+import os
+import time
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import mph
+import itertools
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+# 图表字体设置
+plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+plt.rcParams['axes.unicode_minus'] = False 
+
+# ==========================================

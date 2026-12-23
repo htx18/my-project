@@ -1,0 +1,9 @@
+== Plan C export start 2026-09-09 02:09:32
+client ready, COMSOL version: 6.0
+model loaded: Regenerator14
+parameters dumped: 0
+java dump size: 4411134
+components: ['comp1', 'pmat2_pellet1_xdim', 'pmat2_fluid1_xdim']
+result nodes: 16
+tree summary written: 367 lines
+== done 2026-09-09 02:10:13

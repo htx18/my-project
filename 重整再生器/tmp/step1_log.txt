@@ -1,0 +1,14 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+=== [Step 1] Loading base model: Regenerator14.mph ===
+=== [Step 1] Injecting Yunnan 2.4 Mt/a industrial DCS parameters ===
+=== [Step 1] Executing solver sol1 with real process conditions ===
+Solver completed successfully in 12.14 seconds!
+VERIFICATION METRICS:
+  - Solution Points: 2844
+  - Temperature Range: 713.20 K ~ 781.52 K
+  - Coke Fraction Range: 0.0140 ~ 0.0380
+Saved Step 1 verified model to: d:\资料-重整\学习资料\重整再生器\tmp\step1_process_verified.mph

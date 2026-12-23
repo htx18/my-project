@@ -1,0 +1,4 @@
+Run_ID,Ra1_m,Ra2_m,Ra3_m,H1_m,Max_Temp_C,Decoke_Rate_wt,Solve_Time_s
+1,0.25,0.55,0.65,1.41,NaN,NaN,NaN
+2,0.25,0.57,0.65,1.41,NaN,NaN,NaN
+3,0.25,0.59,0.65,1.41,NaN,NaN,NaN

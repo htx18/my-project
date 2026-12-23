@@ -1,0 +1,323 @@
+# Regenerator14.mph — physics raw java statements (321)
+
+model.component("comp1").physics("dl").feature("inl1").selection().set(4);
+model.component("comp1").physics("dl").feature("out1").selection().set(1);
+model.component("comp1").physics("dl").feature("pr1").selection().set(4);
+model.component("comp1").physics("dl").feature("pr1").set("p0", 300000);
+model.component("comp1").physics("dl").feature("inl1").set("BoundaryCondition", "Velocity");
+model.component("comp1").physics("dl").feature("out1").set("BoundaryCondition", "Pressure");
+model.component("comp1").physics("dl").feature("out1").set("p0", 300000);
+model.component("comp1").physics("dl").feature("inl1").set("U0", 0.2);
+model.component("comp1").physics("tds").feature("cdm1").set("u_src", "root.comp1.dl.u");
+model.component("comp1").physics("tds").feature("cdm1")
+model.component("comp1").physics("tds").feature("in1").selection().set(4);
+model.component("comp1").physics("tds").feature("in1").set("BoundaryConditionType", "ConcentrationConstraint");
+model.component("comp1").physics("tds").feature("out1").selection().set(1);
+model.component("comp1").physics("tds2").feature("in1").selection().set(3);
+model.component("comp1").physics("tds2").feature("out1").selection().set(2);
+model.component("comp1").physics("tds2").feature("cdm1")
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new double[]{0, 0, -0.002});
+model.component("comp1").physics("tds").feature("in1").setIndex("c0", 0.3, 0);
+model.component("comp1").physics("tds2").feature("in1").setIndex("c0", 4000, 0);
+model.component("comp1").physics("tds").feature("reac1").selection().set(1);
+model.component("comp1").physics("tds2").feature("reac1").selection().set(1);
+model.component("comp1").physics("tds").feature("reac1")
+model.component("comp1").physics("tds2").feature("reac1")
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-1.15e-5"});
+model.component("comp1").physics("tds").feature("reac1")
+model.component("comp1").physics("tds2").feature("reac1")
+model.component("comp1").physics("tds").feature("reac1")
+model.component("comp1").physics("tds2").feature("reac1")
+model.component("comp1").physics("tds").feature("reac1")
+model.component("comp1").physics("tds2").feature("reac1")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").set("u_src", "root.comp1.dl.u");
+model.component("comp1").physics("ht").feature("init1").set("Tinit", "T0");
+model.component("comp1").physics("ht").feature("hs1").set("heatSourceType", "GeneralSource");
+model.component("comp1").physics("ht").feature("hs1")
+model.component("comp1").physics("ht").feature("ifl1").selection().set(4);
+model.component("comp1").physics("ht").feature("ofl1").selection().set(1);
+model.component("comp1").physics("ht").feature("ifl1").set("Tustr", "T0");
+model.component("comp1").physics("ht").feature("hs1").selection().set(1);
+model.component("comp1").physics("ht").feature("temp1").selection().set(3);
+model.component("comp1").physics("ht").feature("temp1").set("T0", "T0");
+model.component("comp1").physics("ht").feature("ifl1").set("Tustr", "T0+20");
+model.component("comp1").physics("tds2").feature("reac1")
+model.component("comp1").physics("tds2").feature("reac1")
+model.component("comp1").physics("tds2").feature("reac1")
+model.component("comp1").physics("tds2").feature("reac1")
+model.component("comp1").physics("tds").feature("reac1")
+model.component("comp1").physics("tds").feature("reac1")
+model.component("comp1").physics("tds").feature("reac1")
+model.component("comp1").physics("tds").feature("reac1")
+model.component("comp1").physics("tds").feature("reac1")
+model.component("comp1").physics("tds2").feature("reac1")
+model.component("comp1").physics("tds").feature("reac1").setIndex("R_c_O2", "-rA", 0);
+model.component("comp1").physics("tds2").feature("reac1").setIndex("R_c_C", "-rA", 0);
+model.component("comp1").physics("ht").feature("hs1").set("Q0", "rA * 393500 [J/mol]");
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5"});
+model.component("comp1").physics("tds").feature("sym1").selection().set(3, 5);
+model.component("comp1").physics("tds").feature("pc1").selection().set(3, 5);
+model.component("comp1").physics("ht").feature("pc1").selection().set(3, 5);
+model.component("comp1").physics("ht").feature("pc1").set("DeltaT", 10);
+model.component("comp1").physics("dl").feature("inl1").selection().set(7, 8);
+model.component("comp1").physics("dl").feature("out1").selection().set(1, 4);
+model.component("comp1").physics("dl").feature("sym1").selection().set(3, 5);
+model.component("comp1").physics("ht").feature("hs1").selection().set(1, 2);
+model.component("comp1").physics("ht").feature("ifl1").selection().set(7, 8);
+model.component("comp1").physics("ht").feature("ofl1").selection().set(1, 4);
+model.component("comp1").physics("tds2").feature("reac1").selection().set(1, 2);
+model.component("comp1").physics("tds2").feature("out1").selection().set(2, 5);
+model.component("comp1").physics("tds").feature("out1").selection().set(1, 4);
+model.component("comp1").physics("tds").feature("reac1").selection().set(1, 2);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-5e-5"});
+model.component("comp1").physics("dl").feature("out1").set("p0", 600000);
+model.component("comp1").physics("dl").feature("out1").set("p0", 300000);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-3e-5"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5"});
+model.component("comp1").physics("dl").feature("out1").set("p0", 600000);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "2e-5"});
+model.component("comp1").physics("tds").feature("in1").selection().set(7, 8);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5"});
+model.component("comp1").physics("ht").feature("pc1").set("DeltaT", 20);
+model.component("comp1").physics("dl").feature("inl1").set("U0", 0.1);
+model.component("comp1").physics("dl").feature("inl1").set("U0", 0.2);
+model.component("comp1").physics("ht").feature("temp2").selection().set(8);
+model.component("comp1").physics("ht").feature("ifl1").set("Tustr", "T0");
+model.component("comp1").physics("tds").feature("cdm1").set("minput_temperature_src", "root.comp1.T");
+model.component("comp1").physics("tds2").feature("cdm1").set("minput_temperature_src", "root.comp1.T");
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1")
+model.component("comp1").physics("dl").feature("inl1").set("BoundaryCondition", "Velocity");
+model.component("comp1").physics("ht").feature("temp1").set("T0", "T0+20");
+model.component("comp1").physics("ht").feature("temp1").set("T0", "T0+24");
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-4e-5"});
+model.component("comp1").physics("tds2").feature("in1").setIndex("c0", "4000*1.6", 0);
+model.component("comp1").physics("tds2").feature("in1").setIndex("c0", 4000, 0);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-8e-5"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-6e-5"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-5e-5"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-4e-5"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5"});
+model.component("comp1").physics("tds").feature("in1").setIndex("c0", "600000[Pa]/R_const/436[C]", 0);
+model.component("comp1").physics("tds").feature("in1").setIndex("c0", "600000[Pa]/R_const/436[degC]", 0);
+model.component("comp1").physics("tds").feature("in1").setIndex("c0", "600000[Pa]/R_const/436[degC]*0.00903", 0);
+model.component("comp1").physics("tds").feature("in2").selection().set(7);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "600000[Pa]/R_const/436[degC]*0.01069", 0);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5*4"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5*5"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5*2"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5"});
+model.component("comp1").physics("tds2").feature("init1").setIndex("initc", 4000, 0);
+model.component("comp1").physics("tds").feature("init1")
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5*2"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5"});
+model.component("comp1").physics("tds").feature("in1").setIndex("c0", 0.3, 0);
+model.component("comp1").physics("tds").feature("init1").setIndex("initc", 0.3, 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "0.3*0.1069/0.0903", 0);
+model.component("comp1").physics("tds").feature("pc1").selection().set(3, 5);
+model.component("comp1").physics("ht").feature("ifl2").selection().set(7);
+model.component("comp1").physics("ht").feature("ifl2").set("Tustr", "T0+80");
+model.component("comp1").physics("ht").feature("ifl2").set("Tustr", "T0+40");
+model.component("comp1").physics("ht").feature("ifl2").set("Tustr", "T0+20");
+model.component("comp1").physics("ht").feature("ifl2").set("Tustr", "T0+10");
+model.component("comp1").physics("ht").feature("pc1").active(false);
+model.component("comp1").physics("ht").feature("pc1").active(true);
+model.component("comp1").physics("ht").feature("ifl2").set("Tustr", "T0");
+model.component("comp1").physics("ht").feature("ifl2").set("Tustr", "T0+5");
+model.component("comp1").physics("ht").feature("ifl2").active(false);
+model.component("comp1").physics("ht").feature("bhs1").selection().set(7);
+model.component("comp1").physics("dl").feature("inl2").selection().set(7);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.02);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.1);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.05);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.08);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.07);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.06);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.04);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.02);
+model.component("comp1").physics("ht").feature("ifl2").active(true);
+model.component("comp1").physics("ht").feature("ifl2").set("Tustr", "T0+10");
+model.component("comp1").physics("ht").feature("temp1").set("T0", "T0+50");
+model.component("comp1").physics("ht").feature("temp1").set("T0", "T0+30");
+model.component("comp1").physics("ht").feature("temp1").set("T0", "T0+20");
+model.component("comp1").physics("ht").feature("ifl2").set("Tustr", "T0+50");
+model.component("comp1").physics("ht").feature("pc1").set("DeltaT", 0);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.04);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.02);
+model.component("comp1").physics("ht").feature("temp2").selection().set(2);
+model.component("comp1").physics("ht").feature("temp2").set("T0", "505[K]");
+model.component("comp1").physics("ht").feature("temp2").set("T0", "505[degC]");
+model.component("comp1").physics("ht").feature("temp2").active(false);
+model.component("comp1").physics("dl").feature("inl1").set("U0", 0.14);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.08);
+model.component("comp1").physics("dl").feature("inl1").set("U0", 0.2);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.02);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5*2"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-2e-5"});
+model.component("comp1").physics("dl").feature("out1").set("p0", 478000);
+model.component("comp1").physics("ht").feature("ifl2").set("Tustr", "T0");
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", 2.2, 0);
+model.component("comp1").physics("ht").feature("pc1").set("DeltaT", -20);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.2);
+model.component("comp1").physics("ht").feature("pc1").set("DeltaT", 0);
+model.component("comp1").physics("ht").feature("pc1").set("DeltaT", -20);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", 3, 0);
+model.component("comp1").physics("ht").feature("pc1").set("DeltaT", 0);
+model.component("comp1").physics("ht").feature("porous1").set("PorousMediumType", "LocalThermalNonequilibrium");
+model.component("comp1").physics("ht").feature("porous1").set("q_sf", 2000);
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").create("hs1", "HeatSource", 2);
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("hs1")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").create("ifl1", "Inflow", 1);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl1").selection()
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl1").set("Tustr", "T0");
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ofl1").selection()
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature().remove("temp1");
+model.component("comp1").physics("ht").feature("porous1").feature("pm1")
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("temp1").selection().set(6);
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("temp1").set("T0", "T0+20");
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").create("cont2", "ContinuityLTNE", 1);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature().remove("cont2");
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").create("sym1", "Symmetry", 1);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature().remove("sym1");
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature().remove("lsc1");
+model.component("comp1").physics("dl").feature("inl2").selection().set(8);
+model.component("comp1").physics("ht").feature("porous1").set("q_sf", 200);
+model.component("comp1").physics("ht").feature("porous1").set("q_sf", 1000);
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("temp1").active(false);
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("temp1").active(true);
+model.component("comp1").physics("ht").feature("porous1").set("coeffType", "SphericalPellets");
+model.component("comp1").physics("ht").feature("porous1").set("d_p", "r_pe*2");
+model.component("comp1").physics("ht").feature("porous1").set("coeffType", "UserDefined");
+model.component("comp1").physics("tds2").feature("in1").setIndex("c0", 2193, 0);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-3.3e-4"});
+model.component("comp1").physics("dl").feature("inl1").set("U0", 0.278);
+model.component("comp1").physics("tds").feature("in1").setIndex("c0", 0.49, 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", 0.98, 0);
+model.component("comp1").physics("dl").feature("inl1").selection().set(14, 17, 18);
+model.component("comp1").physics("dl").feature("inl2").selection().set(12, 17, 18);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.3);
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("init1").set("Tinit", "T0");
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("init1").set("Tinit", "T0");
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("temp1").set("T0", "T0+70");
+model.component("comp1").physics("dl").feature("out1").set("p0", "P_abs");
+model.component("comp1").physics("dl").feature("init1").set("p", "P_abs");
+model.component("comp1").physics("dl").feature("init1").set("p", 0);
+model.component("comp1").physics("dl").feature("out1").set("p0", 478000);
+model.component("comp1").physics("dl").feature("out1").selection().set(6);
+model.component("comp1").physics("dl").feature("out1").set("p0", 578000);
+model.component("comp1").physics("dl").feature("out1").set("p0", 478000);
+model.component("comp1").physics("dl").feature("out1").selection().set(6, 9);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "z_velocity"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-3.3e-4"});
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "-3e-4"});
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "c_O2_1", 0);
+model.component("comp1").physics("tds").feature("init1").setIndex("initc", 0.49, 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "c_O2_in2", 0);
+model.component("comp1").physics("tds").feature("init2").selection().set(3);
+model.component("comp1").physics("tds").feature("init2").setIndex("initc", 0.98, 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", 0.98, 0);
+model.component("comp1").physics("tds").feature("init2").active(false);
+model.component("comp1").physics("tds").feature("init1").setIndex("initc", 0.3, 0);
+model.component("comp1").physics("tds").feature("init1").setIndex("initc", "0.", 0);
+model.component("comp1").physics("dl").feature("inl1").set("U0", "Velocity_Inward");
+model.component("comp1").physics("dl").feature("inl2").set("U0", "Velocity_Inward_2");
+model.component("comp1").physics("dl").feature("out1").set("p0", "P_abs");
+model.component("comp1").physics("dl").feature("out1").set("p0", "P_abs-500000");
+model.component("comp1").physics("dl").feature("out1").set("p0", "P_abs");
+model.component("comp1").physics("dl").feature("out1").selection().set(6);
+model.component("comp1").physics("dl").feature("sym1").selection().set(9, 12);
+model.component("comp1").physics("dl").feature("out2").selection().set(9);
+model.component("comp1").physics("dl").feature("out2").set("BoundaryCondition", "Pressure");
+model.component("comp1").physics("dl").feature("out2").set("p0", "aveop1(p)");
+model.component("comp1").physics("dl").feature("inl2").active(false);
+model.component("comp1").physics("dl").feature("inl2").active(true);
+model.component("comp1").physics("dl").feature("init1").set("p", "P_abs");
+model.component("comp1").physics("dl").feature("inl1").set("U0", 0.2);
+model.component("comp1").physics("dl").feature("inl2").set("U0", 0.2);
+model.component("comp1").physics("dl").feature("inl1").set("U0", "Velocity_Inward");
+model.component("comp1").physics("dl").feature("inl2").set("U0", "Velocity_Inward_2");
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", 0.49, 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", 0.98, 0);
+model.component("comp1").physics("dl").feature("inl2").set("U0", "Velocity_Inward_2/2");
+model.component("comp1").physics("dl").feature("inl2").set("U0", "Velocity_Inward_2");
+model.component("comp1").physics("dl").feature("inl2").set("U0", "Velocity_Inward_2*1.2");
+model.component("comp1").physics("dl").feature("inl2").set("U0", "Velocity_Inward_2");
+model.component("comp1").physics("dl").feature("inl1").active(false);
+model.component("comp1").physics("dl").feature("inl1").active(true);
+model.component("comp1").physics("dl").feature("inl2").active(false);
+model.component("comp1").physics("dl").feature("inl2").set("U0", "Velocity_Inward_2-Velocity_Inward");
+model.component("comp1").physics("dl").feature("inl2").active(true);
+model.component("comp1").physics("tds").feature("in1").setIndex("c0", "c_O2_0", 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "0.98*2", 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "c_O2_0*2", 0);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl1")
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("temp1")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl1")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl1").set("Tustr", "T0");
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("temp1").set("T0", "T0+70");
+model.component("comp1").physics("dl").feature("out2").set("p0", "bndsim1(p)");
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl1")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").create("ifl2", "Inflow", 1);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl2").selection().set(12);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature().move("ifl2", 4);
+model.component("comp1").physics("ht").feature("pc2").selection().set(9, 12);
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("temp1")
+model.component("comp1").physics("tds2").feature("in1").setIndex("c0", "c_C_0", 0);
+model.component("comp1").physics("tds").feature("pc1").selection().set(9, 12);
+model.component("comp1").physics("tds").feature("pc1").active(false);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", 1, 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "bndsim2(c_O2)+0.1", 0);
+model.component("comp1").physics("tds2").feature("cdm1").set("u", new String[]{"0", "0", "z_velocity"});
+model.component("comp1").physics("ht").feature("porous1").set("q_sf", 100);
+model.component("comp1").physics("ht").feature("porous1").set("q_sf", 1000);
+model.component("comp1").physics("dl").feature("out2").selection().set(9);
+model.component("comp1").physics("ht").feature("porous1").set("q_sf", 100);
+model.component("comp1").physics("dl").feature("inl2").set("U0", "Velocity_Inward_2");
+model.component("comp1").physics("dl").feature("inl2").set("U0", "Velocity_Inward_2-Velocity_Inward");
+model.component("comp1").physics("ht").feature("pc2").set("DeltaT", -40);
+model.component("comp1").physics("ht").feature("pc2").set("DeltaT", 0);
+model.component("comp1").physics("ht").feature("porous1").set("q_sf", 1000);
+model.component("comp1").physics("ht").feature("pc2").active(false);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl2")
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "aveop2(c_O2)+0.1", 0);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl2")
+model.component("comp1").physics("ht").feature("porous1").set("q_sf", 100);
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("hs1")
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("hs1")
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "aveop2(c_O2)+0.5", 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "aveop2(c_O2)+0.1", 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "bndsim2(c_O2)+0.1", 0);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl2")
+model.component("comp1").physics("ht").feature("porous1").set("q_sf", "alpha_h_gs");
+model.component("comp1").physics("dl").feature("porous1").feature("fluid1")
+model.component("comp1").physics("tds2").feature("init1").setIndex("initc", "c_C_0", 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "bndsim2(c_O2)+0.21*", 0);
+model.component("comp1").physics("tds").feature("in2").setIndex("c0", "bndsim2(c_O2)+0.21*Q_makeup_std", 0);
+model.component("comp1").physics("tds").feature("in2")
+model.component("comp1").physics("ht").feature("porous1").set("coeffType", "UserDefined");
+model.component("comp1").physics("ht2").feature("porous1").set("PorousMediumType", "LocalThermalNonequilibrium");
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("hs1")
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("hs1")
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("hs1")
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("hs1")
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("hs1")
+model.component("comp1").physics("tds").feature("in2")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl2")
+model.component("comp1").physics("ht").feature("porous1").feature("pm1").feature("hs1")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl2")
+model.component("comp1").physics("tds").feature("in1").selection().set(12, 14, 18, 19);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl1").selection()
+model.component("comp1").physics("tds").feature("in2")
+model.component("comp1").physics("tds").feature("in2")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl2")
+model.component("comp1").physics("tds").feature("in1").selection().set(12, 14, 18, 19);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl1").selection()
+model.component("comp1").physics("dl").feature("inl1").selection().set(14, 18, 19);
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl2")
+model.component("comp1").physics("ht").feature("porous1").feature("fluid1").feature("ifl2")
+model.component("comp1").physics("tds").feature("in2")
+model.component("comp1").physics("ht").feature("porous1").set("coeffType", "SphericalPellets");
+model.component("comp1").physics("ht").feature("porous1").set("coeffType", "UserDefined");
+model.component("comp1").physics("ht").feature("porous1").set("PorousMediumType", "LocalThermalNonequilibrium");

@@ -1,0 +1,734 @@
+========================================================================
+=== Regenerator14.mph 全量节点特征设置与属性参数明细 (Deep Inspection) ===
+========================================================================
+
+--- 1. 几何特征与详细尺寸设置 (geom1) ---
+
+[几何节点] Tag: r1         | Type: Rectangle
+    ├── 属性 contributeto     = none
+    ├── 属性 selresult        = off
+    ├── 属性 selresultshow    = dom
+    ├── 属性 color            = none
+    ├── 属性 customcolor      = {0, 0, 0}
+    ├── 属性 geomattr         = {}
+    ├── 属性 geomattrlevel    = {}
+    ├── 属性 posconstr        = {off, off}
+    ├── 属性 pos              = {Ra1, 0}
+    ├── 属性 x                = Ra1
+    ├── 属性 y                = 0
+    ├── 属性 rotconstr        = off
+    ├── 属性 rot              = 0
+    ├── 属性 type             = solid
+    ├── 属性 base             = corner
+    ├── 属性 layerold         = {}
+    ├── 属性 layername        = {}
+    ├── 属性 layer            = {}
+    ├── 属性 layerleft        = off
+    ├── 属性 layerright       = off
+    ├── 属性 layerbottom      = on
+    ├── 属性 layertop         = off
+    ├── 属性 lx               = Ra2-Ra1
+    ├── 属性 ly               = H1
+    ├── 属性 sizeconstr       = {off, off}
+    ├── 属性 size             = {Ra2-Ra1, H1}
+    ├── 属性 arrowdispl       = {NaN, NaN}
+    ├── 属性 labelpos         = {0.5, 0.5}
+    ├── 属性 arrowint         = {on, on}
+
+[几何节点] Tag: r2         | Type: Rectangle
+    ├── 属性 contributeto     = none
+    ├── 属性 selresult        = off
+    ├── 属性 selresultshow    = dom
+    ├── 属性 color            = none
+    ├── 属性 customcolor      = {0, 0, 0}
+    ├── 属性 geomattr         = {}
+    ├── 属性 geomattrlevel    = {}
+    ├── 属性 posconstr        = {off, off}
+    ├── 属性 pos              = {Ra1, -0.8-H1}
+    ├── 属性 x                = Ra1
+    ├── 属性 y                = -0.8-H1
+    ├── 属性 rotconstr        = off
+    ├── 属性 rot              = 0
+    ├── 属性 type             = solid
+    ├── 属性 base             = corner
+    ├── 属性 layerold         = {}
+    ├── 属性 layername        = {}
+    ├── 属性 layer            = {}
+    ├── 属性 layerleft        = off
+    ├── 属性 layerright       = off
+    ├── 属性 layerbottom      = on
+    ├── 属性 layertop         = off
+    ├── 属性 lx               = Ra2-Ra1
+    ├── 属性 ly               = H1
+    ├── 属性 sizeconstr       = {off, off}
+    ├── 属性 size             = {Ra2-Ra1, H1}
+    ├── 属性 arrowdispl       = {NaN, NaN}
+    ├── 属性 labelpos         = {0.5, 0.5}
+    ├── 属性 arrowint         = {on, on}
+
+[几何节点] Tag: r3         | Type: Rectangle
+    ├── 属性 contributeto     = none
+    ├── 属性 selresult        = off
+    ├── 属性 selresultshow    = dom
+    ├── 属性 color            = none
+    ├── 属性 customcolor      = {0, 0, 0}
+    ├── 属性 geomattr         = {}
+    ├── 属性 geomattrlevel    = {}
+    ├── 属性 posconstr        = {off, off}
+    ├── 属性 pos              = {0, -0.8-H1}
+    ├── 属性 x                = 0
+    ├── 属性 y                = -0.8-H1
+    ├── 属性 rotconstr        = off
+    ├── 属性 rot              = 0
+    ├── 属性 type             = solid
+    ├── 属性 base             = corner
+    ├── 属性 layerold         = {}
+    ├── 属性 layername        = {}
+    ├── 属性 layer            = {}
+    ├── 属性 layerleft        = off
+    ├── 属性 layerright       = off
+    ├── 属性 layerbottom      = on
+    ├── 属性 layertop         = off
+    ├── 属性 lx               = Ra3
+    ├── 属性 ly               = H1*2+0.8
+    ├── 属性 sizeconstr       = {off, off}
+    ├── 属性 size             = {Ra3, H1*2+0.8}
+    ├── 属性 arrowdispl       = {NaN, NaN}
+    ├── 属性 labelpos         = {0.5, 0.5}
+    ├── 属性 arrowint         = {on, on}
+
+[几何节点] Tag: ls1        | Type: LineSegment
+    ├── 属性 contributeto     = none
+    ├── 属性 selresult        = off
+    ├── 属性 selresultshow    = bnd
+    ├── 属性 cumselkey        = 0
+    ├── 属性 geomattr         = {}
+    ├── 属性 geomattrlevel    = {}
+    ├── 属性 specify1         = coord
+    ├── 属性 vertex1          = {}
+    ├── 属性 coord1constr     = {off, off}
+    ├── 属性 coord1           = {0, -0.8}
+    ├── 属性 specify2         = coord
+    ├── 属性 vertex2          = {}
+    ├── 属性 coord2constr     = {off, off}
+    ├── 属性 coord2           = {Ra1, -0.8}
+
+[几何节点] Tag: ls2        | Type: LineSegment
+    ├── 属性 contributeto     = none
+    ├── 属性 selresult        = off
+    ├── 属性 selresultshow    = bnd
+    ├── 属性 cumselkey        = 0
+    ├── 属性 geomattr         = {}
+    ├── 属性 geomattrlevel    = {}
+    ├── 属性 specify1         = coord
+    ├── 属性 vertex1          = {}
+    ├── 属性 coord1constr     = {off, off}
+    ├── 属性 coord1           = {Ra2, 0}
+    ├── 属性 specify2         = coord
+    ├── 属性 vertex2          = {}
+    ├── 属性 coord2constr     = {off, off}
+    ├── 属性 coord2           = {Ra3, 0}
+
+[几何节点] Tag: fin        | Type: Finalize
+    ├── 属性 action           = union
+    ├── 属性 designbool       = off
+    ├── 属性 imprint          = off
+    ├── 属性 createpairs      = on
+    ├── 属性 splitpairs       = off
+    ├── 属性 pairtype         = identity
+    ├── 属性 repairtoltype    = auto
+    ├── 属性 repairtol        = 1.0E-6
+    ├── 属性 absrepairtol     = 2.2E-6
+    ├── 属性 geomrep          = comsol
+
+
+--- 2. 物理场全量节点及详细设置参数 ---
+
+========================================================================
+物理场 Tag: dl | 名称: 达西定律
+========================================================================
+
+  [节点] Tag: porous1        | Type: PorousMedium
+    ├── 参数 matList              = {dommat}
+    ├── 参数 flowModelType        = {darcian}
+    ├── 参数 storageModelType     = {fromrhoeps}
+    ├── 参数 Sp                   = {0}
+    ├── 参数 permeabilityModelType = {permeability}
+    ├── 参数 fluidType            = {gasLiquid}
+    ├── 参数 coordinateSystem     = {GlobalSystem}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: axi1           | Type: AxialSymmetry
+    ├── 参数 StudyStep            = {std1/stat}
+
+  [节点] Tag: nf1            | Type: NoFlow
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: gr1            | Type: Gravity
+    ├── 参数 GravityType          = {Acceleration}
+    ├── 参数 GravitySource        = {FromInterface}
+    ├── 参数 useRref              = {0}
+    ├── 参数 D                    = {z}
+    ├── 参数 g                    = {g_const}
+    ├── 参数 gvect                = {0, 0, -g_const}
+    ├── 参数 rref                 = {0, 0, 0}
+    ├── 参数 coordinateSystem     = {GlobalSystem}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: init1          | Type: init
+    ├── 参数 InitType             = {p}
+    ├── 参数 p                    = {P_abs}
+    ├── 参数 Hp                   = {0}
+    ├── 参数 H                    = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: dcont1         | Type: Continuity
+    ├── 参数 pairs                = {}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 constraintMethod     = {nodal}
+    ├── 参数 pairDisconnect       = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+
+  [节点] Tag: out1           | Type: Outlet
+    ├── 参数 BoundaryCondition    = {Pressure}
+    ├── 参数 U0out                = {0}
+    ├── 参数 p0                   = {P_abs}
+    ├── 参数 Q_D                  = {0}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: inl2           | Type: Inlet
+    ├── 参数 BoundaryCondition    = {Velocity}
+    ├── 参数 U0                   = {Velocity_Inward_2-Velocity_Inward}
+    ├── 参数 p0                   = {0}
+    ├── 参数 MassFlowType         = {MassFlowRate}
+    ├── 参数 M0                   = {0}
+    ├── 参数 p0init               = {0}
+    ├── 参数 N0_src               = {userdef}
+    ├── 参数 N0                   = {0}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: out2           | Type: Outlet
+    ├── 参数 BoundaryCondition    = {Pressure}
+    ├── 参数 U0out                = {0}
+    ├── 参数 p0                   = {bndsim1(p)}
+    ├── 参数 Q_D                  = {0}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: inl1           | Type: Inlet
+    ├── 参数 BoundaryCondition    = {Velocity}
+    ├── 参数 U0                   = {Velocity_Inward}
+    ├── 参数 p0                   = {0}
+    ├── 参数 MassFlowType         = {MassFlowRate}
+    ├── 参数 M0                   = {0}
+    ├── 参数 p0init               = {0}
+    ├── 参数 N0_src               = {userdef}
+    ├── 参数 N0                   = {0}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+========================================================================
+物理场 Tag: tds | 名称: 气相传递
+========================================================================
+
+  [节点] Tag: cdm1           | Type: ConvectionDiffusionMigration
+    ├── 参数 u_src                = {root.comp1.dl.u}
+    ├── 参数 u                    = {0, 0, 0}
+    ├── 参数 DiffusionCoefficientSource = {mat}
+    ├── 参数 DiffusionMaterialList = {none}
+    ├── 参数 DH_mat               = {userdef}
+    ├── 参数 DH                   = {9.3e-9[m^2/s]}
+    ├── 参数 DOH_mat              = {userdef}
+    ├── 参数 DOH                  = {5.3e-9[m^2/s]}
+    ├── 参数 um                   = {1e-13[s*mol/kg]}
+    ├── 参数 umH                  = {1e-13[s*mol/kg]}
+    ├── 参数 umOH                 = {1e-13[s*mol/kg]}
+    ├── 参数 z                    = {0}
+    ├── 参数 MobilityModel        = {NernstEinstein}
+    ├── 参数 V_src                = {userdef}
+    ├── 参数 V                    = {0}
+    ├── 参数 coordinateSystem     = {GlobalSystem}
+    ├── 参数 minput_temperature_src = {root.comp1.T}
+    ├── 参数 minput_temperature   = {293.15[K]}
+    ├── 参数 minput_concentration_src = {userdef}
+    ├── 参数 minput_concentration = {0}
+    ├── 参数 minput_pressure_src  = {userdef}
+    ├── 参数 minput_pressure      = {1[atm]}
+    ├── 参数 minput_numberdensity_src = {userdef}
+    ├── 参数 minput_numberdensity = {0}
+    ├── 参数 minput_relativehumidity_src = {userdef}
+    ├── 参数 minput_relativehumidity = {0}
+    ├── 参数 editModelInputs      = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 D_c_O2_mat           = {userdef}
+    ├── 参数 D_c_O2               = {1e-5[m^2/s]}
+    ├── 参数 Dchem_c_O2_src       = {userdef}
+    ├── 参数 Dchem_c_O2           = {1e-9[m^2/s]}
+
+  [节点] Tag: axi1           | Type: AxialSymmetry
+    ├── 参数 StudyStep            = {std1/stat}
+
+  [节点] Tag: nflx1          | Type: NoFlux
+    ├── 参数 IncludeConvection    = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: init1          | Type: init
+    ├── 参数 initc                = {0.}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: dcont1         | Type: Continuity
+    ├── 参数 pairs                = {}
+    ├── 参数 pairDisconnect       = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: in1            | Type: Inflow
+    ├── 参数 c0                   = {c_O2_0}
+    ├── 参数 BoundaryConditionType = {ConcentrationConstraint}
+    ├── 参数 constraintType       = {unidirectionalConstraint}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: in2            | Type: Inflow
+    ├── 参数 c0                   = {aveop2(c_O2)+0.21*Q_makeup_std/Q_gas_std*P_abs/R_const/aveop2(T)}
+    ├── 参数 BoundaryConditionType = {ConcentrationConstraint}
+    ├── 参数 constraintType       = {unidirectionalConstraint}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: out1           | Type: Outflow
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: reac1          | Type: Reactions
+    ├── 参数 RH_src               = {userdef}
+    ├── 参数 RH                   = {0}
+    ├── 参数 ROH_src              = {userdef}
+    ├── 参数 ROH                  = {0}
+    ├── 参数 ReactingVolumeType   = {TotalVolume}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 R_c_O2_src           = {userdef}
+    ├── 参数 R_c_O2               = {-rA}
+
+  [节点] Tag: pc1            | Type: PeriodicCondition
+    ├── 参数 TransformationMethod = {automatic}
+    ├── 参数 meshSimilarity       = {def}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+========================================================================
+物理场 Tag: tds2 | 名称: 固相传递
+========================================================================
+
+  [节点] Tag: cdm1           | Type: ConvectionDiffusionMigration
+    ├── 参数 u_src                = {userdef}
+    ├── 参数 u                    = {0, 0, z_velocity}
+    ├── 参数 DiffusionCoefficientSource = {mat}
+    ├── 参数 DiffusionMaterialList = {none}
+    ├── 参数 DH_mat               = {userdef}
+    ├── 参数 DH                   = {9.3e-9[m^2/s]}
+    ├── 参数 DOH_mat              = {userdef}
+    ├── 参数 DOH                  = {5.3e-9[m^2/s]}
+    ├── 参数 um                   = {1e-13[s*mol/kg]}
+    ├── 参数 umH                  = {1e-13[s*mol/kg]}
+    ├── 参数 umOH                 = {1e-13[s*mol/kg]}
+    ├── 参数 z                    = {0}
+    ├── 参数 MobilityModel        = {NernstEinstein}
+    ├── 参数 V_src                = {userdef}
+    ├── 参数 V                    = {0}
+    ├── 参数 coordinateSystem     = {GlobalSystem}
+    ├── 参数 minput_temperature_src = {root.comp1.T}
+    ├── 参数 minput_temperature   = {293.15[K]}
+    ├── 参数 minput_concentration_src = {userdef}
+    ├── 参数 minput_concentration = {0}
+    ├── 参数 minput_pressure_src  = {userdef}
+    ├── 参数 minput_pressure      = {1[atm]}
+    ├── 参数 minput_numberdensity_src = {userdef}
+    ├── 参数 minput_numberdensity = {0}
+    ├── 参数 minput_relativehumidity_src = {userdef}
+    ├── 参数 minput_relativehumidity = {0}
+    ├── 参数 editModelInputs      = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 D_c_C_mat            = {userdef}
+    ├── 参数 D_c_C                = {1e-15[m^2/s]}
+    ├── 参数 Dchem_c_C_src        = {userdef}
+    ├── 参数 Dchem_c_C            = {1e-9[m^2/s]}
+
+  [节点] Tag: axi1           | Type: AxialSymmetry
+    ├── 参数 StudyStep            = {std1/stat}
+
+  [节点] Tag: nflx1          | Type: NoFlux
+    ├── 参数 IncludeConvection    = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: init1          | Type: init
+    ├── 参数 initc                = {c_C_0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: dcont1         | Type: Continuity
+    ├── 参数 pairs                = {}
+    ├── 参数 pairDisconnect       = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: in1            | Type: Inflow
+    ├── 参数 c0                   = {c_C_0}
+    ├── 参数 BoundaryConditionType = {ConcentrationConstraint}
+    ├── 参数 constraintType       = {unidirectionalConstraint}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: out1           | Type: Outflow
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: reac1          | Type: Reactions
+    ├── 参数 RH_src               = {userdef}
+    ├── 参数 RH                   = {0}
+    ├── 参数 ROH_src              = {userdef}
+    ├── 参数 ROH                  = {0}
+    ├── 参数 ReactingVolumeType   = {TotalVolume}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 R_c_C_src            = {userdef}
+    ├── 参数 R_c_C                = {-rA}
+
+  [节点] Tag: pc1            | Type: PeriodicCondition
+    ├── 参数 TransformationMethod = {automatic}
+    ├── 参数 meshSimilarity       = {def}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+========================================================================
+物理场 Tag: ht | 名称: 多孔介质传热
+========================================================================
+
+  [节点] Tag: porous1        | Type: PorousMediumHeatTransferModel
+    ├── 参数 isMoistPorousMedium  = {0}
+    ├── 参数 PorousMediumType     = {LocalThermalNonequilibrium}
+    ├── 参数 porousMediumHasImmobileFluids_src = {userdef}
+    ├── 参数 porousMediumHasImmobileFluids = {0}
+    ├── 参数 EffectiveConductivity = {PlaneLayersParallelToHeatFlow}
+    ├── 参数 matList              = {dommat}
+    ├── 参数 k_eqt_mat            = {from_mat}
+    ├── 参数 k_eqt                = {0}
+    ├── 参数 coeffType            = {UserDefined}
+    ├── 参数 q_sf                 = {alpha_h_gs}
+    ├── 参数 d_p                  = {r_pe*2}
+    ├── 参数 a_sf                 = {0}
+    ├── 参数 h_sf                 = {0}
+    ├── 参数 mu_mat               = {from_mat}
+    ├── 参数 mu                   = {0}
+    ├── 参数 crosswind            = {0}
+    ├── 参数 streamline           = {0}
+    ├── 参数 dfltopaque           = {1}
+    ├── 参数 coordinateSystem     = {GlobalSystem}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: init1          | Type: init
+    ├── 参数 Tinit_src            = {userdef}
+    ├── 参数 Tinit                = {T0}
+    ├── 参数 Tinit_resistive_src  = {userdef}
+    ├── 参数 Tinit_resistive      = {293.15[K]}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: axi1           | Type: AxialSymmetry
+    ├── 参数 StudyStep            = {std1/stat}
+
+  [节点] Tag: ins1           | Type: ThermalInsulation
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: idi1           | Type: IsothermalDomainInterface
+    ├── 参数 InterfaceType        = {ThermalInsulation}
+    ├── 参数 FlowDirectionType    = {FlowDirectionPlus}
+    ├── 参数 VentilationPlusChoice = {MassFluxPlus}
+    ├── 参数 VentilationMinusChoice = {MassFluxMinus}
+    ├── 参数 VentilationBothChoice = {MassFluxBoth}
+    ├── 参数 ConvectiveHeatFluxChoice = {HeatTransferCoefficient}
+    ├── 参数 ThermalContactChoice = {surfaceThermalResistance}
+    ├── 参数 hth                  = {0}
+    ├── 参数 mfPlus               = {0}
+    ├── 参数 mrPlus               = {0}
+    ├── 参数 mfMinus              = {0}
+    ├── 参数 mrMinus              = {0}
+    ├── 参数 mfBothPlus           = {0}
+    ├── 参数 mrBothPlus           = {0}
+    ├── 参数 mfBothMinus          = {0}
+    ├── 参数 mrBothMinus          = {0}
+    ├── 参数 Rt_s                 = {0}
+    ├── 参数 Rt                   = {0}
+    ├── 参数 HeatTransferCoefficientType = {UserDef}
+    ├── 参数 ExtNaturalConvectionType = {VerticalWall}
+    ├── 参数 IntNaturalConvectionType = {NarrowChimneyParallelPlates}
+    ├── 参数 ExtForcedConvectionType = {PlateAveragedTransferCoefficient}
+    ├── 参数 IntForcedConvectionType = {IsothermalTube}
+    ├── 参数 ExternalFluidType    = {Air}
+    ├── 参数 h                    = {0}
+    ├── 参数 Lwall                = {0}
+    ├── 参数 Ldia                 = {0}
+    ├── 参数 phi_tilt             = {0}
+    ├── 参数 Ldis                 = {0}
+    ├── 参数 Hchimn               = {0}
+    ├── 参数 D                    = {0}
+    ├── 参数 Dcyl                 = {0}
+    ├── 参数 Dsph                 = {0}
+    ├── 参数 Dvcyl                = {0}
+    ├── 参数 Hvcyl                = {0}
+    ├── 参数 Lpl                  = {0}
+    ├── 参数 x_pl                 = {0}
+    ├── 参数 matList              = {dommat}
+    ├── 参数 rhoMat_mat           = {from_mat}
+    ├── 参数 rhoMat               = {0}
+    ├── 参数 kMat_mat             = {from_mat}
+    ├── 参数 kMat                 = {0}
+    ├── 参数 CpMat_mat            = {from_mat}
+    ├── 参数 CpMat                = {0}
+    ├── 参数 etaMat_mat           = {from_mat}
+    ├── 参数 etaMat               = {0}
+    ├── 参数 U_src                = {userdef}
+    ├── 参数 U                    = {0}
+    ├── 参数 pA_src               = {userdef}
+    ├── 参数 pA                   = {1[atm]}
+    ├── 参数 Text_src             = {userdef}
+    ├── 参数 Text                 = {293.15[K]}
+    ├── 参数 phiext_src           = {userdef}
+    ├── 参数 phiext               = {0.5}
+    ├── 参数 phis_src             = {userdef}
+    ├── 参数 phis                 = {0.5}
+    ├── 参数 BoilingFluidType     = {Water}
+    ├── 参数 WaterSurfaceType     = {Copper (polished)}
+    ├── 参数 BenzeneSurfaceType   = {Chromium}
+    ├── 参数 nPentaneSurfaceType  = {Copper (emery polished)}
+    ├── 参数 EthanolSurfaceType   = {Copper (oxidized)}
+    ├── 参数 Lv                   = {0}
+    ├── 参数 Tsat                 = {293.15[K]}
+    ├── 参数 sigma                = {0}
+    ├── 参数 s                    = {1}
+    ├── 参数 Csf                  = {1}
+    ├── 参数 pAmb_src             = {userdef}
+    ├── 参数 pAmb                 = {1[atm]}
+    ├── 参数 liqmatList           = {dommat}
+    ├── 参数 vapmatList           = {dommat}
+    ├── 参数 mulMat_mat           = {from_mat}
+    ├── 参数 mulMat               = {0}
+    ├── 参数 rholMat_mat          = {from_mat}
+    ├── 参数 rholMat              = {0}
+    ├── 参数 CplMat_mat           = {from_mat}
+    ├── 参数 CplMat               = {0}
+    ├── 参数 klMat_mat            = {from_mat}
+    ├── 参数 klMat                = {0}
+    ├── 参数 rhovMat_mat          = {from_mat}
+    ├── 参数 rhovMat              = {0}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 coordinateSystem     = {GlobalSystem}
+    ├── 参数 minput_temperature_src = {userdef}
+    ├── 参数 minput_temperature   = {293.15[K]}
+    ├── 参数 minput_pressure_src  = {userdef}
+    ├── 参数 minput_pressure      = {1[atm]}
+    ├── 参数 minput_electricfield_src = {userdef}
+    ├── 参数 minput_electricfield = {0, 0, 0}
+    ├── 参数 minput_magneticfield_src = {userdef}
+    ├── 参数 minput_magneticfield = {0, 0, 0}
+    ├── 参数 minput_magneticfluxdensity_src = {userdef}
+    ├── 参数 minput_magneticfluxdensity = {0, 0, 0}
+    ├── 参数 minput_velocity_src  = {userdef}
+    ├── 参数 minput_velocity      = {0, 0, 0}
+    ├── 参数 minput_frequency_src = {userdef}
+    ├── 参数 minput_frequency     = {root.freq}
+    ├── 参数 minput_stress_src    = {userdef}
+    ├── 参数 minput_stress        = {0}
+    ├── 参数 minput_effectiveplasticstrain_src = {userdef}
+    ├── 参数 minput_effectiveplasticstrain = {0}
+    ├── 参数 minput_strainreferencetemperature_src = {userdef}
+    ├── 参数 minput_strainreferencetemperature = {293.15[K]}
+    ├── 参数 minput_concentration_src = {userdef}
+    ├── 参数 minput_concentration = {0}
+    ├── 参数 minput_numberdensity_src = {userdef}
+    ├── 参数 minput_numberdensity = {0}
+    ├── 参数 minput_relativehumidity_src = {userdef}
+    ├── 参数 minput_relativehumidity = {0}
+    ├── 参数 minput_currentdensity_src = {userdef}
+    ├── 参数 minput_currentdensity = {0, 0, 0}
+    ├── 参数 minput_shiftedmagneticfield_src = {userdef}
+    ├── 参数 minput_shiftedmagneticfield = {0, 0, 0}
+    ├── 参数 editModelInputs      = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: ltneb1         | Type: LocalThermalNonequilibriumBoundary
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: os1            | Type: OpaqueSurface
+    ├── 参数 WallType             = {GrayWall}
+    ├── 参数 epsilon_rad_mat      = {from_mat}
+    ├── 参数 epsilon_rad          = {0}
+    ├── 参数 minput_stress_src    = {userdef}
+    ├── 参数 minput_stress        = {0}
+    ├── 参数 minput_electricfield_src = {userdef}
+    ├── 参数 minput_electricfield = {0, 0, 0}
+    ├── 参数 minput_effectiveplasticstrain_src = {userdef}
+    ├── 参数 minput_effectiveplasticstrain = {0}
+    ├── 参数 minput_shiftedmagneticfield_src = {userdef}
+    ├── 参数 minput_shiftedmagneticfield = {0, 0, 0}
+    ├── 参数 minput_concentration_src = {userdef}
+    ├── 参数 minput_concentration = {0}
+    ├── 参数 minput_pressure_src  = {userdef}
+    ├── 参数 minput_pressure      = {1[atm]}
+    ├── 参数 minput_velocity_src  = {userdef}
+    ├── 参数 minput_velocity      = {0, 0, 0}
+    ├── 参数 minput_magneticfluxdensity_src = {userdef}
+    ├── 参数 minput_magneticfluxdensity = {0, 0, 0}
+    ├── 参数 minput_frequency_src = {userdef}
+    ├── 参数 minput_frequency     = {root.freq}
+    ├── 参数 minput_numberdensity_src = {userdef}
+    ├── 参数 minput_numberdensity = {0}
+    ├── 参数 minput_relativehumidity_src = {userdef}
+    ├── 参数 minput_relativehumidity = {0}
+    ├── 参数 minput_magneticfield_src = {userdef}
+    ├── 参数 minput_magneticfield = {0, 0, 0}
+    ├── 参数 minput_temperature_src = {userdef}
+    ├── 参数 minput_temperature   = {293.15[K]}
+    ├── 参数 minput_strainreferencetemperature_src = {userdef}
+    ├── 参数 minput_strainreferencetemperature = {293.15[K]}
+    ├── 参数 minput_currentdensity_src = {userdef}
+    ├── 参数 minput_currentdensity = {0, 0, 0}
+    ├── 参数 editModelInputs      = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: dcont1         | Type: Continuity
+    ├── 参数 ConstraintSettingsType = {DiscontinuousGalerkin}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 pairs                = {}
+    ├── 参数 pairDisconnect       = {0}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: hs1            | Type: HeatSource
+    ├── 参数 heatSourceType       = {GeneralSource}
+    ├── 参数 qs                   = {0}
+    ├── 参数 P0                   = {0}
+    ├── 参数 Q0_src               = {userdef}
+    ├── 参数 Q0                   = {rA * 393500 [J/mol]}
+    ├── 参数 materialType         = {solid}
+    ├── 参数 harmonicPerturbation = {0}
+    ├── 参数 loadGroup            = {default}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: ifl1           | Type: Inflow
+    ├── 参数 specifyUpstreamAbsolutePressure = {0}
+    ├── 参数 Tustr_src            = {userdef}
+    ├── 参数 Tustr                = {T0}
+    ├── 参数 pustr_src            = {userdef}
+    ├── 参数 pustr                = {1[atm]}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: ifl2           | Type: Inflow
+    ├── 参数 specifyUpstreamAbsolutePressure = {0}
+    ├── 参数 Tustr_src            = {userdef}
+    ├── 参数 Tustr                = {T0}
+    ├── 参数 pustr_src            = {userdef}
+    ├── 参数 pustr                = {1[atm]}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: ofl1           | Type: ConvectiveOutflow
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: temp1          | Type: TemperatureBoundary
+    ├── 参数 ConstraintSettingsType = {ClassicConstraints}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 T0_src               = {userdef}
+    ├── 参数 T0                   = {T0+20}
+    ├── 参数 constraintGroup      = {default}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+    ├── 参数 pairContrib          = {fallback}
+
+  [节点] Tag: pc1            | Type: PeriodicHeat
+    ├── 参数 DeltaT               = {0}
+    ├── 参数 ConstraintSettingsType = {DiscontinuousGalerkin}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 TransformationMethod = {automatic}
+    ├── 参数 meshSimilarity       = {off}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}
+
+  [节点] Tag: pc2            | Type: PeriodicHeat
+    ├── 参数 DeltaT               = {0}
+    ├── 参数 ConstraintSettingsType = {DiscontinuousGalerkin}
+    ├── 参数 constraintType       = {symmetricConstraint}
+    ├── 参数 constraintMethod     = {elemental}
+    ├── 参数 weakConstraints      = {0}
+    ├── 参数 TransformationMethod = {automatic}
+    ├── 参数 meshSimilarity       = {off}
+    ├── 参数 StudyStep            = {std1/stat}
+    ├── 参数 showPhysicsSymbols   = {1}

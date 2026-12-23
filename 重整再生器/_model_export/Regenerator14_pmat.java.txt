@@ -1,0 +1,54 @@
+# Regenerator14.mph — porous material raw java (52)
+
+model.component("comp1").material("pmat2").label("Porous Material 1");
+model.component("comp1").material("pmat2").set("pellet", new String[]{"pellet1"});
+model.component("comp1").material("pmat2").set("fluid", new String[]{"fluid1"});
+model.component("comp1").material("pmat2").feature().label("Materials");
+model.component("comp1").material("pmat2").feature().create("pellet1", "Pellet");
+model.component("comp1").material("pmat2").feature("pellet1").label("Pellet 1");
+model.component("comp1").material("pmat2").feature("pellet1").set("dpe", "r_pe*2");
+model.component("comp1").material("pmat2").feature("pellet1").set("epspe", "epsilon_pe");
+model.component("comp1").material("pmat2").feature("pellet1").set("epsb", "epsilon_b");
+model.component("comp1").material("pmat2").feature("pellet1").feature().label("Materials");
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("def").label("Basic");
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("def").func().label("Functions");
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("def").info().label("Information");
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("poro").label("Porous model");
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("poro").func().label("Functions");
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("poro").info().label("Information");
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("poro").info("category")
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("poro").info("category").title(null);
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("poro").info("category")
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("poro").featureInfo().create("info");
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("poro").featureInfo("info")
+model.component("comp1").material("pmat2").feature().create("fluid1", "Fluid");
+model.component("comp1").material("pmat2").feature("fluid1").label("Fluid 1");
+model.component("comp1").material("pmat2").feature("fluid1").feature().label("Materials");
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("def").label("Basic");
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("def").func().label("Functions");
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("def").info().label("Information");
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("poro").label("Porous model");
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("poro").func().label("Functions");
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("poro").info().label("Information");
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("poro").info("category")
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("poro").info("category").title(null);
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("poro").info("category")
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("poro").featureInfo().create("info");
+model.component("comp1").material("pmat2").feature("fluid1").propertyGroup("poro").featureInfo("info")
+model.component("comp1").material("pmat2").propertyGroup("def").label("Basic");
+model.component("comp1").material("pmat2").propertyGroup("def").func().label("Functions");
+model.component("comp1").material("pmat2").propertyGroup("def").info().label("Information");
+model.component("comp1").material("pmat2").propertyGroup("poro").label("Porous model");
+model.component("comp1").material("pmat2").propertyGroup("poro").func().label("Functions");
+model.component("comp1").material("pmat2").propertyGroup("poro").info().label("Information");
+model.component("comp1").material("pmat2").propertyGroup("poro").info("category").label("Information");
+model.component("comp1").material("pmat2").propertyGroup("poro").info("category").title(null);
+model.component("comp1").material("pmat2").propertyGroup("poro").info("category").body("hidden");
+model.component("comp1").material("pmat2").propertyGroup("poro").featureInfo().create("info");
+model.component("comp1").material("pmat2").propertyGroup("poro").featureInfo("info").label("Equation View");
+model.component("comp1").material("pmat2").feature("fluid1").set("link", "mat1");
+model.component("comp1").material("pmat2").propertyGroup("def")
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("def")
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("def")
+model.component("comp1").material("pmat2").feature("pellet1").propertyGroup("def")
+model.component("comp1").material("pmat2").selection().set(3, 4);

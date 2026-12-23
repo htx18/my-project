@@ -1,0 +1,51 @@
+===== INDEPENDENT ACCEPTANCE CHECK OF yunnan_cone_solved.mph =====
+time: 25-Nov-2026 17:50:49
+
+[geometry]
+  domains = 1, boundaries = 4
+  bnd 1 : r[0.750,1.000]  z[0.000,4.840]  L=4.846
+  bnd 2 : r[0.750,1.250]  z[0.000,0.000]  L=0.500
+  bnd 3 : r[1.000,1.250]  z[4.840,4.840]  L=0.250
+  bnd 4 : r[1.250,1.250]  z[0.000,4.840]  L=4.840
+  polygon vertices: [0.75 0;1.25 0;1.25 4.84;1 4.84]
+
+[mesh / solution]
+  nElem        = 1296
+  DOF (getU)   = 12069
+  plot groups remaining = 0
+  active physics: dl, tds, tds2, ht
+
+[material bindings]
+  mat1   Nitrogen [gas]         sel(2D) = []
+  pmat2  Porous Material 1      sel(2D) = [1]
+
+[field ranges over 1417 nodes]
+  Ts   : 440.00 .. 510.84 degC
+  Tf   : 443.39 .. 507.40 degC
+  coke : 0.00010 .. 3.80000 wt%
+  c_O2 : -0.00027 .. 0.37703 mol/m3
+  p    : 0.00 .. 821.01 Pa
+  |uz| : 0.17368 .. 0.30877 mm/s
+
+[effective material / flow properties]
+  dl.mu                    = 3.32829e-05 .. 3.54484e-05
+  dl.rho                   = 2.56896 .. 2.82409
+  dl.pA                    = 101325 .. 102146
+  dl.kappa                 <not exposed by LiveLink>
+  dl.epsilon               = 0.4 .. 0.4
+  dl.porous1.kappa         <not exposed by LiveLink>
+  dl.porous1.epsilon       <not exposed by LiveLink>
+  ht.porous.pm.epsilon     <not exposed by LiveLink>
+  ht.porous1.rho_s         <not exposed by LiveLink>
+  ht.k_s                   <not exposed by LiveLink>
+  ht.porous.pm.k_s         <not exposed by LiveLink>
+  ht.porous.pm.Cp_s        <not exposed by LiveLink>
+
+[gate re-computation]
+  G1 nElem=1296 DOF=12069 finite=1
+  G2 |uz_top|=0.3088 mm/s  |uz_bot|=0.1737 mm/s  ratio=1.7778 (theory 1.7778 = A_bot/A_top)
+  G3 Ts_in=440.00 degC  Ts_max=510.84 degC  Tf_max=507.40 degC
+  G4 coke_out=0.0876 wt%  c_O2 in=0.3770 out(mean)=0.0685 mol/m3
+  G5 p_in(mean)=618.2 Pa p_max=821.0 Pa p_out=0.0 Pa dP_total=821.0 Pa
+
+VERDICT: ALL FIVE GATES PASS

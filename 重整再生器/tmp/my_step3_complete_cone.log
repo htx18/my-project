@@ -1,0 +1,37 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+=== [0] Inspecting Base Model Materials (model.material) ===
+  [Material] mat1       | Label: Nitrogen [gas]            | Active: 1 | Domains: [1  2  5]
+  [Material] pmat2      | Label: Porous Material 1         | Active: 1 | Domains: [3  4]
+
+=== [1] Setting Yunnan Geometry & DCS Process Parameters ===
+
+=== [2] Deactivating Inter-Stage Operators & Mesh Copy ===
+
+=== [3] Building Conical Trapezoid Polygon pol1 ===
+Geometry built: NDomains = 1, NBoundaries = 4
+
+=== [4] Re-anchoring Bed Materials to Domain [1] ===
+  Material pmat2     : before=[] -> after=[1]
+
+=== [5] Re-anchoring Physics Domains, Boundaries & 3rd-Level LTNE Subfeatures ===
+
+=== [6] Re-anchoring Mesh map1 to Domain [1] & Cleaning Stale PlotGroups ===
+Mapped mesh built successfully! Num elements = 12492
+
+=== [7] Solving Yunnan Conical Model ===
+*** SOLVER CONVERGED SUCCESSFULLY IN 36.75 SECONDS! DOFs = 105319 ***
+
+=== [8] PHYSICAL INTEGRITY & SELF-CONSISTENCY REPORT ===
+  - Solution Points      : 12876
+  - DOFs (length getU)   : 105319
+  - Fluid Temp T_f       : 716.16 K ~ 780.53 K (443.01 C ~ 507.38 C)
+  - Solid Temp T_s       : 713.15 K ~ 783.94 K (440.00 C ~ 510.79 C)
+  - Coke Mass Fraction   : 0.000001 ~ 0.038000 (Inlet: 0.0380)
+  - O2 Concentration     : -0.0000 ~ 0.3769 mol/m^3
+  - Gauge Pressure p     : 0.00 Pa ~ 819.70 Pa (Delta P = 819.70 Pa)
+  - Solid Velocity u_z   : -3.087662e-04 ~ -1.736810e-04 m/s
+Saved final model to: d:\资料-重整\学习资料\重整再生器\tmp\my_yunnan_cone_final.mph

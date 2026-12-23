@@ -1,0 +1,78 @@
+=== C-0601 Deep Anatomy Diagnostic ===
+Report: C:\Users\Administrator\c0601_diag_report.txt
+Case: C:\Users\Administrator\Desktop\芳烃抽提20260826.ksc | Solver.CanSolve=True
+
+=== 1. C-0601 COLUMN STATUS & DOF ===
+  col6.IsIgnored = False
+  col6.IsSolved = N/A
+  col6.Status = N/A
+  col6.Message = N/A
+  col6.ErrorMessage = N/A
+  col6_fs.DegreesOfFreedom = 0
+  col6_fs.NumberOfActiveSpecs = N/A
+  col6_fs.SolverStatus = N/A
+  col6_fs.Status = N/A
+  col6_fs.Message = N/A
+
+=== 2. C-0601 ATTACHED FEEDS & INTERNAL OPERATIONS ===
+  col6.AttachedFeeds (3): ['TO C0601 SOLVENT', 'C6 fraction TO  C0601 FEED', 'C0601_REB_Q']
+  Internal Op: 'Main TS' (Type=traysection, Ignored=False)
+    TraySection AttachedFeeds: ['Reflux', 'Boilup', 'Liquid to Column', 'TO C0601 SOLVENT', 'C6 fraction TO  C0601 FEED']
+    TopPressure = None
+    BottomPressure = None
+    NumberOfTrays = 76
+  Internal Op: 'Condenser' (Type=condenser3op, Ignored=False)
+    HeatFlow = -32767.0
+  Internal Op: 'Reboiler' (Type=bpreboiler, Ignored=False)
+    HeatFlow = -32767.0
+
+=== 3. OUTER vs INNER MATERIAL STREAMS IN AROMATICS EXTRACTION / C-0601 ===
+  [Outer] 'C6 fraction TO  C0601 FEED' | FP=Basis-3 | Type=N/A
+     T=104.0 C | P=300.0 kPa | MassFlow=18.333333333333332 kg/s | MolarFlow=0.21952014295547717 kgmol/s | Enthalpy=-101776.87093082548 | VF=0.0 | Comps=2
+  [Outer] 'TO C0601 SOLVENT' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=900.0 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Outer] 'c0601_bott' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=236.1 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Outer] 'wate to c0604' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=149.9 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Outer] 'Raffinate oil' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=149.9 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Outer] 'C0601_TOP _REFLUX' | FP=Basis-3 | Type=N/A
+     T=38.6239 C | P=900.0 kPa | MassFlow=3.775 kg/s | MolarFlow=0.036550313600837124 kgmol/s | Enthalpy=-378554.20550327795 | VF=0.0 | Comps=10
+  [Outer] 'C0601 TOP' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=149.9 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Outer] 'C0601 BOTT' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=236.1 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Inner] 'Reflux' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=149.9 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Inner] 'To Condenser' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=149.9 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Inner] 'Boilup' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=236.1 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=1.0 | Comps=0
+  [Inner] 'To Reboiler' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=236.1 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Inner] 'c0601_bott' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=236.1 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Inner] 'Liquid to Column' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=236.1 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Inner] 'Raffinate oil' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=149.9 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Inner] 'wate to c0604' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=149.9 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=0.0 | Comps=0
+  [Inner] 'TO C0601 SOLVENT' | FP=Basis-3 | Type=N/A
+     T=-32767.0 C | P=900.0 kPa | MassFlow=-32767.0 kg/s | MolarFlow=-32767.0 kgmol/s | Enthalpy=-32767.0 | VF=-32767.0 | Comps=0
+  [Inner] 'C6 fraction TO  C0601 FEED' | FP=Basis-3 | Type=N/A
+     T=104.0 C | P=300.0 kPa | MassFlow=18.333333333333332 kg/s | MolarFlow=0.21952014295547717 kgmol/s | Enthalpy=-101776.87093082548 | VF=0.0 | Comps=2
+
+=== 4. C-0601 SPECIFICATIONS ===
+  Spec 'Reflux Ratio': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+  Spec 'Reflux Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+  Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+  Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+  Spec 'Distillate Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+  Spec '1__Main TS Temperature': Active=False | Goal=84.5926 | Current=None | Error=0.02332887935591691
+  Spec '76__Main TS Temperature': Active=False | Goal=174.6583 | Current=None | Error=0.31120241632069623
+  Spec 'Condenser Temperature': Active=False | Goal=38.6239 | Current=None | Error=0.10334397513131602
+  Spec 'c0601_bott Draw Rate': Active=True | Goal=55.55555555555556 | Current=None | Error=0.0
+  Spec 'Raffinate oil Draw Rate': Active=True | Goal=11.11111111111111 | Current=None | Error=-32767.0
+  Spec 'Reboiler Boilup Ratio': Active=True | Goal=0.3 | Current=None | Error=-0.2188820676149455

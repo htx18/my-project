@@ -1,0 +1,47 @@
+=== 1. 3RD-LEVEL SUBFEATURES OF ht.porous1 ===
+  [Sub1] fluid1     | Type: FluidPorousMediumHeatTransferModel  | Active: 1
+    ├── [Sub2] init1      | Type: init                           | Active: 1 | Dim: 2 | Entities: [3  4]
+    ├── [Sub2] ins1       | Type: ThermalInsulation              | Active: 1 | Dim: 1 | Entities: [7  11]
+    ├── [Sub2] cont1      | Type: ContinuityLTNE                 | Active: 1 | Dim: 1 | Entities: []
+    ├── [Sub2] ifl1       | Type: Inflow                         | Active: 1 | Dim: 1 | Entities: [14]
+    │     • Tustr                = T_gas_in1
+    ├── [Sub2] ifl2       | Type: Inflow                         | Active: 1 | Dim: 1 | Entities: [12]
+    │     • Tustr                = T_bed2_Top_exp
+    ├── [Sub2] ofl1       | Type: ConvectiveOutflow              | Active: 1 | Dim: 1 | Entities: [6  9]
+  [Sub1] pm1        | Type: PorousMatrixPorousMediumHeatTransferModel | Active: 1
+    ├── [Sub2] init1      | Type: init                           | Active: 1 | Dim: 2 | Entities: [3  4]
+    ├── [Sub2] ins1       | Type: ThermalInsulation              | Active: 1 | Dim: 1 | Entities: [6   7   9  12  14]
+    ├── [Sub2] hs1        | Type: HeatSource                     | Active: 1 | Dim: 2 | Entities: [3  4]
+    │     • Q0                   = rA * 393500 [J/mol]
+    ├── [Sub2] temp1      | Type: TemperatureBoundary            | Active: 1 | Dim: 1 | Entities: [11]
+    │     • T0                   = T_solid_in
+  [Sub1] pts1       | Type: PelletsPorousMediumHeatTransferModel | Active: 0
+    ├── [Sub2] init1      | Type: init                           | Active: 0 | Dim: 2 | Entities: [3  4]
+  [Sub1] pfi1       | Type: PelletFluidInterfacePorousMediumHeatTransferModel | Active: 0
+
+=== 2. MESH1 SUBFEATURES (edg1, copy1, map1) ===
+  [Mesh] edg1 (Active: 1)
+    selection.geom: geom1, dim: 1, entities: [8]
+  [Mesh] copy1 (Active: 1)
+  [Mesh] map1 (Active: 1)
+    selection.geom: geom1, dim: 2, entities: [3  4]
+
+=== 3. GEOM1 BOUNDARY COORDINATES IN BASE MODEL ===
+  Boundary  1: r=[0.000, 0.000], z=[-2.210, -0.800]
+  Boundary  2: r=[0.000, 0.250], z=[-2.210, -2.210]
+  Boundary  3: r=[0.000, 0.000], z=[-0.800, 1.410]
+  Boundary  4: r=[0.000, 0.250], z=[-0.800, -0.800]
+  Boundary  5: r=[0.000, 0.250], z=[1.410, 1.410]
+  Boundary  6: r=[0.250, 0.250], z=[-2.210, -0.800]
+  Boundary  7: r=[0.250, 0.550], z=[-2.210, -2.210]
+  Boundary  8: r=[0.250, 0.550], z=[-0.800, -0.800]
+  Boundary  9: r=[0.250, 0.250], z=[0.000, 1.410]
+  Boundary 10: r=[0.250, 0.550], z=[0.000, 0.000]
+  Boundary 11: r=[0.250, 0.550], z=[1.410, 1.410]
+  Boundary 12: r=[0.550, 0.550], z=[-2.210, -0.800]
+  Boundary 13: r=[0.550, 0.650], z=[-2.210, -2.210]
+  Boundary 14: r=[0.550, 0.550], z=[0.000, 1.410]
+  Boundary 15: r=[0.550, 0.650], z=[0.000, 0.000]
+  Boundary 16: r=[0.550, 0.650], z=[1.410, 1.410]
+  Boundary 17: r=[0.650, 0.650], z=[-2.210, 0.000]
+  Boundary 18: r=[0.650, 0.650], z=[0.000, 1.410]

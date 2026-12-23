@@ -1,0 +1,54 @@
+# Regenerator14.mph — Parameters (50)
+
+_extracted from java dump 2026-09-09 02:12:50_
+
+- `A` = `2e12[m^3/(mol*s)]` — Frequency factor
+- `A_cross_s` = `pi*(R_out^2 - R_in^2)` — 固相流通截面积
+- `A_side` = `2*pi*R_out*H_bed` — 气相入口侧面积
+- `alpha_h_gs` = `3850[W/m^3/K]`
+- `alpha_reaction` = `11.18e-3[m^3/(mol*s)]`
+- `c_Coke` = `rho_b * w_coke_in / 0.012[kg/mol]` — 焦炭浓度
+- `c_O2_0` = `(P_abs / (8.314[J/(mol*K)] * (T_gas_in1))) * y_O2_in1`
+- `C_solvent` = `998[kg/m^3]/Mn_solvent` — Concentration, solvent
+- `CA_in` = `1[mol/m^3]` — Inlet concentration A
+- `CB_in` = `1[mol/m^3]` — Inlet concentration B
+- `CC_in` = `0[mol/m^3]` — Inlet concentration C
+- `DA` = `1e-8[m^2/s]` — Diffusion coefficient of A in bed
+- `DAp` = `1.5e-9[m^2/s]` — Diffusion coefficient of A in pellet
+- `DB` = `1.5e-8[m^2/s]` — Diffusion coefficient of B in bed
+- `DBp` = `2e-9[m^2/s]` — Diffusion coefficient of B in pellet
+- `DC` = `0.5e-8[m^2/s]` — Diffusion of C in bed
+- `DCp` = `1e-9[m^2/s]` — Diffusion coefficient of C in pellet
+- `E` = `75000[J/mol]` — Activation energy
+- `E_a` = `-130000[J/mol]`
+- `epsilon_b` = `0.4[1]` — Porosity of bed
+- `epsilon_pe` = `1-rho_pe/rho_skel` — Porosity of pellet
+- `H` = `1.41[m]`
+- `H_bed` = `1.41[m]` — 单段床层高度
+- `kappa` = `1.88e-10[m^2]` — Permeability of Bed
+- `Keq0` = `1000` — Equilibrium constant
+- `M_cat` = `495.4[kg/h]` — 催化剂循环速率 (表3-2 11.19数据)
+- `Mn_A` = `0.018[kg/mol]` — Molar mass, A
+- `Mn_B` = `0.020[kg/mol]` — Molar mass, B
+- `Mn_C` = `0.019[kg/mol]` — Molar mass, C
+- `Mn_solvent` = `0.018[kg/mol]` — Molar mass, solvent
+- `P_abs` = `0.59[MPa]` — 绝对压力 (表3-2 PI3003A: 0.49+0.1)
+- `p_Darcy` = `0.4[atm]` — Inlet pressure offset
+- `Q_gas_std` = `7769[m^3/h]` — 一段进气标况流量 (FI3027 - FIC3035)
+- `Q_makeup_std` = `31.5[m^3/h]` — 二段补气标况流量 (表3-2 FIC3002)
+- `R_in` = `0.25[m]` — 中心管半径 (目测)
+- `R_out` = `0.55[m]` — 外筛网半径 (目测)
+- `r_pe` = `8.5e-4[m]` — 颗粒半径
+- `Ra1` = `0.25[m]`
+- `Ra2` = `0.55[m]`
+- `Ra3` = `0.65[m]`
+- `rho_b` = `560[kg/m^3]", "催化剂堆积密度 (文本)` — Density of bed
+- `rho_bulk` = `560[kg/m^3]` — 催化剂堆积密度 (文本)
+- `rho_pe` = `rho_b/(1-epsilon_b)` — Density individual pellet
+- `rho_skel` = `3900[kg/m^3]` — \"氧化铝骨架真密度\"
+- `T_gas_in1` = `471.3[degC]` — 一段进气温度 (表3-2 TI3070)
+- `T_solid_in` = `452.6[degC]` — 催化剂入口温度 (表3-2 TI3004)
+- `Velocity_Inward` = `(Q_gas_std * (1[atm]/P_abs) * ((T_gas_in1)/293.15[K])) / A_side` — 一段进气速度
+- `w_coke_in` = `0.0323` — 待生积碳量 3.68% (表3-2)
+- `y_O2_in1` = `0.0060` — 一段进气氧含量 0.60% (表3-2 AIC3001)
+- `z_velocity` = `-(M_cat) / (rho_b * A_cross_s)` — 催化剂流速

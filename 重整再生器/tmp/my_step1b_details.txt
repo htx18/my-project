@@ -1,0 +1,419 @@
+=== 1. ALL PHYSICS SUBFEATURES & SELECTIONS ===
+
+[Physics] dl (Active: 1, Domains: [3  4])
+  ├── porous1    | Type: PorousMedium                     | Active: 1 | Dim: 2 | Entities: [3  4]
+  │     └── [Sub] fluid1     | Type: FluidPorousMedium          | Active: 1 | Dim: 2 | Entities: [3  4]
+  │           • fluid                  = dommat
+  │           • fluidType              = gasLiquid
+  │           • gasConstantType        = specificGC
+  │           • minput_temperature_src = root.comp1.T
+  │           • minput_temperature     = 293.15[K]
+  │           • editModelInputs        = 0
+  │           • rho_mat                = from_mat
+  │           • rho                    = 1000[kg/m^3]
+  │           • Rs_mat                 = from_mat
+  │           • Rs                     = 0
+  │           • Mn_mat                 = from_mat
+  │           • Mn                     = 0
+  │           • mu_mat                 = from_mat
+  │           • mu                     = 1e-3[Pa*s]
+  │           • chif_mat               = from_mat
+  │           • chif                   = 4e-10
+  │           • minput_pressure_src    = userdef
+  │           • minput_pressure        = 1[atm]
+  │           • StudyStep              = std1/stat
+  │           • showPhysicsSymbols     = 1
+  │           • pairContrib            = fallback
+  │     └── [Sub] pm1        | Type: PorousMatrixPorousMedium   | Active: 1 | Dim: 2 | Entities: [3  4]
+  │           • chip                   = 1e-4[1/Pa]
+  │           • permeabilityModelType  = permeability
+  │           • K                      = 2.94e-4[m/s]
+  │           • Ks                     = 2.94e-4[m/s]
+  │           • dp                     = 0.5[mm]
+  │           • cf                     = 0.55
+  │           • bk                     = 1e3[Pa]
+  │           • retentionModel         = vanGenuchten
+  │           • theta_r                = 0
+  │           • alpha                  = 1[1/m]
+  │           • l                      = 0.5
+  │           • n                      = 2
+  │           • theta_l                = dl.porous.pm.epsilon
+  │           • Se                     = 0
+  │           • Cm                     = 0
+  │           • kappa_r                = 1
+  │           • epsilon_mat            = from_mat
+  │           • epsilon                = 0
+  │           • kappa_mat              = from_mat
+  │           • kappa                  = 1e-12[m^2]
+  │           • kappas_mat             = from_mat
+  │           • kappas                 = 1e-12[m^2]
+  │           • kappa_inf_mat          = from_mat
+  │           • kappa_inf              = 1e-12[m^2]
+  │           • minput_temperature_src = fromCommonDef
+  │           • minput_temperature     = 293.15[K]
+  │           • minput_pressure_src    = fromCommonDef
+  │           • minput_pressure        = 1[atm]
+  │           • editModelInputs        = 0
+  │           • StudyStep              = std1/stat
+  │           • showPhysicsSymbols     = 1
+  │           • pairContrib            = fallback
+  ├── axi1       | Type: AxialSymmetry                    | Active: 1 | Dim: 1 | Entities: []
+  ├── nf1        | Type: NoFlow                           | Active: 1 | Dim: 1 | Entities: [7   8  10  11]
+  ├── gr1        | Type: Gravity                          | Active: 0 | Dim:  | Entities: []
+  ├── init1      | Type: init                             | Active: 1 | Dim: 2 | Entities: [3  4]
+  ├── dcont1     | Type: Continuity                       | Active: 0 | Dim: 1 | Entities: []
+  ├── out1       | Type: Outlet                           | Active: 1 | Dim: 1 | Entities: [6]
+  ├── inl2       | Type: Inlet                            | Active: 1 | Dim: 1 | Entities: [12]
+  ├── out2       | Type: Outlet                           | Active: 1 | Dim: 1 | Entities: [9]
+  ├── inl1       | Type: Inlet                            | Active: 1 | Dim: 1 | Entities: [14]
+
+[Physics] tds (Active: 1, Domains: [3  4])
+  ├── cdm1       | Type: ConvectionDiffusionMigration     | Active: 1 | Dim: 2 | Entities: [3  4]
+  ├── axi1       | Type: AxialSymmetry                    | Active: 1 | Dim: 1 | Entities: []
+  ├── nflx1      | Type: NoFlux                           | Active: 1 | Dim: 1 | Entities: [7   8  10  11]
+  ├── init1      | Type: init                             | Active: 1 | Dim: 2 | Entities: [3  4]
+  ├── dcont1     | Type: Continuity                       | Active: 0 | Dim: 1 | Entities: []
+  ├── in1        | Type: Inflow                           | Active: 1 | Dim: 1 | Entities: [14]
+  ├── in2        | Type: Inflow                           | Active: 1 | Dim: 1 | Entities: [12]
+  ├── out1       | Type: Outflow                          | Active: 1 | Dim: 1 | Entities: [6  9]
+  ├── reac1      | Type: Reactions                        | Active: 1 | Dim: 2 | Entities: [3  4]
+  ├── pc1        | Type: PeriodicCondition                | Active: 0 | Dim: 1 | Entities: [9  12]
+
+[Physics] tds2 (Active: 1, Domains: [3  4])
+  ├── cdm1       | Type: ConvectionDiffusionMigration     | Active: 1 | Dim: 2 | Entities: [3  4]
+  ├── axi1       | Type: AxialSymmetry                    | Active: 1 | Dim: 1 | Entities: []
+  ├── nflx1      | Type: NoFlux                           | Active: 1 | Dim: 1 | Entities: [6   9  12  14]
+  ├── init1      | Type: init                             | Active: 1 | Dim: 2 | Entities: [3  4]
+  ├── dcont1     | Type: Continuity                       | Active: 0 | Dim: 1 | Entities: []
+  ├── in1        | Type: Inflow                           | Active: 1 | Dim: 1 | Entities: [11]
+  ├── out1       | Type: Outflow                          | Active: 1 | Dim: 1 | Entities: [7]
+  ├── reac1      | Type: Reactions                        | Active: 1 | Dim: 2 | Entities: [3  4]
+  ├── pc1        | Type: PeriodicCondition                | Active: 1 | Dim: 1 | Entities: [8  10]
+
+[Physics] ht (Active: 1, Domains: [3  4])
+  ├── porous1    | Type: PorousMediumHeatTransferModel    | Active: 1 | Dim: 2 | Entities: [3  4]
+  │     └── [Sub] fluid1     | Type: FluidPorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Entities: [3  4]
+  │           • fluid                  = dommat
+  │           • isLTNE                 = 1
+  │           • Qm_src                 = userdef
+  │           • Qm                     = 0
+  │           • minput_temperature_src = userdef
+  │           • minput_temperature     = 293.15[K]
+  │           • editModelInputs        = 0
+  │           • mu_f_mat               = from_mat
+  │           • mu_f                   = 0
+  │           • packedBedConvectiveHeatFlux_src = userdef
+  │           • packedBedConvectiveHeatFlux = 0
+  │           • rhoDumb                = from_mat
+  │           • cpDumb                 = from_mat
+  │           • gammaDumb              = auto
+  │           • specificHeatFormulation = cp
+  │           • gasConstantType        = specificGC
+  │           • CpOrGammaOption        = Cp
+  │           • CpOrGammaOptionNITF    = gasliquid
+  │           • hasPhaseChange         = 0
+  │           • Fluid_material         = dommat
+  │           • k_mat                  = from_mat
+  │           • k                      = 0
+  │           • rho_mat                = from_mat
+  │           • rho                    = 0
+  │           • Cp_mat                 = from_mat
+  │           • Cp                     = 0
+  │           • gamma_not_IG_mat       = auto
+  │           • gamma_not_IG           = 1
+  │           • gamma_IG_mat           = from_mat
+  │           • gamma_IG               = 1
+  │           • rho_from_mat_mat       = from_mat
+  │           • rho_from_mat           = 0
+  │           • Cp_from_mat_mat        = from_mat
+  │           • Cp_from_mat            = 0
+  │           • Rs_from_mat_mat        = from_mat
+  │           • Rs_from_mat            = 0
+  │           • Rs_mat                 = from_mat
+  │           • Rs                     = 0
+  │           • Mn_mat                 = from_mat
+  │           • Mn                     = 0
+  │           • mu_mat                 = from_mat
+  │           • mu                     = 0
+  │           • pref_src               = userdef
+  │           • pref                   = 1[atm]
+  │           • u_src                  = root.comp1.dl.u
+  │           • u                      = 0
+  │           • ug_src                 = userdef
+  │           • ug                     = 0
+  │           • u_prime_src            = userdef
+  │           • u_prime                = 0
+  │           • densityFromNonisothermalFlow_src = userdef
+  │           • densityFromNonisothermalFlow = 0
+  │           • fromNonIsothermalMixtureFlow_src = userdef
+  │           • fromNonIsothermalMixtureFlow = 0
+  │           • crosswind              = 0
+  │           • streamline             = 0
+  │           • InputType              = moistureContent
+  │           • cref_src               = userdef
+  │           • cref                   = 0
+  │           • omega_moist_src        = userdef
+  │           • omega_moist            = 0
+  │           • xvap_src               = userdef
+  │           • xvap                   = 0
+  │           • phi_cond_src           = userdef
+  │           • phi_cond               = 0
+  │           • T_cond_src             = userdef
+  │           • T_cond                 = 293.15[K]
+  │           • p_cond_src             = userdef
+  │           • p_cond                 = 1[atm]
+  │           • phi_cond_match_src     = userdef
+  │           • phi_cond_match         = 0
+  │           • T_cond_match_src       = userdef
+  │           • T_cond_match           = 293.15[K]
+  │           • p_cond_match_src       = userdef
+  │           • p_cond_match           = 1[atm]
+  │           • fluidType              = gasLiquid
+  │           • minput_pressure_src    = root.comp1.dl.pA
+  │           • minput_pressure        = 1[atm]
+  │           • minput_relativehumidity_src = userdef
+  │           • minput_relativehumidity = 0
+  │           • minput_concentration_src = userdef
+  │           • minput_concentration   = 0
+  │           • minput_electricfield_src = userdef
+  │           • minput_electricfield   = 0
+  │           • minput_effectiveplasticstrain_src = userdef
+  │           • minput_effectiveplasticstrain = 0
+  │           • minput_magneticfluxdensity_src = userdef
+  │           • minput_magneticfluxdensity = 0
+  │           • minput_numberdensity_src = userdef
+  │           • minput_numberdensity   = 0
+  │           • minput_frequency_src   = userdef
+  │           • minput_frequency       = root.freq
+  │           • minput_currentdensity_src = userdef
+  │           • minput_currentdensity  = 0
+  │           • minput_strainreferencetemperature_src = userdef
+  │           • minput_strainreferencetemperature = 293.15[K]
+  │           • minput_magneticfield_src = userdef
+  │           • minput_magneticfield   = 0
+  │           • StudyStep              = std1/stat
+  │           • showPhysicsSymbols     = 1
+  │           • pairContrib            = fallback
+  │     └── [Sub] pm1        | Type: PorousMatrixPorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Entities: [3  4]
+  │           • solid                  = dommat
+  │           • porousMatrixPropertiesType = dryBulkProperties
+  │           • hasPhaseChange         = 0
+  │           • isLTNE                 = 1
+  │           • poro_mat               = from_mat
+  │           • poro                   = 0
+  │           • k_b_mat                = from_mat
+  │           • k_b                    = 0
+  │           • k_sp_mat               = from_mat
+  │           • k_sp                   = 0
+  │           • rho_b_mat              = from_mat
+  │           • rho_b                  = 0
+  │           • rho_sp_mat             = from_mat
+  │           • rho_sp                 = 0
+  │           • Cp_b_mat               = from_mat
+  │           • Cp_b                   = 0
+  │           • Cp_sp_mat              = from_mat
+  │           • Cp_sp                  = 0
+  │           • k_in_mat               = from_mat
+  │           • k_in                   = 0
+  │           • Cp_in_mat              = from_mat
+  │           • Cp_in                  = 0
+  │           • minput_strainreferencetemperature_src = fromCommonDef
+  │           • minput_strainreferencetemperature = 293.15[K]
+  │           • editModelInputs        = 0
+  │           • pref_src               = userdef
+  │           • pref                   = 1[atm]
+  │           • porousMediumHasImmobileFluids_src = userdef
+  │           • porousMediumHasImmobileFluids = 0
+  │           • minput_temperature_src = userdef
+  │           • minput_temperature     = 293.15[K]
+  │           • crosswind              = 0
+  │           • streamline             = 0
+  │           • minput_pressure_src    = fromCommonDef
+  │           • minput_pressure        = 1[atm]
+  │           • minput_relativehumidity_src = userdef
+  │           • minput_relativehumidity = 0
+  │           • minput_concentration_src = userdef
+  │           • minput_concentration   = 0
+  │           • minput_electricfield_src = userdef
+  │           • minput_electricfield   = 0
+  │           • minput_effectiveplasticstrain_src = userdef
+  │           • minput_effectiveplasticstrain = 0
+  │           • minput_magneticfluxdensity_src = userdef
+  │           • minput_magneticfluxdensity = 0
+  │           • minput_numberdensity_src = userdef
+  │           • minput_numberdensity   = 0
+  │           • minput_frequency_src   = userdef
+  │           • minput_frequency       = root.freq
+  │           • minput_currentdensity_src = userdef
+  │           • minput_currentdensity  = 0
+  │           • minput_magneticfield_src = userdef
+  │           • minput_magneticfield   = 0
+  │           • StudyStep              = std1/stat
+  │           • showPhysicsSymbols     = 1
+  │           • pairContrib            = fallback
+  │     └── [Sub] pts1       | Type: PelletsPorousMediumHeatTransferModel | Active: 0 | Dim: 2 | Entities: [3  4]
+  │           • pellet                 = dommat
+  │           • poro_mat               = from_mat
+  │           • poro                   = 0
+  │           • poro_pe_mat            = from_mat
+  │           • poro_pe                = 0
+  │           • k_pe_mat               = from_mat
+  │           • k_pe                   = 0
+  │           • rho_pe_mat             = from_mat
+  │           • rho_pe                 = 0
+  │           • Cp_pe_mat              = from_mat
+  │           • Cp_pe                  = 0
+  │           • minput_strainreferencetemperature_src = fromCommonDef
+  │           • minput_strainreferencetemperature = 293.15[K]
+  │           • editModelInputs        = 0
+  │           • pref_src               = userdef
+  │           • pref                   = 1[atm]
+  │           • minput_temperature_src = userdef
+  │           • minput_temperature     = 293.15[K]
+  │           • minput_pressure_src    = fromCommonDef
+  │           • minput_pressure        = 1[atm]
+  │           • minput_relativehumidity_src = userdef
+  │           • minput_relativehumidity = 0
+  │           • minput_concentration_src = userdef
+  │           • minput_concentration   = 0
+  │           • minput_electricfield_src = userdef
+  │           • minput_electricfield   = 0
+  │           • minput_effectiveplasticstrain_src = userdef
+  │           • minput_effectiveplasticstrain = 0
+  │           • minput_magneticfluxdensity_src = userdef
+  │           • minput_magneticfluxdensity = 0
+  │           • minput_numberdensity_src = userdef
+  │           • minput_numberdensity   = 0
+  │           • minput_frequency_src   = userdef
+  │           • minput_frequency       = root.freq
+  │           • minput_currentdensity_src = userdef
+  │           • minput_currentdensity  = 0
+  │           • minput_magneticfield_src = userdef
+  │           • minput_magneticfield   = 0
+  │           • StudyStep              = std1/stat
+  │           • showPhysicsSymbols     = 1
+  │           • pairContrib            = fallback
+  │     └── [Sub] pfi1       | Type: PelletFluidInterfacePorousMediumHeatTransferModel | Active: 0 | Dim: 2 | Entities: [3  4]
+  │           • pellet                 = dommat
+  │           • couplingCondition      = ContinuousTemperature
+  │           • sbedSel                = Automatic
+  │           • As                     = 0
+  │           • hpefSel                = Automatic
+  │           • h_pef                  = 0
+  │           • constraintType         = symmetricConstraint
+  │           • weakConstraints        = 0
+  │           • constraintMethod       = elemental
+  │           • StudyStep              = std1/stat
+  │           • showPhysicsSymbols     = 1
+  │           • pairContrib            = fallback
+  ├── init1      | Type: init                             | Active: 1 | Dim: 2 | Entities: []
+  ├── axi1       | Type: AxialSymmetry                    | Active: 1 | Dim: 1 | Entities: []
+  ├── ins1       | Type: ThermalInsulation                | Active: 1 | Dim: 1 | Entities: []
+  ├── idi1       | Type: IsothermalDomainInterface        | Active: 0 | Dim: 1 | Entities: []
+  │     └── [Sub] lopac1     | Type: LayerOpacity               | Active: 0 | Dim: 1 | Entities: []
+  │           • opaque                 = 1
+  │           • opaqueSolAmb           = 1
+  │           • opaqueMulti            = 1
+  │           • spectralBandNameSolAmb = Solar: [0, 2.5[um][
+  │           • spectralBandNameMulti  = [0, 2.5[
+  │           • StudyStep              = std1/stat
+  │           • showPhysicsSymbols     = 1
+  │           • pairContrib            = fallback
+  ├── ltneb1     | Type: LocalThermalNonequilibriumBoundary | Active: 1 | Dim: 1 | Entities: [6   7   8   9  10  11  12  14]
+  ├── os1        | Type: OpaqueSurface                    | Active: 0 | Dim: 1 | Entities: []
+  ├── dcont1     | Type: Continuity                       | Active: 0 | Dim: 1 | Entities: []
+  ├── hs1        | Type: HeatSource                       | Active: 1 | Dim: 2 | Entities: []
+  ├── ifl1       | Type: Inflow                           | Active: 1 | Dim: 1 | Entities: []
+  ├── ifl2       | Type: Inflow                           | Active: 1 | Dim: 1 | Entities: []
+  ├── ofl1       | Type: ConvectiveOutflow                | Active: 1 | Dim: 1 | Entities: []
+  ├── temp1      | Type: TemperatureBoundary              | Active: 1 | Dim: 1 | Entities: []
+  ├── pc1        | Type: PeriodicHeat                     | Active: 1 | Dim: 1 | Entities: [8  10]
+  ├── pc2        | Type: PeriodicHeat                     | Active: 0 | Dim: 1 | Entities: [9  12]
+
+=== 2. MESH1 PROPERTIES & SUBFEATURES ===
+  [Mesh] size       | Type: MeshSizeDefault    | Active: 1 | Dim: -1 | Entities: []
+    • table                  = cfd
+    • hmax                   = 0.0182
+    • hmin                   = 2.6E-4
+    • hcurve                 = 0.25
+    • hnarrow                = 1
+    • hgrad                  = 1.1
+    • hauto                  = 3
+    • custom                 = off
+  [Mesh] edg1       | Type: Edge               | Active: 1 | Dim: 1 | Entities: [8]
+    • smoothcontrol          = on
+    • smoothmaxiter          = 4
+    • smoothmaxdepth         = 4
+    • buildtime              = 0
+    • buildinfox             = on
+    • buildinfo              = COMSOL 6.0.0.318 (win64)|2026-07-22T19:27:53.424253100
+    • buildnotex             = off
+    • buildnote              = 
+    • builddetails           = 
+    • buildoutputx           = off
+  [Mesh] copy1      | Type: Copy               | Active: 1 | Dim: -1 | Entities: []
+    • counter                = 0
+    • mesh                   = mesh1
+    • buildsource            = off
+    • dimension              = 1
+  [Mesh] map1       | Type: Map                | Active: 1 | Dim: 2 | Entities: [3  4]
+    • smoothcontrol          = on
+    • smoothmaxiter          = 4
+    • smoothmaxdepth         = 4
+    • adjustedgdistr         = off
+    • buildtime              = 0
+    • buildinfox             = on
+    • buildinfo              = COMSOL 6.0.0.318 (win64)|2026-07-22T19:27:53.452827800
+    • buildnotex             = off
+    • buildnote              = 
+    • builddetails           = 
+    • buildoutputx           = off
+  [Mesh] ftri3      | Type: FreeTri            | Active: 0 | Dim: 2 | Entities: [3  4]
+    • xscale                 = 1
+    • yscale                 = 1
+    • smoothcontrol          = on
+    • smoothmaxiter          = 4
+    • smoothmaxdepth         = 4
+    • method                 = auto
+    • buildtime              = 0
+    • buildinfox             = on
+    • buildinfo              = COMSOL 6.0.0.318 (win64)|2025-12-31T21:48:24.811220800
+    • buildnotex             = off
+    • buildnote              = 
+    • builddetails           = 
+    • buildoutputx           = off
+  [Mesh] size1      | Type: Size               | Active: 0 | Dim: 2 | Entities: [1  2  5]
+    • table                  = default
+    • hmax                   = 1.19
+    • hmaxactive             = on
+    • hmin                   = 0.181
+    • hminactive             = on
+    • hcurve                 = 1
+    • hcurveactive           = on
+    • hnarrow                = 0.9
+    • hnarrowactive          = on
+    • hgrad                  = 2
+    • hgradactive            = on
+    • hauto                  = 9
+    • custom                 = off
+  [Mesh] ftri2      | Type: FreeTri            | Active: 0 | Dim: 2 | Entities: [1  2  5]
+    • xscale                 = 1
+    • yscale                 = 1
+    • smoothcontrol          = on
+    • smoothmaxiter          = 4
+    • smoothmaxdepth         = 4
+    • method                 = auto
+    • buildtime              = 0
+    • buildinfox             = on
+    • buildinfo              = COMSOL 6.0.0.318 (win64)|2025-12-31T21:43:36.650597
+    • buildnotex             = off
+    • buildnote              = 
+    • builddetails           = 
+    • buildoutputx           = off
+
+=== 3. SOL1 V1 & S1 DETAILS ===
+  [v1 Sub] comp1_c_C                    | Active: 1 | Dim: -1 | Entities: []
+  [v1 Sub] comp1_c_O2                   | Active: 1 | Dim: -1 | Entities: []
+  [v1 Sub] comp1_ht_porous_fluid_T      | Active: 1 | Dim: -1 | Entities: []
+  [v1 Sub] comp1_ht_porous_pm_T         | Active: 1 | Dim: -1 | Entities: []
+  [v1 Sub] comp1_p                      | Active: 1 | Dim: -1 | Entities: []

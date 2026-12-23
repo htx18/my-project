@@ -1,0 +1,23 @@
+Opened Case: C:\Users\Administrator\Desktop\芳烃抽提20260826.ksc
+Basis-3 Components loaded: 100
+Set redundant 'C-0601-1' IsIgnored = True
+Populated 'TO C0601 SOLVENT': 199,840.0 kg/h @ 93.40 C, 900 kPa (96.747% SULFOLANE, 3.253% H2O)
+Populated 'C6 fraction TO C0601 FEED': 65,989.1 kg/h @ 104.01 C, 300 kPa (33.0% Benzene, 67.0% C6 P/N/O)
+  [Feed Check Outer] 'TO C0601 SOLVENT': T=93.4039 C | P=900.0 kPa | MassFlow=199840.0 kg/h | VF=0.0 | Comps=2
+  [Feed Check Outer] 'C6 fraction TO  C0601 FEED': T=104.01 C | P=300.0 kPa | MassFlow=65989.1 kg/h | VF=-32767.0 | Comps=9
+  [Feed Check Inner] 'TO C0601 SOLVENT': T=93.40390000000002 C | P=900.0 kPa | MassFlow=199840.0 kg/h | VF=0.0 | Comps=2
+  [Feed Check Inner] 'C6 fraction TO  C0601 FEED': T=-32767.0 C | P=300.0 kPa | MassFlow=65989.1 kg/h | VF=-32767.0 | Comps=9
+
+--- Attempting Solve [Strategy_A_DrawRates] ---
+  Active Spec: 'c0601_bott Draw Rate' | Goal = 59.77777777777778
+  Active Spec: 'Raffinate oil Draw Rate' | Goal = 12.25
+  Active Spec: 'Reboiler Boilup Ratio' | Goal = 0.3
+  Converged Check [Strategy_A_DrawRates]: False
+[ERROR] (-2147023179, '接口未知。', None, None)
+Traceback (most recent call last):
+  File "C:\Users\Administrator\solve_c0601_standalone2.py", line 286, in main
+    ok, t_vals = run_column_with_specs(case, col6, specs_strategy_b, lines, "Strategy_B_DCSTemps")
+  File "C:\Users\Administrator\solve_c0601_standalone2.py", line 105, in run_column_with_specs
+    sp = specs.Item(i)
+  File "<COMObject <unknown>>", line 2, in Item
+pywintypes.com_error: (-2147023179, '接口未知。', None, None)

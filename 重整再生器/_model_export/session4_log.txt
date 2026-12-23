@@ -1,0 +1,5 @@
+== session4 start 02:50:26
+loaded (no solve needed)
+physics_active_current.md written
+mesh_details.md written
+== done 02:50:47

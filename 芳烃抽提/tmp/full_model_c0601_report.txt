@@ -1,0 +1,1869 @@
+Full Case Opened : C:\Users\Administrator\Desktop\yunnan-case(1)-基础模拟-20260720-5-按产品氢气算价格(4)-加芳烃抽提20260803.ksc
+Case Title       : yunnan-case(1)-基础模拟-20260720-5-按产品氢气算价格(4)-加芳烃抽提20260803.ksc
+Solver CanSolve  : True
+
+=== 1. BASIS MANAGER & UNIQUAC BIP PROBE ===
+  * FluidPackage: Basis-1 | PropertyPackage: Peng Robinson - LK | Comps: 106
+  * FluidPackage: Basis-2 | PropertyPackage: Peng Robinson - LK | Comps: 100
+  * FluidPackage: Basis-3 | PropertyPackage: UNIQUAC - PR | Comps: 100
+      [BIP Probe] PropertyPackage=UNIQUAC - PR | Aij=True | Bij=True
+      Key component indices: {'2MP_1*': 18, '3MP_1*': 19, 'nC6_1*': 20, 'MCP_1*': 22, 'CH_1*': 23, 'BZ_1*': 24, 'Tol_1*': 38, 'H2O': 80, 'SULFOLANE': 82}
+      Aij attributes detected: ['Values']
+      Aij Matrix shape: 100 x 100
+      Sample UNIQUAC BIPs (SULFOLANE / BZ_1* / nC6_1* / CH_1* / H2O):
+        SULFOLANE <-> 2MP_1*     | Aij=409.66437245091026, Aji=617.8941612105928 | Bij=1e-29, Bji=1e-29
+        SULFOLANE <-> 3MP_1*     | Aij=388.30205734266974, Aji=568.7028247837337 | Bij=1e-29, Bji=1e-29
+        SULFOLANE <-> nC6_1*     | Aij=373.36562165013135, Aji=562.4696227548061 | Bij=1e-29, Bji=1e-29
+        SULFOLANE <-> MCP_1*     | Aij=233.1115539990208, Aji=443.10245190016485 | Bij=1e-29, Bji=1e-29
+        SULFOLANE <-> CH_1*      | Aij=198.8439563172229, Aji=350.2264994818925 | Bij=1e-29, Bji=1e-29
+        SULFOLANE <-> BZ_1*      | Aij=30.30213234885095, Aji=305.84555886309334 | Bij=1e-29, Bji=1e-29
+        SULFOLANE <-> Tol_1*     | Aij=-32767.0, Aji=-32767.0 | Bij=-32767.0, Bji=-32767.0
+        SULFOLANE <-> H2O        | Aij=-433.7261047363281, Aji=1117.134033203125 | Bij=1e-29, Bji=1e-29
+
+=== 2. FLOWSHEET HIERARCHY, STREAMS & COLUMNS ===
+=== FLOWSHEET: Case (Main) (FluidPackage=Basis-1) ===
+  [MaterialStreams] count = 227
+    - Kuwait                       | T=40.0 C | P=201.325 kPa | MassFlow=400000.00 kg/h | VF=-32767.0
+    - Arab Heavy                   | T=40.0 C | P=201.325 kPa | MassFlow=800000.00 kg/h | VF=-32767.0
+    - Mix_Crude                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Desalt_Out                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0301_Feed                   | T=202.5 C | P=454.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0301_Gas                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0301_Top_Oil                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0301_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0501_Feed                   | T=351.0 C | P=243.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0501_Strip_Steam            | T=370.0 C | P=1101.325 kPa | MassFlow=8970.00 kg/h | VF=-32767.0
+      MassFrac (top 1/1): H2O:1.00000
+    - C0501_Top_Gas                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0501_Top_Oil                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0501_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CDU_Cut1                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CDU_Cut2                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - SS2_Steam                    | T=370.0 C | P=1101.325 kPa | MassFlow=450.00 kg/h | VF=-32767.0
+      MassFrac (top 1/1): H2O:1.00000
+    - CDU_Cut3                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - SS3_Steam                    | T=370.0 C | P=1101.325 kPa | MassFlow=390.00 kg/h | VF=-32767.0
+      MassFrac (top 1/1): H2O:1.00000
+    - CDU_Cut4                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0701_Feed                   | T=388.7 C | P=11.33 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0701_Strip_Steam            | T=370.0 C | P=1101.325 kPa | MassFlow=700.00 kg/h | VF=-32767.0
+      MassFrac (top 1/1): H2O:1.00000
+    - C0701_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0701_Top                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - VDU_Cut1                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - VDU_Cut2                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - VDU_Cut3                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - VDU_Cut4                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CDU_AR                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=113125.00 kg/h | VF=-32767.0
+    - F0601_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - 1                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0302_Feed                   | T=152.0 C | P=1101.3249999999998 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0302_Gas                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0302_Top_Oil                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - C0302_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CDU_SW                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RLG_Naphtha                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Bottoms                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DCU Naphtha                  | T=250.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/24): i-Pentane:0.07562, Hypo220*:0.06094, Hypo170*:0.05900, Hypo160*:0.05844, Hypo150*:0.05798, Hypo180*:0.05602, Hypo140*:0.05596, Hypo190*:0.05099, Hypo130*:0.04824, Hypo120*:0.04703, Hypo200*:0.04562, Hypo110*:0.04518
+    - Effluent                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Wash Water                   | T=25.0 C | P=101.32499658281449 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 1/1): H2O:1.00000
+    - Effluent Wash Water          | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - H2 Makeup #1                 | T=150.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 1/1): Hydrogen:1.00000
+    - HPS Vent Gas #1              | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Total Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Sour Water                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Overhead Gas                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Offgas #1                    | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - LPG #1                       | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - FractFeed                    | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - H2S                          | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - NH3                          | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DCU Diesel                   | T=250.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/25): Hypo370*:0.08182, Hypo360*:0.08135, Hypo380*:0.06347, Hypo320*:0.06286, Hypo310*:0.06102, Hypo350*:0.06004, Hypo340*:0.05972, Hypo330*:0.05939, Hypo300*:0.05772, Hypo290*:0.05690, Hypo390*:0.05287, Hypo280*:0.05227
+    - FCC Diesel                   | T=250.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/39): Hypo260*:0.06550, Hypo270*:0.06266, Hypo250*:0.06225, Hypo300*:0.05760, Hypo290*:0.05726, Hypo280*:0.05691, Hypo240*:0.05479, Hypo310*:0.05151, Hypo230*:0.04665, Hypo320*:0.04645, Hypo330*:0.04344, Hypo220*:0.04195
+    - RDS Diesel                   | T=250.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/26): Hypo340*:0.08340, Hypo350*:0.07053, Hypo330*:0.06601, Hypo320*:0.06512, Hypo310*:0.06475, Hypo300*:0.06248, Hypo290*:0.06056, Hypo280*:0.05752, Hypo360*:0.05497, Hypo270*:0.05373, Hypo260*:0.04892, Hypo250*:0.04309
+    - RDS Naphtha                  | T=250.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/20): Hypo170*:0.29930, Hypo180*:0.14632, Hypo160*:0.13830, Hypo150*:0.10474, Hypo140*:0.07468, Hypo130*:0.05824, Hypo190*:0.05348, Hypo120*:0.04168, Hypo110*:0.02504, Hypo200*:0.01486, i-Pentane:0.00852, Hypo100*:0.00745
+    - Distillate Hydrotreater-CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/54): Hydrogen:0.12676, Hypo210*:0.03920, Hypo200*:0.03842, Hypo180*:0.03790, Hypo230*:0.03342, Hypo140*:0.03317, Hypo220*:0.03284, Hypo120*:0.03107, Hypo190*:0.03051, Hypo130*:0.02997, Hypo110*:0.02949, Hypo240*:0.02862
+    - Distillate Hydrotreater-Vent1CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 4/4): Hydrogen:0.59642, Methane:0.16072, Ethane:0.16003, Propane:0.08283
+    - Distillate Hydrotreater-Makeup1CalibrationStream | T=150.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 1/1): Hydrogen:1.00000
+    - Bottoms-2                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Wash Water-2                 | T=25.0 C | P=101.32499658281449 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 1/1): H2O:1.00000
+    - Effluent Wash Water-2        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Bottoms Recycle              | T=-32767.0 C | P=-32767.0 kPa | MassFlow=120000.00 kg/h | VF=-32767.0
+    - Bottoms Recycle*             | T=365.32794850443724 C | P=98.06652048217346 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/43): Hypo460*:0.08491, Hypo450*:0.08450, Hypo470*:0.08220, Hypo440*:0.08067, Hypo490*:0.07903, Hypo480*:0.07635, Hypo430*:0.07420, Hypo500*:0.06600, Hypo420*:0.06478, Hypo510*:0.05365, Hypo410*:0.05241, Hypo520*:0.04370
+    - Sour Water-2                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HCR_Light_Naphtha            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HCR_Heavy_Naphtha            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Overhead Gas-2               | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HPS Vent Gas #1-2            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - H2 Makeup #1-2               | T=40.0 C | P=15901.324999999999 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 1/1): Hydrogen:1.00000
+    - Total Feed-2                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Feed #1                      | T=250.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/28): Hypo450*:0.06852, Hypo440*:0.06820, Hypo430*:0.06725, Hypo460*:0.06636, Hypo420*:0.06354, Hypo410*:0.06135, Hypo470*:0.05832, Hypo400*:0.05772, Hypo390*:0.05375, Hypo480*:0.04925, Hypo380*:0.04801, Hypo370*:0.04290
+    - Feed #2                      | T=250.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/39): Hypo260*:0.06550, Hypo270*:0.06266, Hypo250*:0.06225, Hypo300*:0.05760, Hypo290*:0.05726, Hypo280*:0.05691, Hypo240*:0.05479, Hypo310*:0.05151, Hypo230*:0.04665, Hypo320*:0.04645, Hypo330*:0.04344, Hypo220*:0.04195
+    - Distillate #1                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Bottoms Product              | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Distillate #2                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Effluent-2                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Offgas #1-2                  | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Offgas #2                    | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - LPG #1-2                     | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - FractFeed-2                  | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - H2S-2                        | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - NH3-2                        | T=35.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Hydrocracker-CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/62): H2S:0.09651, Hypo100*:0.08032, Hypo130*:0.07668, Hypo60*:0.05729, i-Butane:0.04733, Hypo70*:0.04695, Hypo150*:0.03923, n-Butane:0.03220, Hypo170*:0.02540, Propane:0.01993, Hypo180*:0.01962, Hypo260*:0.01751
+    - Hydrocracker-Vent1CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 8/8): Hydrogen:0.43344, Methane:0.16824, i-Butane:0.13545, Propane:0.09249, n-Pentane:0.06894, n-Butane:0.04064, Ethane:0.03223, i-Pentane:0.02858
+    - Hydrocracker-Makeup1CalibrationStream | T=40.0 C | P=15901.324999999999 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 1/1): Hydrogen:1.00000
+    - 2                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CDU_VGO_To_HCR               | T=-32767.0 C | P=-32767.0 kPa | MassFlow=239807.12 kg/h | VF=-32767.0
+    - 3                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HCR_VGO_Feed                 | T=250.0 C | P=202.64999316562898 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - LHR_Naphtha_To_PHT           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=187461.75 kg/h | VF=-32767.0
+    - RLG_Naphtha_To_PHT           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=50718.25 kg/h | VF=-32767.0
+    - 6                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - 7                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - N3001                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Surplus H2                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Purge Gas                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Stabiliser Gas               | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Unstable Gasoline            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Desulfurized Product         | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0006                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0007                        | T=45.0 C | P=2101.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH000                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0010                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0011                        | T=165.0 C | P=1301.3249999999998 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HSG01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HS002                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HSB02                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - SW202                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HSB03                        | T=117.0 C | P=461.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HFTW1                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HFG01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HFT03                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HFB03                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HCR_HN                       | T=40.0 C | P=2401.325 kPa | MassFlow=58500.00 kg/h | VF=-32767.0
+    - Naphtha Reformer-CalibrationStream | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/24): Hydrogen:0.59324, Hypo140*:0.07422, Hypo120*:0.06209, Hypo70*:0.05490, Hypo170*:0.05058, Hypo90*:0.04240, Propane:0.02074, Ethane:0.01727, Methane:0.01543, i-Butane:0.01376, Hypo190*:0.01321, i-Pentane:0.01166
+    - 5                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - 8                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=0.00 kg/h | VF=-32767.0
+    - CR001                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CR003                        | T=461.3 C | P=516.3249999999999 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RC002                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RC003                        | T=-32767.0 C | P=340.9492683 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH024                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RCR01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH027                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RC009                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH028                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH029                        | T=-32767.0 C | P=701.3249999999999 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH030                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RCR03                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RCR04                        | T=7.46569999999997 C | P=2672.608333333333 kPa | MassFlow=231443.31 kg/h | VF=-32767.0
+      MassFrac (top 12/28): Hypo120*:0.18469, Hypo140*:0.17471, Hypo170*:0.12906, Hypo70*:0.09807, Hypo90*:0.07616, Hypo150*:0.06799, Hypo100*:0.05231, Hypo190*:0.04227, Propane:0.02656, i-Butane:0.02032, i-Pentane:0.01842, n-Butane:0.01370
+    - RC006                        | T=-32767.0 C | P=351.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RC010                        | T=-32767.0 C | P=1601.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - 重整循环氢                        | T=35.07724660178502 C | P=351.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - SeperationFeed               | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RC005                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH021                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH022                        | T=32.0 C | P=588.3249999999999 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - P0005                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH025                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RC007                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RC011                        | T=-32767.0 C | P=1601.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPT01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPB02                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPB03                        | T=29.7 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPT02                        | T=-32767.0 C | P=902.8583333333335 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPG00                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - 17                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPT03                        | T=-32767.0 C | P=1101.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - D0207_gas to gas tube        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPG01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DB001                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPTR3                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - P0004                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPG02                        | T=46.06833333333333 C | P=902.8583333333335 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/16): Propane:0.34674, i-Butane:0.21160, n-Butane:0.12645, Ethane:0.12623, i-Pentane:0.07556, n-Pentane:0.02594, Hypo70*:0.02323, Methane:0.01823, Hypo50*:0.01590, Hydrogen:0.01169, 1-Pentene:0.00573, Hypo60*:0.00553
+    - H2 TO YJQ                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - PSA1                         | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - TO C5+tank                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - to aromatic depart           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DB002                        | T=-32767.0 C | P=1101.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DBT02                        | T=-32767.0 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - D0208_OIL                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DBT03                        | T=-32767.0 C | P=1101.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - LPG00                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DBTR1                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DBTR2                        | T=38.540425553968134 C | P=1101.325 kPa | MassFlow=17599.60 kg/h | VF=-32767.0
+      MassFrac (top 10/10): i-Butane:0.39126, Propane:0.28747, n-Butane:0.27952, Ethane:0.03028, i-Butene:0.00971, i-Pentane:0.00105, Methane:0.00060, 1-Pentene:0.00005, n-Pentane:0.00003, Hydrogen:0.00002
+    - DBT01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DBB02                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - D0207_OIL                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DBTW1                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DBG01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DBB03                        | T=38.4 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RC000                        | T=494.3 C | P=387.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RC008                        | T=-32767.0 C | P=2672.608333333333 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH023                        | T=-32767.0 C | P=585.3249999999999 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH026                        | T=-32767.0 C | P=1211.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - DPTR4                        | T=46.21227059529451 C | P=1101.325 kPa | MassFlow=26677.69 kg/h | VF=-32767.0
+      MassFrac (top 12/17): i-Pentane:0.17842, i-Butane:0.17145, Hypo70*:0.16078, n-Butane:0.13642, Propane:0.12848, n-Pentane:0.07719, Hypo50*:0.06055, Hypo60*:0.02832, Hypo90*:0.01976, Ethane:0.01588, 1-Pentene:0.01424, i-Butene:0.00432
+    - RCR02                        | T=34.02999999999997 C | P=585.3249999999999 kPa | MassFlow=3622.56 kg/h | VF=-32767.0
+      MassFrac (top 12/28): Hypo120*:0.21249, Hypo70*:0.19731, Hypo90*:0.12963, Hypo140*:0.12729, Hypo100*:0.09306, Hypo150*:0.03710, Hypo170*:0.03459, i-Pentane:0.03113, Hypo50*:0.02571, Hypo60*:0.02047, n-Pentane:0.01878, i-Butane:0.01357
+    - RC004                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - pure H2                      | T=7.46569999999997 C | P=2672.608333333333 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Others                       | T=7.46569999999997 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HFT01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HFT02                        | T=47.29 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - 12                           | T=-32767.0 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HFTR1                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HF001                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HFTR2                        | T=47.67221373238908 C | P=1000.0 kPa | MassFlow=71824.77 kg/h | VF=-32767.0
+      MassFrac (top 12/19): n-Pentane:0.44227, i-Pentane:0.26656, Hypo70*:0.11349, n-Butane:0.06326, Hypo40*:0.04834, Hypo50*:0.02741, Hypo60*:0.01747, i-Butane:0.00986, Hypo80*:0.00734, Hypo90*:0.00203, Propane:0.00105, Hypo100*:0.00076
+    - HST01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HST02                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - GAS00                        | T=39.99999999998647 C | P=140.4079036387612 kPa | MassFlow=2053.70 kg/h | VF=-32767.0
+    - HST04                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - N3000                        | T=97.64204067933935 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - 13                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0000                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HTG01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0002                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0001                        | T=37.0 C | P=580.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0003                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0004                        | T=228.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0005                        | T=282.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0009                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0008                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - SW201                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - F0012                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - HFB04                        | T=93.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CR007                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CR009                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CR011                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CR013                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH203                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH204                        | T=-32767.0 C | P=591.3 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CR002                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - CR004                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - P0001                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - 1MPa水蒸气                      | T=300.0 C | P=1101.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 1/1): H2O:1.00000
+    - 凝结水                          | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=0.0
+    - Stabilized Gas               | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - LPG                          | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Total Feed-3                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Reformate                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Fresh Feed 1                 | T=462.0 C | P=516.3249999999999 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/15): Hypo100*:0.14856, Hypo130*:0.14093, Hypo150*:0.13277, Hypo70*:0.12259, Hypo120*:0.11857, Hypo90*:0.09399, Hypo160*:0.08084, Hypo140*:0.04613, Hypo80*:0.04454, Hypo170*:0.02963, Hypo180*:0.02558, Hypo190*:0.00752
+    - Net Gas                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - Naphtha Reformer-CalibrationStream-2 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/24): Hydrogen:0.59324, Hypo140*:0.07422, Hypo120*:0.06209, Hypo70*:0.05490, Hypo170*:0.05058, Hypo90*:0.04240, Propane:0.02074, Ethane:0.01727, Methane:0.01543, i-Butane:0.01376, Hypo190*:0.01321, i-Pentane:0.01166
+    - CCR来补充H2                     | T=7.4656981985806965 C | P=2672.608333333333 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/26): Hydrogen:0.44317, Ethane:0.17903, Propane:0.15885, Methane:0.10834, i-Butane:0.04592, n-Butane:0.01988, Hypo70*:0.01300, i-Pentane:0.01014, Hypo90*:0.00419, n-Pentane:0.00387, Hypo50*:0.00381, Hypo120*:0.00232
+    - RH001                        | T=45.00000000038017 C | P=2101.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      MassFrac (top 12/24): Hydrogen:0.33997, Propane:0.09189, n-Butane:0.09149, Hypo70*:0.08163, n-Pentane:0.07532, i-Pentane:0.06077, H2S:0.05804, Methane:0.05755, i-Butane:0.03166, Ethane:0.02257, Hypo100*:0.01934, Hypo90*:0.01777
+    - RH004                        | T=-32767.0 C | P=2681.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - RH003                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+    - 11                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+  [EnergyStreams] count = 50
+    - Q-100                        | HeatFlow=-32767.0 kW
+    - Q-Cond-C0301                 | HeatFlow=-32767.0 kW
+    - Q-101                        | HeatFlow=-32767.0 kW
+    - Q-Cond-C0501                 | HeatFlow=-32767.0 kW
+    - Q-102                        | HeatFlow=-32767.0 kW
+    - TopStagePA_Q-Cooler          | HeatFlow=-32767.0 kW
+    - Q-103                        | HeatFlow=-32767.0 kW
+    - Q-Cond-C0302                 | HeatFlow=-32767.0 kW
+    - Q-Reb-C0302                  | HeatFlow=-32767.0 kW
+    - Splitter Q                   | HeatFlow=-32767.0 kW
+    - Splitter Q-2                 | HeatFlow=-32767.0 kW
+    - Q-104                        | HeatFlow=-32767.0 kW
+    - Q0002                        | HeatFlow=-32767.0 kW
+    - Q0003                        | HeatFlow=-32767.0 kW
+    - Q0005                        | HeatFlow=-32767.0 kW
+    - Q-Reb-C0101                  | HeatFlow=-32767.0 kW
+    - Q0004                        | HeatFlow=-32767.0 kW
+    - Q0006                        | HeatFlow=-32767.0 kW
+    - Q-Reb_C0102                  | HeatFlow=-32767.0 kW
+    - Q0008                        | HeatFlow=-32767.0 kW
+    - Q2001                        | HeatFlow=-32767.0 kW
+    - Q--0006                      | HeatFlow=-32767.0 kW
+    - Q-104-3                      | HeatFlow=-32767.0 kW
+    - Q2004                        | HeatFlow=-32767.0 kW
+    - Q-103-2                      | HeatFlow=-32767.0 kW
+    - Q-104-2                      | HeatFlow=-32767.0 kW
+    - Q0208                        | HeatFlow=-32767.0 kW
+    - Q0006-2                      | HeatFlow=-32767.0 kW
+    - Q0006-3                      | HeatFlow=-32767.0 kW
+    - Q-106-2                      | HeatFlow=-32767.0 kW
+    - Q2006                        | HeatFlow=-32767.0 kW
+    - Q-112                        | HeatFlow=-32767.0 kW
+    - Q0209                        | HeatFlow=-32767.0 kW
+    - Q0212                        | HeatFlow=-32767.0 kW
+    - Q0210                        | HeatFlow=-32767.0 kW
+    - C0201_REB                    | HeatFlow=-32767.0 kW
+    - C0202_REB_Q                  | HeatFlow=-32767.0 kW
+    - Q2005                        | HeatFlow=-32767.0 kW
+    - Q2002                        | HeatFlow=-32767.0 kW
+    - Q2003                        | HeatFlow=-32767.0 kW
+    - Q-118                        | HeatFlow=-32767.0 kW
+    - Q-0005                       | HeatFlow=-32767.0 kW
+    - Q0000                        | HeatFlow=-32767.0 kW
+    - Q-120                        | HeatFlow=-32767.0 kW
+    - Q0001                        | HeatFlow=-32767.0 kW
+    - Q-121                        | HeatFlow=-32767.0 kW
+    - Q0007                        | HeatFlow=-32767.0 kW
+    - Q-108                        | HeatFlow=-32767.0 kW
+    - Q-106                        | HeatFlow=-32767.0 kW
+    - Q-105                        | HeatFlow=-32767.0 kW
+  [Operations] count = 184
+    * Op: KWT_Crude | Type: khfeed | Ignored: False
+    * Op: SAH_Crude | Type: khfeed | Ignored: False
+    * Op: MIX-100 | Type: mixerop | Ignored: False
+    * Op: MIX-101 | Type: mixerop | Ignored: False
+    * Op: E-100 | Type: heaterop | Ignored: False
+    * Op: C0301 | Type: refluxedabsorber | Ignored: False
+      [Column Specs] count = 5
+        - Spec 'Reflux Ratio': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Distillate Rate': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Reflux Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Vap Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+      [TraySection 'Main TS'] NumberOfTrays=27
+        Sample Trays: T1=-32767.0C, T9=-32767.0C, T18=-32767.0C, T27=-32767.0C
+        Pressure range: [450.32, 456.32] kPa
+      === FLOWSHEET: C0301 (COL1) (FluidPackage=Basis-1) ===
+        [MaterialStreams] count = 6
+          - Reflux                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - To Condenser                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0301_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0301_Top_Oil                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0301_Gas                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0301_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        [EnergyStreams] count = 1
+          - Q-Cond-C0301                 | HeatFlow=-32767.0 kW
+        [Operations] count = 2
+          * Op: Condenser | Type: partialcondenser | Ignored: False
+          * Op: Main TS | Type: traysection | Ignored: False
+    * Op: F0401 | Type: heaterop | Ignored: False
+    * Op: C0501 | Type: columnop | Ignored: False
+      [Column Specs] count = 14
+        - Spec 'Reflux Ratio': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Reflux Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'SS1 Prod Flow': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'SS1 BoilUp Ratio': Active=True | Goal=0.75 | Current=None | Error=-32767.0
+        - Spec 'SS2 Prod Flow': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'SS3 Prod Flow': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_1_Rate(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_1_Dt(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_2_Rate(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_2_Dt(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_3_Rate(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_3_Dt(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'CDU_Cut4 Rate': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+      [TraySection 'Main TS'] NumberOfTrays=56
+        Sample Trays: T1=-32767.0C, T9=-32767.0C, T18=-32767.0C, T32=-32767.0C, T45=-32767.0C, T50=-32767.0C, T55=-32767.0C, T56=-32767.0C
+        Pressure range: [211.83, 236.02] kPa
+      [TraySection 'SS1'] NumberOfTrays=3
+        Sample Trays: T1=-32767.0C, T3=-32767.0C
+        Pressure range: [219.3, 219.3] kPa
+      [TraySection 'SS2'] NumberOfTrays=3
+        Sample Trays: T1=-32767.0C, T3=-32767.0C
+        Pressure range: [225.02, 225.02] kPa
+      [TraySection 'SS3'] NumberOfTrays=3
+        Sample Trays: T1=-32767.0C, T3=-32767.0C
+        Pressure range: [228.98, 228.98] kPa
+      === FLOWSHEET: C0501 (COL2) (FluidPackage=Basis-1) ===
+        [MaterialStreams] count = 28
+          - Reflux                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - To Condenser                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0501_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0501_Top_Oil                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0501_Top_Gas                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0501_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0501_Strip_Steam            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS1_Draw                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS1_Return                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - CDU_Cut1                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS1_BoilUp                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS1_ToReb                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS2_Draw                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS2_Return                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - CDU_Cut2                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS2_Steam                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS3_Draw                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS3_Return                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - CDU_Cut3                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SS3_Steam                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_1_Draw                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_1_Return                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_2_Draw                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_2_Return                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_3_Draw                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_3_Return                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - CDU_Cut4                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - CDU_SW                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        [EnergyStreams] count = 5
+          - Q-Cond-C0501                 | HeatFlow=-32767.0 kW
+          - SS1_Energy                   | HeatFlow=-32767.0 kW
+          - PA_1_Q-Cooler                | HeatFlow=-32767.0 kW
+          - PA_2_Q-Cooler                | HeatFlow=-32767.0 kW
+          - PA_3_Q-Cooler                | HeatFlow=-32767.0 kW
+        [Operations] count = 9
+          * Op: Condenser | Type: condenser3op | Ignored: False
+          * Op: Main TS | Type: traysection | Ignored: False
+          * Op: SS1 | Type: traysection | Ignored: False
+          * Op: SS1_Reb | Type: bpreboiler | Ignored: False
+          * Op: SS2 | Type: traysection | Ignored: False
+          * Op: SS3 | Type: traysection | Ignored: False
+          * Op: PA_1_Cooler | Type: coolerop | Ignored: False
+          * Op: PA_2_Cooler | Type: coolerop | Ignored: False
+          * Op: PA_3_Cooler | Type: coolerop | Ignored: False
+    * Op: F0601 | Type: heaterop | Ignored: False
+    * Op: C0701 | Type: columnop | Ignored: False
+      [Column Specs] count = 11
+        - Spec 'TopStagePA_Rate(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'TopStagePA_Dt(Pa)': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'TopStagePA_Duty(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'VDU_Cut1 Rate': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_1_Rate(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_1_Dt(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_2_Rate(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'PA_2_Dt(Pa)': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'VDU_Cut2 Rate': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'VDU_Cut3 Rate': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'VDU_Cut4 Rate': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+      [TraySection 'TS-1'] NumberOfTrays=27
+        Sample Trays: T1=-32767.0C, T9=-32767.0C, T18=-32767.0C, T27=-32767.0C
+        Pressure range: [1.32, 2.67] kPa
+      === FLOWSHEET: C0701 (COL3) (FluidPackage=Basis-1) ===
+        [MaterialStreams] count = 15
+          - C0701_Strip_Steam            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0701_Top                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0701_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - TopStagePA_Draw              | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - TopStagePA_Return            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0701_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - VDU_Cut1                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_1_Draw_1                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_1_Return_1                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_2_Draw_1                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - PA_2_Return_1                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - VDU_Cut2                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - VDU_Cut3                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - VDU_Cut4                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - CDU_Cut4                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        [EnergyStreams] count = 3
+          - TopStagePA_Q-Cooler          | HeatFlow=-32767.0 kW
+          - PA_1_Q-Cooler_1              | HeatFlow=-32767.0 kW
+          - PA_2_Q-Cooler_1              | HeatFlow=-32767.0 kW
+        [Operations] count = 4
+          * Op: TS-1 | Type: traysection | Ignored: False
+          * Op: TopStagePA_Cooler | Type: coolerop | Ignored: False
+          * Op: PA_1_Cooler_1 | Type: coolerop | Ignored: False
+          * Op: PA_2_Cooler_1 | Type: coolerop | Ignored: False
+    * Op: TEE-100 | Type: teeop | Ignored: False
+    * Op: MIX-102 | Type: mixerop | Ignored: False
+    * Op: E-101 | Type: heaterop | Ignored: False
+    * Op: C0302 | Type: distillation | Ignored: False
+      [Column Specs] count = 6
+        - Spec 'Reflux Ratio': Active=True | Goal=2.5 | Current=None | Error=-32767.0
+        - Spec 'Ovhd Vap Rate': Active=True | Goal=0.0012393277417002667 | Current=None | Error=0.0
+        - Spec 'Distillate Rate': Active=True | Goal=0.8333333333333333 | Current=None | Error=-32767.0
+        - Spec 'Reflux Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Reboiler Vapour Fraction': Active=False | Goal=0.75 | Current=None | Error=-32767.0
+        - Spec 'C0302_Bottoms Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+      [TraySection 'Main TS'] NumberOfTrays=50
+        Sample Trays: T1=-32767.0C, T9=-32767.0C, T18=-32767.0C, T32=-32767.0C, T45=-32767.0C, T50=-32767.0C, T50=-32767.0C
+        Pressure range: [1071.33, 1100.33] kPa
+      === FLOWSHEET: C0302 (COL4) (FluidPackage=Basis-1) ===
+        [MaterialStreams] count = 8
+          - Reflux                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - To Condenser                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0302_Gas                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0302_Top_Oil                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0302_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0302_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        [EnergyStreams] count = 2
+          - Q-Cond-C0302                 | HeatFlow=-32767.0 kW
+          - Q-Reb-C0302                  | HeatFlow=-32767.0 kW
+        [Operations] count = 3
+          * Op: Main TS | Type: traysection | Ignored: False
+          * Op: Condenser | Type: partialcondenser | Ignored: False
+          * Op: Reboiler | Type: bpreboiler | Ignored: False
+    * Op: Distillate Hydrotreater | Type: khndhtrsim | Ignored: False
+    * Op: Main Fractionator | Type: distopfractop | Ignored: False
+    * Op: Feed Mixer | Type: mixerop | Ignored: False
+    * Op: Light Ends Splitter | Type: fractop | Ignored: False
+    * Op: Conversion Calcs | Type: spreadsheetop | Ignored: False
+    * Op: Distillate Hydrotreater-Meter | Type: meteroperation | Ignored: False
+    * Op: FlowOpt-100 | Type: flowsheetoptimiser | Ignored: False
+    * Op: Main Fractionator-Meter | Type: meteroperation | Ignored: False
+    * Op: RLG_Naphtha-Meter | Type: meteroperation | Ignored: False
+    * Op: Bottoms-Meter | Type: meteroperation | Ignored: False
+    * Op: DCU Naphtha-Meter | Type: meteroperation | Ignored: False
+    * Op: Wash Water-Meter | Type: meteroperation | Ignored: False
+    * Op: H2 Makeup #1-Meter | Type: meteroperation | Ignored: False
+    * Op: HPS Vent Gas #1-Meter | Type: meteroperation | Ignored: False
+    * Op: Overhead Gas-Meter | Type: meteroperation | Ignored: False
+    * Op: Light Ends Splitter-Meter | Type: meteroperation | Ignored: False
+    * Op: Offgas #1-Meter | Type: meteroperation | Ignored: False
+    * Op: LPG #1-Meter | Type: meteroperation | Ignored: False
+    * Op: H2S-Meter | Type: meteroperation | Ignored: False
+    * Op: NH3-Meter | Type: meteroperation | Ignored: False
+    * Op: DCU Diesel-Meter | Type: meteroperation | Ignored: False
+    * Op: FCC Diesel-Meter | Type: meteroperation | Ignored: False
+    * Op: RDS Diesel-Meter | Type: meteroperation | Ignored: False
+    * Op: RDS Naphtha-Meter | Type: meteroperation | Ignored: False
+    * Op: Distillate Hydrotreater-CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Distillate Hydrotreater-Makeup1CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Distillate Hydrotreater-Vent1CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Hydrocracker | Type: khhcrsim | Ignored: False
+    * Op: Hydrocracker-Meter | Type: meteroperation | Ignored: False
+    * Op: Main Fractionator-2 | Type: distopfractop | Ignored: False
+    * Op: Bottoms Tee | Type: teeop | Ignored: False
+    * Op: RCY-100 | Type: recycle | Ignored: False
+    * Op: Conversion Calcs-2 | Type: spreadsheetop | Ignored: False
+    * Op: Feed Mixer-2 | Type: mixerop | Ignored: False
+    * Op: Light Ends Splitter-2 | Type: fractop | Ignored: False
+    * Op: Main Fractionator-2-Meter | Type: meteroperation | Ignored: False
+    * Op: Bottoms-2-Meter | Type: meteroperation | Ignored: False
+    * Op: Wash Water-2-Meter | Type: meteroperation | Ignored: False
+    * Op: Bottoms Recycle-Meter | Type: meteroperation | Ignored: False
+    * Op: Bottoms Tee-Meter | Type: meteroperation | Ignored: False
+    * Op: HCR_Light_Naphtha-Meter | Type: meteroperation | Ignored: False
+    * Op: HCR_Heavy_Naphtha-Meter | Type: meteroperation | Ignored: False
+    * Op: Overhead Gas-2-Meter | Type: meteroperation | Ignored: False
+    * Op: HPS Vent Gas #1-2-Meter | Type: meteroperation | Ignored: False
+    * Op: H2 Makeup #1-2-Meter | Type: meteroperation | Ignored: False
+    * Op: Feed #1-Meter | Type: meteroperation | Ignored: False
+    * Op: Feed #2-Meter | Type: meteroperation | Ignored: False
+    * Op: Distillate #1-Meter | Type: meteroperation | Ignored: False
+    * Op: Bottoms Product-Meter | Type: meteroperation | Ignored: False
+    * Op: Distillate #2-Meter | Type: meteroperation | Ignored: False
+    * Op: Light Ends Splitter-2-Meter | Type: meteroperation | Ignored: False
+    * Op: Offgas #1-2-Meter | Type: meteroperation | Ignored: False
+    * Op: Offgas #2-Meter | Type: meteroperation | Ignored: False
+    * Op: LPG #1-2-Meter | Type: meteroperation | Ignored: False
+    * Op: H2S-2-Meter | Type: meteroperation | Ignored: False
+    * Op: NH3-2-Meter | Type: meteroperation | Ignored: False
+    * Op: Hydrocracker-CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Hydrocracker-Makeup1CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: Hydrocracker-Vent1CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: TEE-101 | Type: teeop | Ignored: False
+    * Op: MIX-103 | Type: mixerop | Ignored: False
+    * Op: E-102 | Type: heaterop | Ignored: False
+    * Op: TEE-102 | Type: teeop | Ignored: False
+    * Op: MIX-104 | Type: mixerop | Ignored: False
+    * Op: TEE-103 | Type: teeop | Ignored: False
+    * Op: HDS-100 | Type: khhds | Ignored: False
+    * Op: MIX-105 | Type: mixerop | Ignored: False
+    * Op: E0002 | Type: coolerop | Ignored: False
+    * Op: DR103 | Type: flashtank | Ignored: False
+    * Op: E0003 | Type: heaterop | Ignored: False
+    * Op: T0001 | Type: distillation | Ignored: False
+      [Column Specs] count = 11
+        - Spec 'Reflux Ratio': Active=True | Goal=11.0 | Current=None | Error=-32767.0
+        - Spec 'Ovhd Vap Rate': Active=False | Goal=0.021068571608904532 | Current=None | Error=-32767.0
+        - Spec 'Distillate Rate': Active=False | Goal=1.7388888888888887 | Current=None | Error=-32767.0
+        - Spec 'Reflux Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Reboiler Vapour Fraction': Active=False | Goal=0.3 | Current=None | Error=-32767.0
+        - Spec 'Condenser Temperature': Active=True | Goal=41.3 | Current=None | Error=-8.816704637609973e-06
+        - Spec '1__Main TS Temperature': Active=False | Goal=77.65 | Current=None | Error=0.0016195919877132496
+        - Spec '40__Main TS Temperature': Active=True | Goal=191.36 | Current=None | Error=-5.461903913783317e-06
+        - Spec 'C0101_Bottoms Draw Rate': Active=False | Goal=64.46666666666668 | Current=None | Error=-32767.0
+        - Spec 'Reboiler Boilup Ratio': Active=True | Goal=0.38 | Current=None | Error=-32767.0
+      [TraySection 'T0001'] NumberOfTrays=40
+        Sample Trays: T1=78.46C, T9=112.17C, T18=128.47C, T32=170.44C, T40=191.36C
+        Pressure range: [1144.3, 1163.0] kPa
+      === FLOWSHEET: T0001 (T0001) (FluidPackage=Basis-1) ===
+        [MaterialStreams] count = 10
+          - HST04                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - HST01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - HSB01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - HSG01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - HS002                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0101_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - SW202                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - F0012                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        [EnergyStreams] count = 2
+          - Q0005                        | HeatFlow=-32767.0 kW
+          - Q-Reb-C0101                  | HeatFlow=-32767.0 kW
+        [Operations] count = 3
+          * Op: T0001 | Type: traysection | Ignored: False
+          * Op: Condenser | Type: condenser3op | Ignored: False
+          * Op: Reboiler | Type: bpreboiler | Ignored: False
+    * Op: E0004 | Type: coolerop | Ignored: False
+    * Op: T0002 | Type: columnop | Ignored: False
+      [Column Specs] count = 7
+        - Spec 'Reflux Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'C0102_Bottoms Draw Rate': Active=False | Goal=55.91666666666667 | Current=None | Error=-32767.0
+        - Spec '40__Main TS Temperature': Active=False | Goal=156.52286274236496 | Current=None | Error=-1.3505220181286859e-07
+        - Spec '1__Main TS Temperature': Active=False | Goal=83.87 | Current=None | Error=-0.001386506885138033
+        - Spec 'TEE-100 - 1': Active=True | Goal=0.57 | Current=None | Error=0.0
+        - Spec 'TEE-100 - 2': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Distillation ASTM D86_00': Active=True | Goal=75.47531190482945 | Current=None | Error=-32767.0
+      [TraySection 'Main TS'] NumberOfTrays=40
+        Sample Trays: T1=83.18C, T9=94.82C, T18=109.06C, T32=135.25C, T40=156.52C
+        Pressure range: [398.0, 428.3] kPa
+      === FLOWSHEET: T0002 (T0002) (FluidPackage=Basis-1) ===
+        [MaterialStreams] count = 7
+          - C0102_Top                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0102_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - 1                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0102_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - HFTR2                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        [EnergyStreams] count = 1
+          - Q-Reb_C0102                  | HeatFlow=-32767.0 kW
+        [Operations] count = 3
+          * Op: Main TS | Type: traysection | Ignored: False
+          * Op: TEE-100 | Type: teeop | Ignored: False
+          * Op: E-100 | Type: heaterop | Ignored: False
+    * Op: Plant To Crude-100 | Type: khplanttocrude | Ignored: False
+    * Op: Naphtha Reformer-CalibrationStream-Meter | Type: meteroperation | Ignored: False
+    * Op: TEE-104 | Type: teeop | Ignored: False
+    * Op: MIX-106 | Type: mixerop | Ignored: False
+    * Op: E0008 | Type: heaterop | Ignored: False
+    * Op: E2001 | Type: coolerop | Ignored: False
+    * Op: A201 | Type: aircoolerop | Ignored: False
+    * Op: RC202 | Type: flashtank | Ignored: False
+    * Op: MIX-100-2 | Type: mixerop | Ignored: False
+    * Op: RC203 | Type: flashtank | Ignored: False
+    * Op: K202-2 | Type: compressor | Ignored: False
+    * Op: RC204 | Type: flashtank | Ignored: False
+    * Op: RCY-1 | Type: recycle | Ignored: False
+    * Op: P0201 | Type: pumpop | Ignored: False
+    * Op: Converge | Type: spreadsheetop | Ignored: False
+    * Op: E2004 | Type: coolerop | Ignored: False
+    * Op: Plant To Crude-100-2 | Type: khplanttocrude | Ignored: False
+    * Op: SET-1 | Type: setop | Ignored: False
+    * Op: comp mix | Type: templateop | Ignored: False
+    * Op: MASS FLOWE BLD | Type: spreadsheetop | Ignored: False
+    * Op: Seperation | Type: templateop | Ignored: False
+    * Op: A-0208 | Type: coolerop | Ignored: False
+    * Op: P0203AB | Type: pumpop | Ignored: False
+    * Op: E0208 | Type: coolerop | Ignored: False
+    * Op: K201 | Type: compressor | Ignored: False
+    * Op: K202-1 | Type: compressor | Ignored: False
+    * Op: MIX-110 | Type: mixerop | Ignored: False
+    * Op: P0208 | Type: pumpop | Ignored: False
+    * Op: E2006 | Type: heaterop | Ignored: False
+    * Op: MIX-101-2 | Type: mixerop | Ignored: False
+    * Op: TEE-101-2 | Type: teeop | Ignored: False
+    * Op: TEE05 | Type: teeop | Ignored: False
+    * Op: RCY04 | Type: recycle | Ignored: False
+    * Op: TEE-106 | Type: teeop | Ignored: False
+    * Op: TEE-107 | Type: teeop | Ignored: False
+    * Op: E0209 | Type: heaterop | Ignored: False
+    * Op: RCY06 | Type: recycle | Ignored: False
+    * Op: E0212 | Type: coolerop | Ignored: False
+    * Op: P0204 | Type: pumpop | Ignored: False
+    * Op: TEE07 | Type: teeop | Ignored: False
+    * Op: DR207 | Type: sep3op | Ignored: False
+    * Op: DR208 | Type: sep3op | Ignored: False
+    * Op: E0210 | Type: heaterop | Ignored: False
+    * Op: BAL-1 | Type: balanceop | Ignored: False
+    * Op: T0003 | Type: reboiledabsorber | Ignored: False
+      [Column Specs] count = 8
+        - Spec 'Ovhd Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Boilup Ratio': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec '35__Main TS Temperature': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec '1__Main TS Temperature': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Reboiler Temperature': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'C8 Aromatics By Wt': Active=True | Goal=26.415686880918717 | Current=None | Error=-32767.0
+      [TraySection 'Main TS'] NumberOfTrays=35
+        Sample Trays: T1=99.84C, T9=125.09C, T18=132.6C, T32=182.27C, T35=204.13C
+        Pressure range: [881.0, -32767.0] kPa
+      === FLOWSHEET: T0003 (T0003) (FluidPackage=Basis-1) ===
+        [MaterialStreams] count = 7
+          - C0201TOP                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - DPB51                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - DPB52                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0201_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C201_FEED                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0201_TOP_REFLUX             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        [EnergyStreams] count = 1
+          - C0201_REB                    | HeatFlow=-32767.0 kW
+        [Operations] count = 2
+          * Op: Main TS | Type: traysection | Ignored: False
+          * Op: Reboiler | Type: bpreboiler | Ignored: False
+    * Op: T0004 | Type: reboiledabsorber | Ignored: False
+      [Column Specs] count = 10
+        - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Boilup Ratio': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec '1__Main TS Temperature': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec '30__Main TS Temperature': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'C0202 TOP Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'C0202_Bott Draw Rate': Active=False | Goal=4.55 | Current=None | Error=-32767.0
+        - Spec '8__Main TS Temperature': Active=False | Goal=68.97625 | Current=None | Error=-0.005810310320602298
+        - Spec 'Reboiler Temperature': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+        - Spec 'C5 Paraffins By Mol': Active=True | Goal=0.07515212133849693 | Current=None | Error=-32767.0
+      [TraySection 'Main TS'] NumberOfTrays=30
+        Sample Trays: T1=56.65C, T9=66.56C, T18=78.02C, T30=130.07C
+        Pressure range: [988.0, -32767.0] kPa
+      === FLOWSHEET: T0004 (T0004) (FluidPackage=Basis-1) ===
+        [MaterialStreams] count = 7
+          - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0202_Bott                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0202_feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0202_TOP_Reflux             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          - C0202 TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        [EnergyStreams] count = 1
+          - C0202_REB_Q                  | HeatFlow=-32767.0 kW
+        [Operations] count = 2
+          * Op: Main TS | Type: traysection | Ignored: False
+          * Op: Reboiler | Type: bpreboiler | Ignored: False
+    * Op: INPUTS1 | Type: spreadsheetop | Ignored: False
+    * Op: E2005 | Type: coolerop | Ignored: False
+    * Op: 进料组成对比 | Type: spreadsheetop | Ignored: False
+    * Op: E2002 | Type: coolerop | Ignored: False
+    * Op: E2003 | Type: coolerop | Ignored: False
+    * Op: RCY05 | Type: recycle | Ignored: False
+    * Op: 操作参数 | Type: spreadsheetop | Ignored: False
+    * Op: 产品性质 | Type: spreadsheetop | Ignored: False
+    * Op: 物料平衡 | Type: spreadsheetop | Ignored: False
+    * Op: MIX-107 | Type: mixerop | Ignored: False
+    * Op: RCY-3 | Type: recycle | Ignored: False
+    * Op: RC201 | Type: flashtank | Ignored: False
+    * Op: X-100 | Type: fractop | Ignored: False
+    * Op: E0006 | Type: coolerop | Ignored: False
+    * Op: V-100 | Type: sep3op | Ignored: False
+    * Op: P-100 | Type: pumpop | Ignored: False
+    * Op: TEE-109 | Type: teeop | Ignored: False
+    * Op: RCY-4 | Type: recycle | Ignored: False
+    * Op: E0005 | Type: coolerop | Ignored: False
+    * Op: SET-2 | Type: setop | Ignored: False
+    * Op: SET-3 | Type: setop | Ignored: False
+    * Op: Plant To Crude-103-4-2 | Type: khplanttocrude | Ignored: False
+    * Op: X-101 | Type: fractop | Ignored: False
+    * Op: MIX-108 | Type: mixerop | Ignored: False
+    * Op: DR101 | Type: flashtank | Ignored: False
+    * Op: E0000 | Type: heaterop | Ignored: False
+    * Op: P-101 | Type: pumpop | Ignored: False
+    * Op: E0001 | Type: heaterop | Ignored: False
+    * Op: FU101 | Type: heaterop | Ignored: False
+    * Op: DR102 | Type: sep3op | Ignored: False
+    * Op: MIX-109 | Type: mixerop | Ignored: False
+    * Op: E0007 | Type: coolerop | Ignored: False
+    * Op: MIX-111 | Type: mixerop | Ignored: False
+    * Op: K-100 | Type: compressor | Ignored: False
+    * Op: E-0203 | Type: heatexop | Ignored: False
+    * Op: E-103 | Type: coolerop | Ignored: False
+    * Op: SET-4 | Type: setop | Ignored: False
+    * Op: Naphtha Reformer | Type: khrefsim | Ignored: False
+    * Op: Naphtha Reformer-Meter | Type: meteroperation | Ignored: False
+    * Op: Feed Mixer-3 | Type: mixerop | Ignored: False
+    * Op: Stabilized Gas-Meter | Type: meteroperation | Ignored: False
+    * Op: LPG-Meter | Type: meteroperation | Ignored: False
+    * Op: Reformate-Meter | Type: meteroperation | Ignored: False
+    * Op: Fresh Feed 1-Meter | Type: meteroperation | Ignored: False
+    * Op: Net Gas-Meter | Type: meteroperation | Ignored: False
+    * Op: Naphtha Reformer-CalibrationStream-2-Meter | Type: meteroperation | Ignored: False
+    * Op: RCY-5 | Type: recycle | Ignored: False
+    * Op: K101 | Type: compressor | Ignored: False
+    * Op: TEE-110 | Type: teeop | Ignored: False
+    * Op: 产品性质-sheet | Type: spreadsheetop | Ignored: False
+    * Op: 能耗 | Type: spreadsheetop | Ignored: False
+    === FLOWSHEET: C0301 (COL1) (FluidPackage=Basis-1) ===
+      [MaterialStreams] count = 6
+        - Reflux                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - To Condenser                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0301_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0301_Top_Oil                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0301_Gas                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0301_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 1
+        - Q-Cond-C0301                 | HeatFlow=-32767.0 kW
+      [Operations] count = 2
+        * Op: Condenser | Type: partialcondenser | Ignored: False
+        * Op: Main TS | Type: traysection | Ignored: False
+    === FLOWSHEET: C0501 (COL2) (FluidPackage=Basis-1) ===
+      [MaterialStreams] count = 28
+        - Reflux                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - To Condenser                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501_Top_Oil                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501_Top_Gas                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501_Strip_Steam            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS1_Draw                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS1_Return                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - CDU_Cut1                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS1_BoilUp                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS1_ToReb                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS2_Draw                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS2_Return                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - CDU_Cut2                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS2_Steam                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS3_Draw                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS3_Return                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - CDU_Cut3                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SS3_Steam                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_1_Draw                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_1_Return                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_2_Draw                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_2_Return                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_3_Draw                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_3_Return                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - CDU_Cut4                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - CDU_SW                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 5
+        - Q-Cond-C0501                 | HeatFlow=-32767.0 kW
+        - SS1_Energy                   | HeatFlow=-32767.0 kW
+        - PA_1_Q-Cooler                | HeatFlow=-32767.0 kW
+        - PA_2_Q-Cooler                | HeatFlow=-32767.0 kW
+        - PA_3_Q-Cooler                | HeatFlow=-32767.0 kW
+      [Operations] count = 9
+        * Op: Condenser | Type: condenser3op | Ignored: False
+        * Op: Main TS | Type: traysection | Ignored: False
+        * Op: SS1 | Type: traysection | Ignored: False
+        * Op: SS1_Reb | Type: bpreboiler | Ignored: False
+        * Op: SS2 | Type: traysection | Ignored: False
+        * Op: SS3 | Type: traysection | Ignored: False
+        * Op: PA_1_Cooler | Type: coolerop | Ignored: False
+        * Op: PA_2_Cooler | Type: coolerop | Ignored: False
+        * Op: PA_3_Cooler | Type: coolerop | Ignored: False
+    === FLOWSHEET: C0701 (COL3) (FluidPackage=Basis-1) ===
+      [MaterialStreams] count = 15
+        - C0701_Strip_Steam            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0701_Top                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0701_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TopStagePA_Draw              | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TopStagePA_Return            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0701_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - VDU_Cut1                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_1_Draw_1                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_1_Return_1                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_2_Draw_1                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - PA_2_Return_1                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - VDU_Cut2                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - VDU_Cut3                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - VDU_Cut4                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - CDU_Cut4                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 3
+        - TopStagePA_Q-Cooler          | HeatFlow=-32767.0 kW
+        - PA_1_Q-Cooler_1              | HeatFlow=-32767.0 kW
+        - PA_2_Q-Cooler_1              | HeatFlow=-32767.0 kW
+      [Operations] count = 4
+        * Op: TS-1 | Type: traysection | Ignored: False
+        * Op: TopStagePA_Cooler | Type: coolerop | Ignored: False
+        * Op: PA_1_Cooler_1 | Type: coolerop | Ignored: False
+        * Op: PA_2_Cooler_1 | Type: coolerop | Ignored: False
+    === FLOWSHEET: C0302 (COL4) (FluidPackage=Basis-1) ===
+      [MaterialStreams] count = 8
+        - Reflux                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - To Condenser                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0302_Gas                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0302_Top_Oil                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0302_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0302_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 2
+        - Q-Cond-C0302                 | HeatFlow=-32767.0 kW
+        - Q-Reb-C0302                  | HeatFlow=-32767.0 kW
+      [Operations] count = 3
+        * Op: Main TS | Type: traysection | Ignored: False
+        * Op: Condenser | Type: partialcondenser | Ignored: False
+        * Op: Reboiler | Type: bpreboiler | Ignored: False
+    === FLOWSHEET: T0001 (T0001) (FluidPackage=Basis-1) ===
+      [MaterialStreams] count = 10
+        - HST04                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - HST01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - HSB01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - HSG01                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - HS002                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0101_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SW202                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - F0012                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 2
+        - Q0005                        | HeatFlow=-32767.0 kW
+        - Q-Reb-C0101                  | HeatFlow=-32767.0 kW
+      [Operations] count = 3
+        * Op: T0001 | Type: traysection | Ignored: False
+        * Op: Condenser | Type: condenser3op | Ignored: False
+        * Op: Reboiler | Type: bpreboiler | Ignored: False
+    === FLOWSHEET: T0002 (T0002) (FluidPackage=Basis-1) ===
+      [MaterialStreams] count = 7
+        - C0102_Top                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0102_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 1                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0102_Bottoms                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - HFTR2                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 1
+        - Q-Reb_C0102                  | HeatFlow=-32767.0 kW
+      [Operations] count = 3
+        * Op: Main TS | Type: traysection | Ignored: False
+        * Op: TEE-100 | Type: teeop | Ignored: False
+        * Op: E-100 | Type: heaterop | Ignored: False
+    === FLOWSHEET: comp mix (comp mix) (FluidPackage=Basis-2) ===
+      [MaterialStreams] count = 59
+        - H2                           | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): Hydrogen:1.00000
+        - Methane                      | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): Methane:1.00000
+        - Ethane                       | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): Ethane:1.00000
+        - Propane                      | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): Propane:1.00000
+        - iC4                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): iC4_1*:1.00000
+        - nC4                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): nC4_1*:1.00000
+        - C4=                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C4O_1*:1.00000
+        - iC5                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): iC5_1*:1.00000
+        - nC5                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): nC5_1*:1.00000
+        - CC5                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): CP_1*:1.00000
+        - C5=                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C5O_1*:1.00000
+        - C5 Minus                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C6P                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 5/5): 2MP_1*:0.31697, nC6_1*:0.31389, 3MP_1*:0.24005, 22DMB_1*:0.06460, 23DMB_1*:0.06450
+        - C6=                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C6O_1*:1.00000
+        - C6N                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 2/2): MCP_1*:0.92620, CH_1*:0.07380
+        - C6A                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): BZ_1*:1.00000
+        - C6 Total                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C7P                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 9/9): 3Mhex_1*:0.29283, 2Mhex_1*:0.24182, nC7_1*:0.23193, 23DMP_1*:0.08700, 24DMP_1*:0.04470, 22DMP_1*:0.03520, 33DMP_1*:0.03310, 3EP_1*:0.02860, 223DMB_1*:0.00481
+        - C7=                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C7O_1*:1.00000
+        - C7N                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 3/3): DiMCP_1*:0.72826, MCH_1*:0.16304, ECP_1*:0.10870
+        - C7A                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): Tol_1*:1.00000
+        - C7 Total                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C8P                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 5/5): 24DMhex_1*:0.29489, 3Mhep_1*:0.22899, nC8_1*:0.19457, 2Mhep_1*:0.18835, 4Mhep_1*:0.09320
+        - C8=                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C8O_1*:1.00000
+        - C8N                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): TriMCP_1*:1.00000
+        - C8A                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 4/4): MX_1*:0.38887, OX_1*:0.27844, PX_1*:0.18527, EB_1*:0.14743
+        - C8 Total                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C9P                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 2/2): C9IP_1*:0.81329, C9np_1*:0.18671
+        - C9=                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C9O_1*:1.00000
+        - C9N                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C9N_1*:1.00000
+        - C9A                          | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 9/9): 124TMB_1*:0.34233, 13MEB_1*:0.18647, 135TMB_1*:0.10681, 14MEB_1*:0.08380, 12MEB_1*:0.08030, npb_1*:0.07690, 123TMB_1*:0.06960, Indane:0.03430, Cumene:0.01950
+        - C9 Total                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C10=                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C10O_1*:1.00000
+        - C10N                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C10N_1*:1.00000
+        - C10A                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 4/4): MePrBz_1*:0.39350, DMEB_1*:0.30646, TetraMBz_1*:0.28674, ButylBz_1*:0.01330
+        - C10 Total                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C11P                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C11p_1*:1.00000
+        - C11=                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): 1-Undecene:1.00000
+        - C11N                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C11N_1*:1.00000
+        - C11A                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C11A_1*:1.00000
+        - C11 Total                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C12P                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): n-C12:1.00000
+        - C12=                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): 1-Dodecene:1.00000
+        - C12N                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): BiCycloHexyl:1.00000
+        - C12A                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 2/2): DIPB_1*:0.50000, C12A_1*:0.50000
+        - C12 Total                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C13P                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): n-C13:1.00000
+        - C13=                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): 1-Tridecene:1.00000
+        - C13N                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C13 Naphthenes:1.00000
+        - C13A                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): n-Heptyl-BZ:1.00000
+        - C13 Total                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C14P                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): n-C14:1.00000
+        - C14=                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): 1-Tetradecen:1.00000
+        - C14A                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): 1245-E-BZ:1.00000
+        - C14N                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): DiaMantane:1.00000
+        - C14 Total                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 1                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C10P                         | T=20.45454286154734 C | P=2501.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C10np_1*:1.00000
+        - SeperationFeed               | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 1
+        - Q-100                        | HeatFlow=-32767.0 kW
+      [Operations] count = 14
+        * Op: C5 Mix | Type: mixerop | Ignored: False
+        * Op: C6 Mix | Type: mixerop | Ignored: False
+        * Op: C7 Mix | Type: mixerop | Ignored: False
+        * Op: C8 Mix | Type: mixerop | Ignored: False
+        * Op: C9 Mix | Type: mixerop | Ignored: False
+        * Op: C10 Mix | Type: mixerop | Ignored: False
+        * Op: C11 Mix | Type: mixerop | Ignored: False
+        * Op: C12 Mix | Type: mixerop | Ignored: False
+        * Op: C13 Mix | Type: mixerop | Ignored: False
+        * Op: C14 Mix | Type: mixerop | Ignored: False
+        * Op: MIX-100 | Type: mixerop | Ignored: False
+        * Op: E-100 | Type: coolerop | Ignored: False
+        * Op: SET-1 | Type: setop | Ignored: False
+        * Op: SET-2 | Type: setop | Ignored: False
+    === FLOWSHEET: Seperation (Seperation) (FluidPackage=Basis-2) ===
+      [MaterialStreams] count = 125
+        - SeperationFeed               | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0401_Feed                   | T=-32767.0 C | P=2101.3250000000003 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0401_Bott                   | T=-32767.0 C | P=1001.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - toD401                       | T=-32767.0 C | P=151.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - D401Gas                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - D206Oil                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - P203AB_Out                   | T=-32767.0 C | P=301.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - toE207                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0401TopR                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0401_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0401_TOP_REFLUX             | T=33.78479689383988 C | P=301.0 kPa | MassFlow=46559.80 kg/h | VF=-32767.0
+          MassFrac (top 12/50): BZ_1*:0.18720, Tol_1*:0.13392, 2MP_1*:0.12260, nC6_1*:0.12130, 3MP_1*:0.09283, 3Mhex_1*:0.05755, 2Mhex_1*:0.05065, nC7_1*:0.03663, 22DMB_1*:0.02499, 23DMB_1*:0.02495, DiMCP_1*:0.01839, 23DMP_1*:0.01731
+        - C0401_Bottom                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 18                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - D0501 OUT                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 19                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 20                           | T=-32767.0 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO R0501                     | T=133.0001 C | P=2000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - unconverted                  | T=-32767.0 C | P=2085.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - converted olefins            | T=148.361 C | P=2009.9999999999998 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - nC4                          | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): nC4_1*:1.00000
+        - nC5                          | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): nC5_1*:1.00000
+        - nC6                          | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): nC6_1*:1.00000
+        - nC7                          | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): nC7_1*:1.00000
+        - nC8                          | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): nC8_1*:1.00000
+        - C9np                         | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C9np_1*:1.00000
+        - C10np                        | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C10np_1*:1.00000
+        - C11p                         | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): C11p_1*:1.00000
+        - C12np                        | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): n-C12:1.00000
+        - C13P                         | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): n-C13:1.00000
+        - C14P                         | T=148.361 C | P=1621.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          MassFrac (top 1/1): n-C14:1.00000
+        - converted paraffins          | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - R0501_Out                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0402_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0402_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0402_TOP_REFLUX             | T=43.49514020431684 C | P=1500.0 kPa | MassFlow=104879.95 kg/h | VF=-32767.0
+          MassFrac (top 12/33): Tol_1*:0.83473, nC7_1*:0.03083, 3Mhex_1*:0.01939, 3Mhep_1*:0.01335, DiMCP_1*:0.01259, 24DMhex_1*:0.01249, 2Mhep_1*:0.01063, nC8_1*:0.01062, 2Mhex_1*:0.01060, BZ_1*:0.01003, MCH_1*:0.00568, C7O_1*:0.00552
+        - to D0402                     | T=42.83 C | P=79.58333300000001 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 1                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 2                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO P0404                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 4                            | T=-32767.0 C | P=1500.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C7 TO E0413                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0402_R                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 7                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO C0403 FEED                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0403_TOP_REFLUX             | T=177.06177003741476 C | P=699.9999999999999 kPa | MassFlow=223572.41 kg/h | VF=-32767.0
+          MassFrac (top 12/17): MX_1*:0.40477, OX_1*:0.23444, PX_1*:0.19304, EB_1*:0.15493, C9IP_1*:0.00739, C9np_1*:0.00162, nC8_1*:0.00125, Tol_1*:0.00088, C9O_1*:0.00081, C9N_1*:0.00067, Cumene:0.00013, 3Mhep_1*:0.00003
+        - C0403_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0403_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO D0404AB                   | T=188.9533333 C | P=1500.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 5                            | T=-32767.0 C | P=1500.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - E0404_OUT                    | T=42.83 C | P=79.58333300000001 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C7 OUT                       | T=30.0 C | P=1500.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 6                            | T=177.0 C | P=600.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO P0406                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 9                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 10                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 11                           | T=-32767.0 C | P=699.9999999999999 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C8 OUT                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0403_R                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C8 TO TANK                   | T=37.65094549 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C9                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 12                           | T=45.0 C | P=349.583333 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 14                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 15                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 16                           | T=-32767.0 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 17                           | T=40.0 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C9 out                       | T=48.41 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 3                            | T=-32767.0 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 8                            | T=62.9 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - heavy component to tank      | T=36.315 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - Benzene                      | T=33.78500590159706 C | P=300.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C6 TO Gasoline               | T=-32767.0 C | P=300.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TOL                          | T=33.78500590159706 C | P=300.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - c8                           | T=-32767.0 C | P=1101.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - c7c9                         | T=47.49 C | P=1101.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - heavy aromatic               | T=47.49 C | P=1101.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C7C9OUT                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO C0606 FEED                | T=106.3358 C | P=400.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0606_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - BENENZE                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0606_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0606_TOP_REFLUX             | T=45.10205065188734 C | P=450.0 kPa | MassFlow=42502.64 kg/h | VF=-32767.0
+          MassFrac (top 12/22): BZ_1*:0.97578, 2MP_1*:0.01521, 3MP_1*:0.00805, nC6_1*:0.00032, 23DMB_1*:0.00015, 22DMB_1*:0.00015, 2Mhex_1*:0.00005, nC5_1*:0.00005, 3Mhex_1*:0.00004, iC5_1*:0.00004, C6O_1*:0.00004, 24DMP_1*:0.00002
+        - TO D0606                     | T=44.9486 C | P=146.8 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO P-0610                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - SW0001                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - D0606_gas                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - P0610_OUT                    | T=-32767.0 C | P=450.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0606_R                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO EDC                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 22                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - P0612_OUT                    | T=-32767.0 C | P=300.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0606_BOTT _C7 OUT           | T=45.0 C | P=400.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 25                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO E0613                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=7195.00 kg/h | VF=-32767.0
+        - TO P0611                     | T=34.2039 C | P=154.6 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 26                           | T=-32767.0 C | P=157.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 28                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 29                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0606_BENZE OUT              | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 凝结水                          | T=-32767.0 C | P=3500.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 1MPA水蒸汽                      | T=300.0 C | P=3500.0 kPa | MassFlow=13300.00 kg/h | VF=-32767.0
+          MassFrac (top 1/1): H2O:1.00000
+        - 水蒸气                          | T=300.0 C | P=100.0 kPa | MassFlow=7510.50 kg/h | VF=-32767.0
+          MassFrac (top 1/1): H2O:1.00000
+        - 凝结水2                         | T=-32767.0 C | P=100.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO C6hydrogen stripper       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - H2 TO REFORMATE              | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO C0501 FEED                | T=132.9471 C | P=2000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 13                           | T=42.7059 C | P=1801.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 27                           | T=34.2431 C | P=1801.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501 TOP GAS                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO T-0605                    | T=43.1624 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 23                           | T=35.6753 C | P=399.5 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C6HSTR                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501 TO COND                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501HSTG                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501-R-REFLUX               | T=39.98325803739573 C | P=1000.0 kPa | MassFlow=16304.66 kg/h | VF=-32767.0
+          MassFrac (top 12/32): iC5_1*:0.26061, nC5_1*:0.22571, 2MP_1*:0.16824, 3MP_1*:0.08666, 22DMB_1*:0.07652, nC6_1*:0.07445, BZ_1*:0.05612, 23DMB_1*:0.03767, 2Mhex_1*:0.00207, 3Mhex_1*:0.00187, MCP_1*:0.00152, 24DMP_1*:0.00135
+        - C0501_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0501 BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO D0503                     | T=39.8774 C | P=820.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 30                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 31                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 32                           | T=-32767.0 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 21                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - 24                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO E-0610                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - TO EDC TANK FROM BENZE TOP   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 41
+        - Q-101                        | HeatFlow=-32767.0 kW
+        - Q-103                        | HeatFlow=-32767.0 kW
+        - Q-104                        | HeatFlow=-32767.0 kW
+        - C0401_reb_Q                  | HeatFlow=-32767.0 kW
+        - Q-100                        | HeatFlow=-32767.0 kW
+        - Q-118                        | HeatFlow=-32767.0 kW
+        - Q-119                        | HeatFlow=-32767.0 kW
+        - C0402_REB_Q                  | HeatFlow=-32767.0 kW
+        - Q-100-2                      | HeatFlow=-32767.0 kW
+        - Q-102                        | HeatFlow=-32767.0 kW
+        - C0403_REB_Q                  | HeatFlow=-32767.0 kW
+        - Q-107                        | HeatFlow=-32767.0 kW
+        - Q-108                        | HeatFlow=-32767.0 kW
+        - Q-109                        | HeatFlow=-32767.0 kW
+        - Q-110                        | HeatFlow=-32767.0 kW
+        - Q-111                        | HeatFlow=-32767.0 kW
+        - Q-112                        | HeatFlow=-32767.0 kW
+        - Q-113                        | HeatFlow=-32767.0 kW
+        - Q-114                        | HeatFlow=-32767.0 kW
+        - Q-115                        | HeatFlow=-32767.0 kW
+        - Q-116                        | HeatFlow=-32767.0 kW
+        - Q-117                        | HeatFlow=-32767.0 kW
+        - Q-105                        | HeatFlow=-32767.0 kW
+        - REB_Q_C0606                  | HeatFlow=-32767.0 kW
+        - Q-106                        | HeatFlow=-32767.0 kW
+        - Q-120                        | HeatFlow=-32767.0 kW
+        - Q-121                        | HeatFlow=-32767.0 kW
+        - Q-122                        | HeatFlow=-32767.0 kW
+        - Q-123                        | HeatFlow=-32767.0 kW
+        - Q0613                        | HeatFlow=-32767.0 kW
+        - Q-124                        | HeatFlow=-32767.0 kW
+        - Q-126                        | HeatFlow=-32767.0 kW
+        - Q-125                        | HeatFlow=-32767.0 kW
+        - Q-127                        | HeatFlow=-32767.0 kW
+        - C0501_REB_Q                  | HeatFlow=-32767.0 kW
+        - C0501CONDQ                   | HeatFlow=-32767.0 kW
+        - Q-128                        | HeatFlow=-32767.0 kW
+        - C0501_COND                   | HeatFlow=-32767.0 kW
+        - C0501 REB Q                  | HeatFlow=-32767.0 kW
+        - Q-129                        | HeatFlow=-32767.0 kW
+        - Q-130                        | HeatFlow=-32767.0 kW
+      [Operations] count = 81
+        * Op: E207 | Type: heaterop | Ignored: False
+        * Op: C0401Cond | Type: coolerop | Ignored: False
+        * Op: D401 | Type: flashtank | Ignored: False
+        * Op: P203AB | Type: pumpop | Ignored: False
+        * Op: C0401CondTEE | Type: teeop | Ignored: False
+        * Op: C0401 | Type: reboiledabsorber | Ignored: False
+          [Column Specs] count = 7
+            - Spec 'Boilup Ratio': Active=True | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec '1__Main TS Temperature': Active=False | Goal=91.6 | Current=None | Error=0.006263105351341494
+            - Spec '70__Main TS Temperature': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Reboiler Temperature': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'B2 Draw Rate': Active=False | Goal=40.0 | Current=None | Error=-32767.0
+            - Spec 'C0401_BOTT_TOL Comp Fraction': Active=True | Goal=0.22536163251389923 | Current=None | Error=3.6757029831377933e-06
+          [TraySection 'C0401'] NumberOfTrays=70
+            Sample Trays: T1=94.73C, T9=103.74C, T18=107.75C, T32=117.54C, T45=131.02C, T50=134.55C, T55=137.87C, T62=142.74C, T70=157.26C
+            Pressure range: [150.0, -32767.0] kPa
+          === FLOWSHEET: C0401 (C0401) (FluidPackage=Basis-2) ===
+            [MaterialStreams] count = 7
+              - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - B2                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0401_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - 1                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0401_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            [EnergyStreams] count = 1
+              - C0401_reb_Q                  | HeatFlow=-32767.0 kW
+            [Operations] count = 2
+              * Op: C0401 | Type: traysection | Ignored: False
+              * Op: Reboiler | Type: bpreboiler | Ignored: False
+        * Op: RCY-1 | Type: recycle | Ignored: False
+        * Op: P-100 | Type: pumpop | Ignored: False
+        * Op: D0501 | Type: sep3op | Ignored: False
+        * Op: P-0501 | Type: pumpop | Ignored: False
+        * Op: E-0502 | Type: heaterop | Ignored: False
+        * Op: MIX-101 | Type: mixerop | Ignored: False
+        * Op: MIX-102 | Type: mixerop | Ignored: False
+        * Op: C0402 | Type: reboiledabsorber | Ignored: False
+          [Column Specs] count = 8
+            - Spec 'Ovhd Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Boilup Ratio': Active=True | Goal=0.75 | Current=None | Error=-32767.0
+            - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec '55__Main TS Temperature': Active=False | Goal=178.27636049073692 | Current=None | Error=-3.0407336953430784e-07
+            - Spec '1__Main TS Temperature': Active=False | Goal=125.518958 | Current=None | Error=0.004185488680826324
+            - Spec 'C0402_BOTT Draw Rate': Active=False | Goal=29.22222222222222 | Current=None | Error=-32767.0
+            - Spec 'C0402_BOTT Comp Fraction': Active=True | Goal=0.0004451601686699485 | Current=None | Error=1.1942127980321117e-07
+          [TraySection 'Main TS'] NumberOfTrays=55
+            Sample Trays: T1=127.61C, T9=129.97C, T18=131.68C, T32=154.1C, T45=169.43C, T50=171.56C, T55=178.28C, T55=178.28C
+            Pressure range: [170.0, -32767.0] kPa
+          === FLOWSHEET: C0402 (C0402) (FluidPackage=Basis-2) ===
+            [MaterialStreams] count = 7
+              - C0402_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0402_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0401_Bott                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0402_TOP_REFLUX             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            [EnergyStreams] count = 1
+              - C0402_REB_Q                  | HeatFlow=-32767.0 kW
+            [Operations] count = 2
+              * Op: Main TS | Type: traysection | Ignored: False
+              * Op: Reboiler | Type: bpreboiler | Ignored: False
+        * Op: E0404 | Type: coolerop | Ignored: False
+        * Op: D0402 | Type: sep3op | Ignored: False
+        * Op: P0404 | Type: pumpop | Ignored: False
+        * Op: TEE-100 | Type: teeop | Ignored: False
+        * Op: D0404AB | Type: flashtank | Ignored: False
+        * Op: C0403 | Type: reboiledabsorber | Ignored: False
+          [Column Specs] count = 10
+            - Spec 'Ovhd Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Boilup Ratio': Active=True | Goal=0.75 | Current=None | Error=-32767.0
+            - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec '100__Main TS Temperature': Active=True | Goal=270.18747856986454 | Current=None | Error=4.52350302339255e-07
+            - Spec '1__Main TS Temperature': Active=False | Goal=218.5 | Current=None | Error=-0.0027559753151419953
+            - Spec 'C0403_BOTT Draw Rate': Active=False | Goal=2.4874807100000003 | Current=None | Error=-32767.0
+            - Spec 'C9 Rate': Active=False | Goal=12.166666666666666 | Current=None | Error=-32767.0
+            - Spec '10__Main TS Temperature': Active=False | Goal=218.1 | Current=None | Error=0.0006163487138867936
+            - Spec 'C9 Comp Fraction': Active=True | Goal=0.269408450493534 | Current=None | Error=-2.3880064143655174e-14
+          [TraySection 'Main TS'] NumberOfTrays=100
+            Sample Trays: T1=217.12C, T9=218.3C, T18=219.17C, T32=220.35C, T45=222.92C, T50=226.85C, T55=229.07C, T62=230.35C, T100=270.19C
+            Pressure range: [557.0, -32767.0] kPa
+          === FLOWSHEET: C0403 (C0403) (FluidPackage=Basis-2) ===
+            [MaterialStreams] count = 8
+              - C0403_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0403_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0403_TOP_REFLUX             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - 8                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C9                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            [EnergyStreams] count = 1
+              - C0403_REB_Q                  | HeatFlow=-32767.0 kW
+            [Operations] count = 2
+              * Op: Main TS | Type: traysection | Ignored: False
+              * Op: Reboiler | Type: bpreboiler | Ignored: False
+        * Op: RCY-2 | Type: recycle | Ignored: False
+        * Op: P-0403 | Type: pumpop | Ignored: False
+        * Op: E-0409/E-0414 | Type: heaterop | Ignored: False
+        * Op: E-101 | Type: coolerop | Ignored: False
+        * Op: D0403 | Type: sep3op | Ignored: False
+        * Op: P0406 | Type: pumpop | Ignored: False
+        * Op: A-0402 | Type: aircoolerop | Ignored: False
+        * Op: E0413 | Type: coolerop | Ignored: False
+        * Op: TEE-101 | Type: teeop | Ignored: False
+        * Op: RCY-3 | Type: recycle | Ignored: False
+        * Op: E0407 | Type: coolerop | Ignored: False
+        * Op: E-100 | Type: heaterop | Ignored: False
+        * Op: D0405 | Type: flashtank | Ignored: False
+        * Op: P0407AB | Type: pumpop | Ignored: False
+        * Op: E0410 | Type: coolerop | Ignored: False
+        * Op: A-0404 | Type: aircoolerop | Ignored: False
+        * Op: P0405 | Type: pumpop | Ignored: False
+        * Op: A0403 | Type: aircoolerop | Ignored: False
+        * Op: E-0411 | Type: coolerop | Ignored: False
+        * Op: C0501 | Type: fractop | Ignored: False
+        * Op: X-101 | Type: fractop | Ignored: False
+        * Op: SET-1 | Type: setop | Ignored: False
+        * Op: MIX-100 | Type: mixerop | Ignored: False
+        * Op: MIX-103 | Type: mixerop | Ignored: False
+        * Op: C0606 | Type: reboiledabsorber | Ignored: False
+          [Column Specs] count = 12
+            - Spec 'C7 OUT': Active=False | Goal=2.2222222222222223 | Current=None | Error=-32767.0
+            - Spec 'Boilup Ratio': Active=True | Goal=0.75 | Current=None | Error=-32767.0
+            - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec '1__Main TS Temperature': Active=False | Goal=89.1999 | Current=None | Error=0.009326383303102745
+            - Spec '57__Main TS Temperature': Active=True | Goal=134.4 | Current=None | Error=2.4768392563601083e-09
+            - Spec 'C0606_offgas Comp Flow': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'BENENZE Comp Fraction': Active=True | Goal=0.999 | Current=None | Error=3.3984896148473547e-07
+            - Spec 'BENENZE Draw Rate': Active=False | Goal=1.6666666666666665 | Current=None | Error=-32767.0
+            - Spec 'Reboiler Temperature': Active=False | Goal=131.2384 | Current=None | Error=0.00634721846647642
+            - Spec 'C0606_BOTT Comp Fraction': Active=False | Goal=0.9994 | Current=None | Error=-0.31282594703122474
+            - Spec '5__Main TS Temperature': Active=False | Goal=90.3107 | Current=None | Error=0.009264941102684362
+            - Spec '20__Main TS Temperature': Active=False | Goal=93.0541 | Current=None | Error=0.008438003113787318
+          [TraySection 'Main TS'] NumberOfTrays=57
+            Sample Trays: T1=93.86C, T9=95.58C, T18=96.97C, T32=100.85C, T45=127.67C, T50=132.56C, T55=134.02C, T57=134.4C
+            Pressure range: [153.0, -32767.0] kPa
+          === FLOWSHEET: C0606 (COL5) (FluidPackage=Basis-2) ===
+            [MaterialStreams] count = 8
+              - C0606_offgas                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0606_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - TO C0606 FEED                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - BENENZE                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0606_TOP_REFLUX             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            [EnergyStreams] count = 1
+              - REB_Q_C0606                  | HeatFlow=-32767.0 kW
+            [Operations] count = 2
+              * Op: Main TS | Type: traysection | Ignored: False
+              * Op: Reboiler | Type: bpreboiler | Ignored: False
+        * Op: RCY-4 | Type: recycle | Ignored: False
+        * Op: A-0604 | Type: coolerop | Ignored: False
+        * Op: D-0606 | Type: sep3op | Ignored: False
+        * Op: P-0610 | Type: pumpop | Ignored: False
+        * Op: TEE-102 | Type: teeop | Ignored: False
+        * Op: E-0603 | Type: heaterop | Ignored: False
+        * Op: P-0612 | Type: pumpop | Ignored: False
+        * Op: E-0604/A0404 | Type: coolerop | Ignored: False
+        * Op: TEE-103 | Type: teeop | Ignored: False
+        * Op: E0613 | Type: coolerop | Ignored: False
+        * Op: P-0611 | Type: pumpop | Ignored: False
+        * Op: MIX-104 | Type: mixerop | Ignored: False
+        * Op: T-0603/T-0604 | Type: flashtank | Ignored: False
+        * Op: E-103 | Type: heaterop | Ignored: False
+        * Op: SET-2 | Type: setop | Ignored: False
+        * Op: E-105 | Type: heaterop | Ignored: False
+        * Op: D-0502 | Type: flashtank | Ignored: False
+        * Op: E0504A/B | Type: heaterop | Ignored: False
+        * Op: A-0501 | Type: aircoolerop | Ignored: False
+        * Op: E-0503 | Type: coolerop | Ignored: False
+        * Op: C-0501 | Type: distillation | Ignored: False
+          [Column Specs] count = 11
+            - Spec 'Reflux Ratio': Active=False | Goal=10.0 | Current=None | Error=3.8990447145100924
+            - Spec 'Reflux Rate': Active=True | Goal=11.11111111111111 | Current=None | Error=-32767.0
+            - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Vent Rate': Active=False | Goal=0.007026988295440511 | Current=None | Error=-32767.0
+            - Spec '1__Main TS Temperature': Active=False | Goal=103.3781 | Current=None | Error=0.036805199762529044
+            - Spec 'Reboiler Temperature': Active=False | Goal=165.3438 | Current=None | Error=0.00016473088333543727
+            - Spec '20__Main TS Temperature': Active=True | Goal=163.649 | Current=None | Error=2.4740671555036895e-06
+            - Spec 'Condenser Temperature': Active=False | Goal=39.8774 | Current=None | Error=0.15299473636449507
+            - Spec 'Reboiler Boilup Ratio': Active=True | Goal=0.38 | Current=None | Error=-32767.0
+            - Spec 'C0501 BOTT_ OUT Draw Rate': Active=False | Goal=18.203027777777777 | Current=None | Error=-32767.0
+          [TraySection 'Main TS'] NumberOfTrays=20
+            Sample Trays: T1=121.78C, T9=155.56C, T18=159.37C, T20=163.65C
+            Pressure range: [-32767.0, -32767.0] kPa
+          === FLOWSHEET: C-0501 (C-0501) (FluidPackage=Basis-2) ===
+            [MaterialStreams] count = 7
+              - Reflux                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - To Condenser                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0501 BOTT_ OUT              | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0501 TOP GAS                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            [EnergyStreams] count = 2
+              - C0501_COND _Q                | HeatFlow=-32767.0 kW
+              - C0501_REB_Q                  | HeatFlow=-32767.0 kW
+            [Operations] count = 3
+              * Op: Main TS | Type: traysection | Ignored: False
+              * Op: Condenser | Type: partialcondenser | Ignored: False
+              * Op: Reboiler | Type: bpreboiler | Ignored: False
+        * Op: A-0503 | Type: aircoolerop | Ignored: False
+        * Op: Aromatics extraction | Type: templateop | Ignored: False
+        * Op: E-106 | Type: coolerop | Ignored: False
+        * Op: Reaction Balance | Type: spreadsheetop | Ignored: False
+        * Op: X-100 | Type: fractop | Ignored: False
+        * Op: E-0505 | Type: coolerop | Ignored: False
+        * Op: SET-3 | Type: setop | Ignored: False
+        * Op: SET-4 | Type: setop | Ignored: False
+        * Op: C0501-1 | Type: reboiledabsorber | Ignored: False
+          [Column Specs] count = 8
+            - Spec 'Ovhd Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Boilup Ratio': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+            - Spec 'C0501 BOTT Draw Rate': Active=True | Goal=18.055555555555554 | Current=None | Error=0.0
+            - Spec '1__Main TS Temperature': Active=False | Goal=103.3781 | Current=None | Error=0.05787887347432357
+            - Spec '20__Main TS Temperature': Active=False | Goal=163.649 | Current=None | Error=0.0012821982638862436
+            - Spec 'Reboiler Temperature': Active=False | Goal=165.3438 | Current=None | Error=0.0034667309113928014
+            - Spec 'Reboiler Boilup Ratio': Active=True | Goal=0.8 | Current=None | Error=-32767.0
+          [TraySection 'Main TS'] NumberOfTrays=20
+            Sample Trays: T1=132.32C, T9=157.91C, T18=160.4C, T20=164.29C
+            Pressure range: [837.3, -32767.0] kPa
+          === FLOWSHEET: C0501-1 (C0501-1) (FluidPackage=Basis-2) ===
+            [MaterialStreams] count = 7
+              - C0501_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0501 BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - C0501-R-REFLUX               | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - TO C0501 FEED                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            [EnergyStreams] count = 1
+              - C0501 REB Q                  | HeatFlow=-32767.0 kW
+            [Operations] count = 2
+              * Op: Main TS | Type: traysection | Ignored: False
+              * Op: Reboiler | Type: bpreboiler | Ignored: False
+        * Op: E0505 | Type: coolerop | Ignored: False
+        * Op: D-0503 | Type: flashtank | Ignored: False
+        * Op: P-0502 | Type: pumpop | Ignored: False
+        * Op: RCY-5 | Type: recycle | Ignored: False
+        * Op: TEE-104 | Type: teeop | Ignored: False
+        * Op: RCY-6 | Type: recycle | Ignored: False
+        === FLOWSHEET: C0401 (C0401) (FluidPackage=Basis-2) ===
+          [MaterialStreams] count = 7
+            - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - B2                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0401_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - 1                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0401_Feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          [EnergyStreams] count = 1
+            - C0401_reb_Q                  | HeatFlow=-32767.0 kW
+          [Operations] count = 2
+            * Op: C0401 | Type: traysection | Ignored: False
+            * Op: Reboiler | Type: bpreboiler | Ignored: False
+        === FLOWSHEET: C0402 (C0402) (FluidPackage=Basis-2) ===
+          [MaterialStreams] count = 7
+            - C0402_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0402_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0401_Bott                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0402_TOP_REFLUX             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          [EnergyStreams] count = 1
+            - C0402_REB_Q                  | HeatFlow=-32767.0 kW
+          [Operations] count = 2
+            * Op: Main TS | Type: traysection | Ignored: False
+            * Op: Reboiler | Type: bpreboiler | Ignored: False
+        === FLOWSHEET: C0403 (C0403) (FluidPackage=Basis-2) ===
+          [MaterialStreams] count = 8
+            - C0403_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0403_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0403_TOP_REFLUX             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - 8                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C9                           | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          [EnergyStreams] count = 1
+            - C0403_REB_Q                  | HeatFlow=-32767.0 kW
+          [Operations] count = 2
+            * Op: Main TS | Type: traysection | Ignored: False
+            * Op: Reboiler | Type: bpreboiler | Ignored: False
+        === FLOWSHEET: C0606 (COL5) (FluidPackage=Basis-2) ===
+          [MaterialStreams] count = 8
+            - C0606_offgas                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0606_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - TO C0606 FEED                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - BENENZE                      | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0606_TOP_REFLUX             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          [EnergyStreams] count = 1
+            - REB_Q_C0606                  | HeatFlow=-32767.0 kW
+          [Operations] count = 2
+            * Op: Main TS | Type: traysection | Ignored: False
+            * Op: Reboiler | Type: bpreboiler | Ignored: False
+        === FLOWSHEET: C-0501 (C-0501) (FluidPackage=Basis-2) ===
+          [MaterialStreams] count = 7
+            - Reflux                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - To Condenser                 | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0501 BOTT_ OUT              | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0501 TOP GAS                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          [EnergyStreams] count = 2
+            - C0501_COND _Q                | HeatFlow=-32767.0 kW
+            - C0501_REB_Q                  | HeatFlow=-32767.0 kW
+          [Operations] count = 3
+            * Op: Main TS | Type: traysection | Ignored: False
+            * Op: Condenser | Type: partialcondenser | Ignored: False
+            * Op: Reboiler | Type: bpreboiler | Ignored: False
+        === FLOWSHEET: Aromatics extraction (Aromatics extraction) (FluidPackage=Basis-3) ===
+          [MaterialStreams] count = 33
+            - TO T-0605                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - 1                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - 2                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - 3                            | T=-32767.0 C | P=1000.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C6 fraction TO  C0601 FEED   | T=104.0 C | P=300.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - lean solvent                 | T=142.9929 C | P=800.0 kPa | MassFlow=193340.00 kg/h | VF=0.0
+              MassFrac (top 1/1): SULFOLANE:1.00000
+            - To E0610                     | T=114.1663 C | P=900.0 kPa | MassFlow=199840.00 kg/h | VF=0.0
+              MassFrac (top 2/2): SULFOLANE:0.96747, H2O:0.03253
+            - to A-0601                    | T=108.8074 C | P=900.0 kPa | MassFlow=199840.00 kg/h | VF=0.0
+              MassFrac (top 2/2): SULFOLANE:0.96747, H2O:0.03253
+            - Water_of  c0601_top water    | T=142.99289999999996 C | P=800.0 kPa | MassFlow=6500.00 kg/h | VF=0.0
+              MassFrac (top 1/1): H2O:1.00000
+            - solvent_circle               | T=142.99289999999962 C | P=800.0 kPa | MassFlow=199840.00 kg/h | VF=0.0
+              MassFrac (top 2/2): SULFOLANE:0.96747, H2O:0.03253
+            - TO C0601 SOLVENT             | T=93.40394354537534 C | P=900.0 kPa | MassFlow=199840.00 kg/h | VF=0.0
+              MassFrac (top 2/2): SULFOLANE:0.96747, H2O:0.03253
+            - 4                            | T=93.4033 C | P=949.9999999999999 kPa | MassFlow=199840.00 kg/h | VF=0.0
+              MassFrac (top 2/2): SULFOLANE:0.96747, H2O:0.03253
+            - c0601_bott                   | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - wate to c0604                | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Raffinate oil                | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0601_TOP _REFLUX            | T=38.6239 C | P=900.0 kPa | MassFlow=13590.00 kg/h | VF=0.0
+              MassFrac (top 10/10): SULFOLANE:0.79169, nC6_1*:0.06533, 2MP_1*:0.05732, 3MP_1*:0.04400, H2O:0.01539, 23DMB_1*:0.01161, 22DMB_1*:0.01106, MCP_1*:0.00214, C6O_1*:0.00128, CH_1*:0.00016
+            - C0601 TOP                    | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0601 BOTT                   | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0602_BOTT                   | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - TO E-0610                    | T=-32767.0 C | P=162.2876 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - D-0603_water                 | T=-32767.0 C | P=162.2876 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - T0 C0602 FEED                | T=152.8602 C | P=181.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - 5                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - TO C-0603                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - TO E-0603                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C-0603 _in                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - water                        | T=-32767.0 C | P=1801.325 kPa | MassFlow=270.02 kg/h | VF=-32767.0
+              MassFrac (top 1/1): H2O:1.00000
+            - TO E-0608                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C-0603 REFLUX                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - E0609 steam                  | T=116.45649999999995 C | P=300.225 kPa | MassFlow=3873392.91 kg/h | VF=0.0
+              MassFrac (top 4/4): SULFOLANE:0.82357, H2O:0.17630, C7O_1*:0.00007, BZ_1*:0.00006
+            - 6                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - 7                            | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - TO EDC TANK FROM C0606 TOP RECYCLE | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          [EnergyStreams] count = 13
+            - Q-100                        | HeatFlow=-32767.0 kW
+            - Q-101                        | HeatFlow=-32767.0 kW
+            - Q-102                        | HeatFlow=-3229.446931133076 kW
+            - Q-103                        | HeatFlow=-587.8054161774635 kW
+            - c0601_cond_Q                 | HeatFlow=-32767.0 kW
+            - C0601_REB_Q                  | HeatFlow=-32767.0 kW
+            - C0601 REB Q                  | HeatFlow=-32767.0 kW
+            - C0602_COND_Q                 | HeatFlow=-32767.0 kW
+            - C0602_REB_Q                  | HeatFlow=-32767.0 kW
+            - Q-104                        | HeatFlow=-32767.0 kW
+            - Q-105                        | HeatFlow=-32767.0 kW
+            - Q-106                        | HeatFlow=-32767.0 kW
+            - Q-107                        | HeatFlow=-32767.0 kW
+          [Operations] count = 22
+            * Op: T-0605 | Type: flashtank | Ignored: False
+            * Op: P0601 | Type: pumpop | Ignored: False
+            * Op: E-0601 | Type: heaterop | Ignored: False
+            * Op: C-0601 | Type: distillation | Ignored: False
+              [Column Specs] count = 11
+                - Spec 'Reflux Ratio': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Reflux Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Distillate Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec '1__Main TS Temperature': Active=False | Goal=84.5926 | Current=None | Error=0.02332887935591691
+                - Spec '76__Main TS Temperature': Active=False | Goal=174.6583 | Current=None | Error=0.31120241632069623
+                - Spec 'Condenser Temperature': Active=False | Goal=38.6239 | Current=None | Error=0.10334397513131602
+                - Spec 'c0601_bott Draw Rate': Active=True | Goal=55.55555555555556 | Current=None | Error=0.0
+                - Spec 'Raffinate oil Draw Rate': Active=True | Goal=11.11111111111111 | Current=None | Error=-32767.0
+                - Spec 'Reboiler Boilup Ratio': Active=True | Goal=0.3 | Current=None | Error=-0.2188820676149455
+              [TraySection 'Main TS'] NumberOfTrays=76
+                Sample Trays: T1=96.26C, T9=109.72C, T18=132.23C, T32=340.2C, T45=141.11C, T50=87.2C, T55=132.91C, T62=171.96C, T76=330.26C
+                Pressure range: [149.9, 236.1] kPa
+              === FLOWSHEET: C-0601 (COL6) (FluidPackage=Basis-3) ===
+                [MaterialStreams] count = 10
+                  - Reflux                       | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - To Condenser                 | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - Boilup                       | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=1.0
+                  - To Reboiler                  | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - c0601_bott                   | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - Liquid to Column             | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - Raffinate oil                | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - wate to c0604                | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=0.0
+                  - TO C0601 SOLVENT             | T=93.40394354537534 C | P=900.0 kPa | MassFlow=199840.00 kg/h | VF=0.0
+                    MassFrac (top 2/2): SULFOLANE:0.96747, H2O:0.03253
+                  - C6 fraction TO  C0601 FEED   | T=-32767.0 C | P=300.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                [EnergyStreams] count = 2
+                  - c0601_cond_Q                 | HeatFlow=-32767.0 kW
+                  - C0601_REB_Q                  | HeatFlow=-32767.0 kW
+                [Operations] count = 3
+                  * Op: Main TS | Type: traysection | Ignored: False
+                  * Op: Condenser | Type: condenser3op | Ignored: False
+                  * Op: Reboiler | Type: bpreboiler | Ignored: False
+            * Op: E-0601/A | Type: heaterop | Ignored: False
+            * Op: E-0610 | Type: heaterop | Ignored: False
+            * Op: SET-1 | Type: setop | Ignored: False
+            * Op: SET-2 | Type: setop | Ignored: False
+            * Op: MIX-100 | Type: mixerop | Ignored: False
+            * Op: A-0601 | Type: aircoolerop | Ignored: False
+            * Op: VLV-100 | Type: valveop | Ignored: False
+            * Op: C-0601-1 | Type: reboiledabsorber | Ignored: False
+              [Column Specs] count = 8
+                - Spec 'Ovhd Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Btms Prod Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Boilup Ratio': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec '76__Main TS Temperature': Active=False | Goal=174.6583 | Current=None | Error=0.31133315476309475
+                - Spec '1__Main TS Temperature': Active=False | Goal=84.5926 | Current=None | Error=0.1784580280602869
+                - Spec 'Reboiler Boilup Ratio': Active=True | Goal=0.3 | Current=None | Error=-32767.0
+                - Spec 'C0601 BOTT Draw Rate': Active=True | Goal=55.55555555555556 | Current=None | Error=0.0
+              [TraySection 'Main TS'] NumberOfTrays=76
+                Sample Trays: T1=173.82C, T9=193.88C, T18=291.38C, T32=296.17C, T45=300.24C, T50=322.98C, T55=324.46C, T62=326.47C, T76=330.32C
+                Pressure range: [149.9, 236.1] kPa
+              === FLOWSHEET: C-0601-1 (COL7) (FluidPackage=Basis-3) ===
+                [MaterialStreams] count = 6
+                  - C0601 TOP                    | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - To Reboiler                  | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - Boilup                       | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=1.0
+                  - C0601 BOTT                   | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - C0601_TOP _REFLUX            | T=38.62389999999988 C | P=900.0 kPa | MassFlow=13590.00 kg/h | VF=0.0
+                    MassFrac (top 10/10): SULFOLANE:0.79169, nC6_1*:0.06533, 2MP_1*:0.05732, 3MP_1*:0.04400, H2O:0.01539, 23DMB_1*:0.01161, 22DMB_1*:0.01106, MCP_1*:0.00214, C6O_1*:0.00128, CH_1*:0.00016
+                  - Liquid to Column             | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                [EnergyStreams] count = 1
+                  - C0601 REB Q                  | HeatFlow=-32767.0 kW
+                [Operations] count = 2
+                  * Op: Main TS | Type: traysection | Ignored: False
+                  * Op: Reboiler | Type: bpreboiler | Ignored: False
+            * Op: C-0602 | Type: distillation | Ignored: False
+              [Column Specs] count = 10
+                - Spec 'Reflux Ratio': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Reflux Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Reboiler Vapour Fraction': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Distillate Rate': Active=False | Goal=-32767.0 | Current=None | Error=-32767.0
+                - Spec 'Reboiler Boilup Ratio': Active=True | Goal=0.4 | Current=None | Error=0.3467152955424147
+                - Spec '1__Main TS Temperature': Active=False | Goal=64.9704 | Current=None | Error=0.04885812217994359
+                - Spec '20__Main TS Temperature': Active=True | Goal=153.8701 | Current=None | Error=-0.0562874097129349
+                - Spec 'TO E-0610 Comp Fraction': Active=True | Goal=0.9999 | Current=None | Error=-3.998560378077716
+                - Spec 'C0602_BOTT Comp Fraction': Active=False | Goal=0.0001 | Current=None | Error=-14.571591279261872
+                - Spec 'Condenser Temperature': Active=False | Goal=35.7052 | Current=None | Error=-1.4210854715202004e-17
+              [TraySection 'Main TS'] NumberOfTrays=20
+                Sample Trays: T1=89.4C, T9=97.84C, T18=123.55C, T20=125.73C
+                Pressure range: [186.25, 178.23] kPa
+              === FLOWSHEET: C-0602 (C-0602) (FluidPackage=Basis-3) ===
+                [MaterialStreams] count = 11
+                  - Reflux                       | T=-32767.0 C | P=162.2876 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - To Condenser                 | T=-32767.0 C | P=186.2502 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - Boilup                       | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=1.0
+                  - C0602 Bottm                  | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - C0602_BOTT                   | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - Liquid to Column             | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - TO E-0610                    | T=-32767.0 C | P=162.2876 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - D-0603_water                 | T=-32767.0 C | P=162.2876 kPa | MassFlow=EMPTY kg/h | VF=0.0
+                  - 5                            | T=-32767.0 C | P=181.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - To Reboiler                  | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                  - E0609 steam                  | T=116.4565 C | P=300.225 kPa | MassFlow=3873392.91 kg/h | VF=0.0
+                    MassFrac (top 4/4): SULFOLANE:0.82357, H2O:0.17630, C7O_1*:0.00007, BZ_1*:0.00006
+                [EnergyStreams] count = 2
+                  - C0602_COND_Q                 | HeatFlow=-32767.0 kW
+                  - C0602_REB_Q                  | HeatFlow=-32767.0 kW
+                [Operations] count = 4
+                  * Op: Main TS | Type: traysection | Ignored: False
+                  * Op: Condenser | Type: condenser3op | Ignored: False
+                  * Op: Reboiler | Type: bpreboiler | Ignored: False
+                  * Op: MIX-100 | Type: mixerop | Ignored: False
+            * Op: E-100 | Type: heaterop | Ignored: False
+            * Op: P-0607 | Type: pumpop | Ignored: False
+            * Op: TEE-100 | Type: teeop | Ignored: False
+            * Op: VLV-101 | Type: valveop | Ignored: False
+            * Op: MIX-101 | Type: mixerop | Ignored: False
+            * Op: E-0608 | Type: heaterop | Ignored: False
+            * Op: RCY-1 | Type: recycle | Ignored: False
+            * Op: D-0605 | Type: flashtank | Ignored: False
+            * Op: P-0609 | Type: pumpop | Ignored: False
+            === FLOWSHEET: C-0601 (COL6) (FluidPackage=Basis-3) ===
+              [MaterialStreams] count = 10
+                - Reflux                       | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - To Condenser                 | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - Boilup                       | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=1.0
+                - To Reboiler                  | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - c0601_bott                   | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - Liquid to Column             | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - Raffinate oil                | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - wate to c0604                | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=0.0
+                - TO C0601 SOLVENT             | T=93.40394354537534 C | P=900.0 kPa | MassFlow=199840.00 kg/h | VF=0.0
+                  MassFrac (top 2/2): SULFOLANE:0.96747, H2O:0.03253
+                - C6 fraction TO  C0601 FEED   | T=-32767.0 C | P=300.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              [EnergyStreams] count = 2
+                - c0601_cond_Q                 | HeatFlow=-32767.0 kW
+                - C0601_REB_Q                  | HeatFlow=-32767.0 kW
+              [Operations] count = 3
+                * Op: Main TS | Type: traysection | Ignored: False
+                * Op: Condenser | Type: condenser3op | Ignored: False
+                * Op: Reboiler | Type: bpreboiler | Ignored: False
+            === FLOWSHEET: C-0601-1 (COL7) (FluidPackage=Basis-3) ===
+              [MaterialStreams] count = 6
+                - C0601 TOP                    | T=-32767.0 C | P=149.9 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - To Reboiler                  | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - Boilup                       | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=1.0
+                - C0601 BOTT                   | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - C0601_TOP _REFLUX            | T=38.62389999999988 C | P=900.0 kPa | MassFlow=13590.00 kg/h | VF=0.0
+                  MassFrac (top 10/10): SULFOLANE:0.79169, nC6_1*:0.06533, 2MP_1*:0.05732, 3MP_1*:0.04400, H2O:0.01539, 23DMB_1*:0.01161, 22DMB_1*:0.01106, MCP_1*:0.00214, C6O_1*:0.00128, CH_1*:0.00016
+                - Liquid to Column             | T=-32767.0 C | P=236.1 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+              [EnergyStreams] count = 1
+                - C0601 REB Q                  | HeatFlow=-32767.0 kW
+              [Operations] count = 2
+                * Op: Main TS | Type: traysection | Ignored: False
+                * Op: Reboiler | Type: bpreboiler | Ignored: False
+            === FLOWSHEET: C-0602 (C-0602) (FluidPackage=Basis-3) ===
+              [MaterialStreams] count = 11
+                - Reflux                       | T=-32767.0 C | P=162.2876 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - To Condenser                 | T=-32767.0 C | P=186.2502 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - Boilup                       | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=1.0
+                - C0602 Bottm                  | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - C0602_BOTT                   | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - Liquid to Column             | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - TO E-0610                    | T=-32767.0 C | P=162.2876 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - D-0603_water                 | T=-32767.0 C | P=162.2876 kPa | MassFlow=EMPTY kg/h | VF=0.0
+                - 5                            | T=-32767.0 C | P=181.325 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - To Reboiler                  | T=-32767.0 C | P=178.22500000000002 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+                - E0609 steam                  | T=116.4565 C | P=300.225 kPa | MassFlow=3873392.91 kg/h | VF=0.0
+                  MassFrac (top 4/4): SULFOLANE:0.82357, H2O:0.17630, C7O_1*:0.00007, BZ_1*:0.00006
+              [EnergyStreams] count = 2
+                - C0602_COND_Q                 | HeatFlow=-32767.0 kW
+                - C0602_REB_Q                  | HeatFlow=-32767.0 kW
+              [Operations] count = 4
+                * Op: Main TS | Type: traysection | Ignored: False
+                * Op: Condenser | Type: condenser3op | Ignored: False
+                * Op: Reboiler | Type: bpreboiler | Ignored: False
+                * Op: MIX-100 | Type: mixerop | Ignored: False
+        === FLOWSHEET: C0501-1 (C0501-1) (FluidPackage=Basis-2) ===
+          [MaterialStreams] count = 7
+            - C0501_TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0501 BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - C0501-R-REFLUX               | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - TO C0501 FEED                | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+            - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+          [EnergyStreams] count = 1
+            - C0501 REB Q                  | HeatFlow=-32767.0 kW
+          [Operations] count = 2
+            * Op: Main TS | Type: traysection | Ignored: False
+            * Op: Reboiler | Type: bpreboiler | Ignored: False
+    === FLOWSHEET: T0003 (T0003) (FluidPackage=Basis-1) ===
+      [MaterialStreams] count = 7
+        - C0201TOP                     | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - DPB51                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - DPB52                        | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0201_BOTT                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C201_FEED                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0201_TOP_REFLUX             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 1
+        - C0201_REB                    | HeatFlow=-32767.0 kW
+      [Operations] count = 2
+        * Op: Main TS | Type: traysection | Ignored: False
+        * Op: Reboiler | Type: bpreboiler | Ignored: False
+    === FLOWSHEET: T0004 (T0004) (FluidPackage=Basis-1) ===
+      [MaterialStreams] count = 7
+        - To Reboiler                  | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - Boilup                       | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0202_Bott                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - Liquid to Column             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0202_feed                   | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0202_TOP_Reflux             | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+        - C0202 TOP                    | T=-32767.0 C | P=-32767.0 kPa | MassFlow=EMPTY kg/h | VF=-32767.0
+      [EnergyStreams] count = 1
+        - C0202_REB_Q                  | HeatFlow=-32767.0 kW
+      [Operations] count = 2
+        * Op: Main TS | Type: traysection | Ignored: False
+        * Op: Reboiler | Type: bpreboiler | Ignored: False
+
+=== 3. CROSS-CHECK: FULL MODEL vs MODEL_filled.xlsx (7月22日日均值) ===
+Excel Ref: C6_feed = 65989.1 kg/h @ 104.01 C
+Excel Ref: Solvent = 193340.0 kg/h @ 93.4 C
+Excel Ref: C0601 Tray Temps = {9: 96.76, 18: 94.98, 32: 100.66, 45: 105.65, 50: 105.65, 55: 113.06, 62: 116.26}
+Model Column C-0601 (Aromatics extraction (Aromatics extraction)):
+  Tray  9: Model = 109.72 C | Excel DCS = 96.76 C | Diff = +12.96 C
+  Tray 18: Model = 132.23 C | Excel DCS = 94.98 C | Diff = +37.25 C
+  Tray 32: Model = 340.20 C | Excel DCS = 100.66 C | Diff = +239.54 C
+  Tray 45: Model = 141.11 C | Excel DCS = 105.65 C | Diff = +35.46 C
+  Tray 50: Model = 87.20 C | Excel DCS = 105.65 C | Diff = -18.45 C
+  Tray 55: Model = 132.91 C | Excel DCS = 113.06 C | Diff = +19.85 C
+  Tray 62: Model = 171.96 C | Excel DCS = 116.26 C | Diff = +55.70 C
+Model Column C-0601-1 (Aromatics extraction (Aromatics extraction)):
+  Tray  9: Model = 193.88 C | Excel DCS = 96.76 C | Diff = +97.12 C
+  Tray 18: Model = 291.38 C | Excel DCS = 94.98 C | Diff = +196.40 C
+  Tray 32: Model = 296.17 C | Excel DCS = 100.66 C | Diff = +195.51 C
+  Tray 45: Model = 300.24 C | Excel DCS = 105.65 C | Diff = +194.59 C
+  Tray 50: Model = 322.98 C | Excel DCS = 105.65 C | Diff = +217.33 C
+  Tray 55: Model = 324.46 C | Excel DCS = 113.06 C | Diff = +211.40 C
+  Tray 62: Model = 326.47 C | Excel DCS = 116.26 C | Diff = +210.21 C

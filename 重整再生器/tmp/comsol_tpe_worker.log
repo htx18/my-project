@@ -1,0 +1,457 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[WORKER] Loading warm conical sparse model...
+[WORKER] Ready and polling d:\资料-重整\学习资料\重整再生器\tmp\tpe_request.json ...
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.40 (z=3.94m, L=1.74m), alpha_skew=0.13
+[WORKER] Trial 00 | beta=0.398 z=3.94 L=1.74 alpha=+0.128 | t=38.31s | DP=903.6 Pa | Tmax=510.9C
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.20 (z=1.31m, L=0.60m), alpha_skew=0.48
+[WORKER ERROR] Trial 01 failed: Java exception occurred: 
+java.lang.NullPointerException
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:214)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.SolverSequenceClient.runAll(SourceFile:891)
+[WORKER ERROR] Trial 02 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 03 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 04 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 05 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 06 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 07 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 08 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 09 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 10 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 11 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 12 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 13 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 14 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 15 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 16 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 17 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER] Received stop signal. Shutting down cleanly.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[WORKER] Loading warm conical sparse model...
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.00 (z=2.60m, L=1.30m), alpha_skew=0.00
+[WORKER] Ready and polling d:\资料-重整\学习资料\重整再生器\tmp\tpe_request.json ...
+[WORKER ERROR] Trial 00 failed: Java exception occurred: 
+java.lang.NullPointerException
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:214)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.SolverSequenceClient.runAll(SourceFile:891)
+[WORKER ERROR] Trial 01 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 02 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 03 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 04 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 05 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 06 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 07 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 08 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 09 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 10 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 11 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 12 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 13 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 14 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 15 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER ERROR] Trial 16 failed: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+Stack trace:
+	at com.comsol.clientapi.engine.APIEngine.e(SourceFile:400)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:208)
+	at com.comsol.clientapi.engine.APIEngine.runMethod(SourceFile:197)
+	at com.comsol.clientapi.impl.ModelClient.param(SourceFile:928)
+[WORKER] Received stop signal. Shutting down cleanly.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[WORKER] Loading warm conical sparse model...
+{错误使用 mphload
+Error while loading file: mphload (0): Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+出错 comsol_tpe_worker (第 18 行)
+model = mphload(fullfile(workDir, 'my_cone_normal_sparse.mph'));
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2037
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[WORKER] Loading warm conical sparse model...
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.00 (z=2.60m, L=1.30m), alpha_skew=0.00
+[WORKER] Ready and polling d:\资料-重整\学习资料\重整再生器\tmp\tpe_request.json ...
+[WORKER] Trial 00 | beta=0.398 z=3.94 L=1.74 alpha=+0.128 | t=47.08s | DP=903.6 Pa | Tmax=510.9C
+[WORKER] Trial 01 | beta=0.195 z=1.31 L=0.60 alpha=+0.476 | t=55.22s | DP=824.4 Pa | Tmax=510.3C
+[WORKER] Trial 02 | beta=0.609 z=3.14 L=0.53 alpha=+0.611 | t=19.42s | DP=851.7 Pa | Tmax=510.2C
+[WORKER] Trial 03 | beta=0.824 z=1.50 L=0.81 alpha=-0.412 | t=34.33s | DP=891.5 Pa | Tmax=511.0C
+[WORKER] Trial 04 | beta=0.333 z=2.53 L=1.23 alpha=-0.271 | t=22.09s | DP=871.5 Pa | Tmax=510.8C
+[WORKER] Trial 05 | beta=0.619 z=1.26 L=1.00 alpha=-0.174 | t=25.76s | DP=865.8 Pa | Tmax=511.0C
+[WORKER] Trial 06 | beta=0.474 z=3.39 L=0.84 alpha=+0.019 | t=57.62s | DP=866.6 Pa | Tmax=510.9C
+[WORKER] Trial 07 | beta=0.601 z=0.95 L=1.53 alpha=-0.428 | t=57.95s | DP=754.2 Pa | Tmax=511.2C
+[WORKER] Trial 08 | beta=0.110 z=3.93 L=2.14 alpha=+0.401 | t=20.16s | DP=842.1 Pa | Tmax=510.5C
+[WORKER] Trial 09 | beta=0.333 z=1.12 L=1.66 alpha=-0.078 | t=77.96s | DP=816.4 Pa | Tmax=510.9C
+[WORKER] Trial 10 | beta=0.163 z=2.43 L=0.56 alpha=+0.532 | t=32.97s | DP=824.7 Pa | Tmax=510.3C
+[WORKER] Trial 11 | beta=0.291 z=2.99 L=1.03 alpha=+0.026 | t=24.73s | DP=854.4 Pa | Tmax=510.8C
+[WORKER] Trial 12 | beta=0.052 z=2.48 L=0.78 alpha=+0.408 | t=34.92s | DP=820.0 Pa | Tmax=510.5C
+[WORKER] Trial 13 | beta=0.287 z=3.31 L=1.25 alpha=-0.628 | t=39.33s | DP=868.5 Pa | Tmax=511.0C
+[WORKER] Trial 14 | beta=0.164 z=2.72 L=0.57 alpha=-0.288 | t=23.54s | DP=833.1 Pa | Tmax=510.8C
+[WORKER] Trial 15 | beta=0.765 z=2.54 L=1.36 alpha=-0.073 | t=18.80s | DP=956.1 Pa | Tmax=510.4C
+[WORKER] Trial 16 | beta=0.917 z=1.82 L=1.45 alpha=+0.030 | t=25.69s | DP=984.5 Pa | Tmax=510.0C
+[WORKER] Trial 17 | beta=0.959 z=2.19 L=1.58 alpha=-0.116 | t=26.37s | DP=1030.2 Pa | Tmax=510.0C
+[WORKER] Trial 18 | beta=0.852 z=2.71 L=1.78 alpha=-0.441 | t=32.40s | DP=1038.5 Pa | Tmax=510.5C
+[WORKER] Trial 19 | beta=0.603 z=2.05 L=1.79 alpha=+0.232 | t=61.85s | DP=950.5 Pa | Tmax=510.3C
+[WORKER] Trial 20 | beta=0.941 z=3.86 L=1.96 alpha=+0.237 | t=29.45s | DP=1087.7 Pa | Tmax=511.0C
+[WORKER] Trial 21 | beta=0.908 z=3.04 L=2.05 alpha=-0.451 | t=29.86s | DP=1101.6 Pa | Tmax=510.8C
+[WORKER] Trial 22 | beta=0.814 z=2.93 L=1.47 alpha=-0.209 | t=25.04s | DP=981.6 Pa | Tmax=510.8C
+[WORKER] Trial 23 | beta=0.639 z=3.94 L=1.69 alpha=-0.400 | t=17.92s | DP=963.4 Pa | Tmax=511.2C
+[WORKER] Trial 24 | beta=0.936 z=1.42 L=2.20 alpha=-0.139 | t=49.37s | DP=906.1 Pa | Tmax=511.0C
+[WORKER] Trial 25 | beta=0.701 z=2.23 L=1.76 alpha=-0.225 | t=35.82s | DP=983.5 Pa | Tmax=510.5C
+[WORKER] Trial 26 | beta=0.726 z=2.95 L=1.12 alpha=-0.587 | t=29.83s | DP=928.5 Pa | Tmax=510.8C
+[WORKER] Trial 27 | beta=0.972 z=2.03 L=1.24 alpha=+0.563 | t=18.78s | DP=968.0 Pa | Tmax=509.9C
+[WORKER] Trial 28 | beta=0.921 z=2.31 L=1.18 alpha=+0.567 | t=21.21s | DP=953.8 Pa | Tmax=509.9C
+[WORKER] Trial 29 | beta=0.839 z=2.06 L=1.19 alpha=+0.643 | t=15.27s | DP=937.2 Pa | Tmax=509.9C
+[WORKER] Trial 30 | beta=0.953 z=2.48 L=0.66 alpha=+0.484 | t=30.27s | DP=890.9 Pa | Tmax=510.3C
+[WORKER] Trial 31 | beta=0.896 z=2.52 L=1.44 alpha=+0.519 | t=28.12s | DP=987.3 Pa | Tmax=510.0C
+[WORKER] Trial 32 | beta=0.953 z=1.91 L=1.73 alpha=+0.637 | t=21.45s | DP=1026.2 Pa | Tmax=510.2C
+[WORKER] Trial 33 | beta=0.914 z=0.84 L=1.92 alpha=+0.527 | t=22.71s | DP=785.6 Pa | Tmax=510.3C
+[WORKER] Trial 34 | beta=0.949 z=2.69 L=1.60 alpha=+0.514 | t=25.28s | DP=1026.2 Pa | Tmax=510.2C
+[WORKER] Trial 35 | beta=0.887 z=2.72 L=1.47 alpha=+0.387 | t=21.23s | DP=991.9 Pa | Tmax=510.4C
+[WORKER] Trial 36 | beta=0.936 z=1.50 L=1.15 alpha=+0.410 | t=38.85s | DP=925.4 Pa | Tmax=510.1C
+[WORKER] Trial 37 | beta=0.856 z=3.03 L=1.21 alpha=+0.428 | t=28.66s | DP=948.7 Pa | Tmax=510.5C
+[WORKER] Trial 38 | beta=0.706 z=2.37 L=1.29 alpha=+0.377 | t=28.07s | DP=930.6 Pa | Tmax=510.1C
+[WORKER] Trial 39 | beta=0.922 z=2.71 L=1.25 alpha=+0.635 | t=18.88s | DP=965.0 Pa | Tmax=510.1C
+[WORKER] Trial 40 | beta=0.896 z=3.17 L=1.13 alpha=+0.538 | t=17.50s | DP=943.7 Pa | Tmax=510.4C
+[WORKER] Trial 41 | beta=0.836 z=2.71 L=1.56 alpha=+0.329 | t=31.56s | DP=992.1 Pa | Tmax=510.4C
+[WORKER] Trial 42 | beta=0.675 z=2.95 L=1.30 alpha=+0.650 | t=19.13s | DP=923.4 Pa | Tmax=510.1C
+[WORKER] Trial 43 | beta=0.970 z=2.31 L=1.36 alpha=+0.270 | t=28.92s | DP=994.2 Pa | Tmax=509.9C
+[WORKER] Trial 44 | beta=0.921 z=2.57 L=1.22 alpha=+0.521 | t=27.77s | DP=960.9 Pa | Tmax=510.2C
+[WORKER] Trial 999 | beta=0.921 z=2.57 L=1.22 alpha=+0.521 | t=18.18s | DP=960.9 Pa | Tmax=510.2C
+[WORKER] Saving best reconstructed model and full fields...
+[WORKER] Received stop signal. Shutting down cleanly.

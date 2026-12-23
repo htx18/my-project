@@ -1,0 +1,453 @@
+====================================================================
+MODEL 1: my_yunnan_cone_final.mph
+====================================================================
+--- [1] PARAMETERS ---
+  rho_pe             = rho_b/(1-epsilon_b)       | Val: 933.333      | Density individual pellet
+  epsilon_b          = 0.4[1]                    | Val: 0.4          | Porosity of bed
+  epsilon_pe         = 1-rho_pe/rho_skel         | Val: 0.760684     | Porosity of pellet
+  r_pe               = 8.5e-4[m]                 | Val: 0.00085      | 颗粒半径
+  H_bed              = 4.84[m]                   | Val: 4.84         | 单段床层高度
+  R_in               = 1.00[m]                   | Val: 1            | 中心管半径 (目测)
+  R_out              = 1.25[m]                   | Val: 1.25         | 外筛网半径 (目测)
+  A_cross_s          = pi*(R_out^2 - R_in^2)     | Val: 1.76715      | 固相流通截面积
+  A_side             = 2*pi*R_out*H_bed          | Val: 38.0133      | 气相入口侧面积
+  P_abs              = 0.35[MPa]                 | Val: 350000       | 绝对压力 (表3-2 PI3003A: 0.49+0.1)
+  rho_b              = 560[kg/m^3]               | Val: 560          | 催化剂堆积密度 (文本)
+  M_cat              = 1100[kg/h]                | Val: 0.305556     | 催化剂循环速率 (表3-2 11.19数据)
+  Q_gas_std          = 18000[m^3/h]              | Val: 5            | 一段进气标况流量 (FI3027 - FIC3035)
+  Q_makeup_std       = 31.5[m^3/h]               | Val: 0.00875      | 二段补气标况流量 (表3-2 FIC3002)
+  T_solid_in         = 440[degC]                 | Val: 713.15       | 催化剂入口温度 (表3-2 TI3004)
+  w_coke_in          = 0.038                     | Val: 0.038        | 待生积碳量 3.68% (表3-2)
+  T_gas_in1          = 476.9[degC]               | Val: 750.05       | 一段进气温度 (表3-2 TI3070)
+  y_O2_in1           = 0.0067                    | Val: 0.0067       | 一段进气氧含量 0.60% (表3-2 AIC3001)
+  c_C_0              = rho_b * w_coke_in / 0.012[kg/mol] | Val: 1773.33      | 焦炭浓度
+  z_velocity         = -(M_cat) / (rho_b * A_cross_s) | Val: -0.000308766 | 催化剂流速
+  Velocity_Inward    = (Q_gas_std * (1[atm]/P_abs) * ((T_gas_in1)/293.15[K])) / A_side | Val: 0.097428     | 一段进气速度
+  c_O2_0             = (P_abs / (8.314[J/(mol*K)] * (T_gas_in1))) * y_O2_in1 | Val: 0.376047     | 一段进气浓度
+  Velocity_Inward_2  = ((Q_gas_std + Q_makeup_std) * (1[atm]/P_abs) * (T_gas_in1/293.15[K])) / A_side | Val: 0.0975985    | 二段进气速度
+  T_bed1_F_exp       = 447.9[degC]               | Val: 721.05       | 一段床层温度 (上部/预热区) - TI3005F
+  T_bed1_D_exp       = 509.4[degC]               | Val: 782.55       | 一段床层温度 (峰值/燃烧区) - TI3005D
+  T_bed1_E_exp       = 508.9[degC]               | Val: 782.05       | 一段床层温度 (峰值/燃烧区) - TI3005E
+  T_bed1_B_exp       = 482.0[degC]               | Val: 755.15       | 一段床层温度 (下部) - TI3005B
+  T_bed1_C_exp       = 475.4[degC]               | Val: 748.55       | 一段床层温度 (下部) - TI3005C
+  T_bed1_G_exp       = 452.2[degC]               | Val: 725.35       | 一段床层温度 (上部/预热区) - TI3005G
+  T_exp_Top          = 450[degC]                 | Val: 723.15       | "上部温度目标 (TI3005 F/G 均值)"
+  T_exp_Peak         = 509[degC]                 | Val: 782.15       | "峰值温度目标 (TI3005 D/E 均值)"
+  T_exp_Bot          = 479[degC]                 | Val: 752.15       | "下部温度目标 (TI3005 B/C 均值)"
+  T_out1_exp         = 476.8[degC]               | Val: 749.95       | 一段烧焦气出口温度 (TI3005)
+  T_out2_exp         = 477.3[degC]               | Val: 750.45       | 二段烧焦气出口温度 (TI3050)
+  T_bed2_Top_exp     = 468.3[degC]               | Val: 741.45       | 二段烧焦区上部温度 (TI3006)
+  y_O2_out2_exp      = 0.0032                    | Val: 0.0032       | 二段出口氧摩尔分数 0.32% (AIC3003)
+  c_O2_out2_exp      = (P_abs / (8.314[J/(mol*K)] * (T_out2_exp))) * y_O2_out2_exp | Val: 0.179509     | 二段出口氧浓度目标值 (mol/m^3)
+  DP_bed_exp         = 1210[Pa]                  | Val: 1210         | "烧焦段压差 1.21kPa (PDIC3006-DCS图1)"
+  rho_skel           = 3900[kg/m^3]              | Val: 3900         | "氧化铝骨架真密度"
+  alpha_h_gs         = 3850[W/m^3/K]             | Val: 3850         | 
+  alpha_reaction     = 11.18e-3[m^3/(mol*s)]     | Val: 0.01118      | 
+  E_a                = -130000[J/mol]            | Val: -130000      | 
+  Ra1                = 1.00[m]                   | Val: 1            | 
+  Ra2                = 1.25[m]                   | Val: 1.25         | 
+  Ra3                = 0.65[m]                   | Val: 0.65         | 
+  H1                 = 4.84[m]                   | Val: 4.84         | 
+  R_in_top           = 1.00[m]                   | Val: 1            | 
+  R_in_bot           = 0.75[m]                   | Val: 0.75         | 
+
+--- [2] VARIABLES ---
+  Variable Group var1 (Sel: []):
+    T0                 = 709[K]                                        | 
+    rA                 = alpha_reaction * exp((E_a / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * max(1e-5,c_O2 * c_C/1[mol^2/m^6])^0.5 * 1[mol^2/m^6] * flc2hs(c_O2, 0.01) | 
+    rA3                = 777.8[mol*kg/(m^3*min)] * 0.0402[1/min] * exp((-166135[J/mol] / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * (P_O2_bar^0.8128) * (mass_frac_C^0.61) * flc2hs(c_O2, 0.01[mol/m^3]) | 
+    P_O2_bar           = max(c_O2 * 8.314[J/(mol*K)] * T / 1e5[Pa], 1e-5) | 
+    mass_frac_C        = max((c_C * 0.012[kg/mol]) / 560[kg/m^3], 1e-6) | 
+    rA4                = 5e-4[m^3/(mol*s)] * exp((-130000[J/mol] / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * c_O2 * c_C * flc2hs(c_O2, 0.01[mol/m^3]) | 
+    R_in_local         = R_in_bot + (R_in_top - R_in_bot)*(z/H_bed)    | 
+    A_cross_local      = pi*(R_out^2 - R_in_local^2)                   | 
+    u_solid_z          = -(M_cat) / (rho_b * A_cross_local)            | 
+
+--- [3] GEOMETRY & MATERIALS ---
+  Geom pol1     | Type: Polygon         | Active: 1
+  Geom fin      | Type: Finalize        | Active: 1
+  Material mat1     | Label: Nitrogen [gas]         | Active: 1 | Sel: []
+  Material pmat2    | Label: Porous Material 1      | Active: 1 | Sel: [1]
+
+--- [4] COUPLING OPERATORS ---
+  Cpl intop1     | Type: Integration        | Active: 0 | Sel: []
+  Cpl aveop1     | Type: Average            | Active: 0 | Sel: []
+  Cpl aveop2     | Type: Average            | Active: 0 | Sel: []
+  Cpl bndsim1    | Type: BoundarySimilarity | Active: 0 | Sel: []
+  Cpl bndsim2    | Type: BoundarySimilarity | Active: 0 | Sel: []
+  Cpl builder_integrate1 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate2 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_average1 | Type: Average            | Active: 1 | Sel: [4]
+  Cpl builder_integrate3 | Type: Integration        | Active: 1 | Sel: [4]
+  Cpl builder_integrate4 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate5 | Type: Integration        | Active: 1 | Sel: [3]
+  Cpl builder_integrate6 | Type: Integration        | Active: 1 | Sel: [2]
+  Cpl builder_integrate7 | Type: Integration        | Active: 1 | Sel: [1  2  3  4]
+  Cpl builder_integrate8 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate9 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate10 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate11 | Type: Integration        | Active: 1 | Sel: [1  2  3  4]
+  Cpl builder_integrate12 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate13 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate14 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate15 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate16 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate17 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate18 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate19 | Type: Integration        | Active: 1 | Sel: [1  2  3  4]
+  Cpl builder_integrate20 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate21 | Type: Integration        | Active: 1 | Sel: [1  2  3  4]
+  Cpl builder_integrate22 | Type: Integration        | Active: 1 | Sel: [2  3]
+  Cpl builder_integrate23 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate24 | Type: Integration        | Active: 1 | Sel: [2  3]
+  Cpl builder_integrate25 | Type: Integration        | Active: 1 | Sel: [4]
+  Cpl builder_integrate26 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate27 | Type: Integration        | Active: 1 | Sel: [4]
+  Cpl builder_integrate28 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate29 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate30 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate31 | Type: Integration        | Active: 1 | Sel: [1  2  4]
+  Cpl builder_integrate32 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate33 | Type: Integration        | Active: 1 | Sel: [1  2  4]
+  Cpl builder_integrate34 | Type: Integration        | Active: 1 | Sel: [3]
+  Cpl builder_integrate35 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate36 | Type: Integration        | Active: 1 | Sel: [3]
+
+--- [5] PHYSICS & SUBFEATURES ---
+  Physics dl     | Type: PorousMediaFlowDarcy         | Active: 1 | Domains: [1]
+    Feat porous1    | Type: PorousMedium           | Active: 1 | Dim: 2 | Sel: [1]
+      Sub2 fluid1     | Type: FluidPorousMedium      | Active: 1 | Dim: 2 | Sel: [1]
+      Sub2 pm1        | Type: PorousMatrixPorousMedium | Active: 1 | Dim: 2 | Sel: [1]
+    Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: []
+    Feat nf1        | Type: NoFlow                 | Active: 1 | Dim: 1 | Sel: [2  3]
+    Feat gr1        | Type: Gravity                | Active: 0 | Dim:  | Sel: []
+    Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+    Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: []
+    Feat out1       | Type: Outlet                 | Active: 0 | Dim: 1 | Sel: []
+    Feat inl2       | Type: Inlet                  | Active: 0 | Dim: 1 | Sel: []
+    Feat out2       | Type: Outlet                 | Active: 1 | Dim: 1 | Sel: [1]
+    Feat inl1       | Type: Inlet                  | Active: 1 | Dim: 1 | Sel: [4]
+  Physics tds    | Type: DilutedSpecies               | Active: 1 | Domains: [1]
+    Feat cdm1       | Type: ConvectionDiffusionMigration | Active: 1 | Dim: 2 | Sel: [1]
+    Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: []
+    Feat nflx1      | Type: NoFlux                 | Active: 1 | Dim: 1 | Sel: [2  3]
+    Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+    Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: []
+    Feat in1        | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [4]
+    Feat in2        | Type: Inflow                 | Active: 0 | Dim: 1 | Sel: []
+    Feat out1       | Type: Outflow                | Active: 1 | Dim: 1 | Sel: [1]
+    Feat reac1      | Type: Reactions              | Active: 1 | Dim: 2 | Sel: [1]
+    Feat pc1        | Type: PeriodicCondition      | Active: 0 | Dim: 1 | Sel: []
+  Physics tds2   | Type: DilutedSpecies               | Active: 1 | Domains: [1]
+    Feat cdm1       | Type: ConvectionDiffusionMigration | Active: 1 | Dim: 2 | Sel: [1]
+    Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: []
+    Feat nflx1      | Type: NoFlux                 | Active: 1 | Dim: 1 | Sel: [1  4]
+    Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+    Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: []
+    Feat in1        | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [3]
+    Feat out1       | Type: Outflow                | Active: 1 | Dim: 1 | Sel: [2]
+    Feat reac1      | Type: Reactions              | Active: 1 | Dim: 2 | Sel: [1]
+    Feat pc1        | Type: PeriodicCondition      | Active: 0 | Dim: 1 | Sel: []
+  Physics ht     | Type: PorousMediaHeatTransfer      | Active: 1 | Domains: [1]
+    Feat porous1    | Type: PorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Sel: [1]
+      Sub2 fluid1     | Type: FluidPorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 init1    | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 ins1     | Type: ThermalInsulation      | Active: 1 | Dim: 1 | Sel: [2  3]
+        Sub3 cont1    | Type: ContinuityLTNE         | Active: 1 | Dim: 1 | Sel: []
+        Sub3 ifl1     | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [4]
+        Sub3 ifl2     | Type: Inflow                 | Active: 0 | Dim: 1 | Sel: []
+        Sub3 ofl1     | Type: ConvectiveOutflow      | Active: 1 | Dim: 1 | Sel: [1]
+      Sub2 pm1        | Type: PorousMatrixPorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 init1    | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 ins1     | Type: ThermalInsulation      | Active: 1 | Dim: 1 | Sel: [1  2  4]
+        Sub3 hs1      | Type: HeatSource             | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 temp1    | Type: TemperatureBoundary    | Active: 1 | Dim: 1 | Sel: [3]
+      Sub2 pts1       | Type: PelletsPorousMediumHeatTransferModel | Active: 0 | Dim: 2 | Sel: [1]
+        Sub3 init1    | Type: init                   | Active: 0 | Dim: 2 | Sel: [1]
+      Sub2 pfi1       | Type: PelletFluidInterfacePorousMediumHeatTransferModel | Active: 0 | Dim: 2 | Sel: [1]
+    Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: []
+    Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: []
+    Feat ins1       | Type: ThermalInsulation      | Active: 1 | Dim: 1 | Sel: []
+    Feat idi1       | Type: IsothermalDomainInterface | Active: 0 | Dim: 1 | Sel: []
+      Sub2 lopac1     | Type: LayerOpacity           | Active: 0 | Dim: 1 | Sel: []
+    Feat ltneb1     | Type: LocalThermalNonequilibriumBoundary | Active: 1 | Dim: 1 | Sel: [1  2  3  4]
+    Feat os1        | Type: OpaqueSurface          | Active: 0 | Dim: 1 | Sel: []
+    Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: []
+    Feat hs1        | Type: HeatSource             | Active: 1 | Dim: 2 | Sel: []
+    Feat ifl1       | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: []
+    Feat ifl2       | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: []
+    Feat ofl1       | Type: ConvectiveOutflow      | Active: 1 | Dim: 1 | Sel: []
+    Feat temp1      | Type: TemperatureBoundary    | Active: 1 | Dim: 1 | Sel: []
+    Feat pc1        | Type: PeriodicHeat           | Active: 0 | Dim: 1 | Sel: []
+    Feat pc2        | Type: PeriodicHeat           | Active: 0 | Dim: 1 | Sel: []
+
+--- [6] MESH & SOLUTION STATS ---
+  Mesh size       | Type: MeshSizeDefault    | Active: 1 | Sel: []
+  Mesh edg1       | Type: Edge               | Active: 0 | Sel: []
+  Mesh copy1      | Type: Copy               | Active: 0 | Sel: []
+  Mesh map1       | Type: Map                | Active: 1 | Sel: [1]
+  Mesh ftri3      | Type: FreeTri            | Active: 0 | Sel: []
+  Mesh size1      | Type: Size               | Active: 0 | Sel: []
+  Mesh ftri2      | Type: FreeTri            | Active: 0 | Sel: []
+  Mesh Elements: 12492 | DOFs (length(getU)): 105319 | U min/max/norm: [-1.115e+05, 1773, 5.451e+05]
+  Eval T            | N=12876 | Min=713.156 | Max=783.934 | Mean=769.282
+  Eval ht.Ts        | ERROR: mpheval (0): 无法计算表达式。
+未定义变量。
+  - 变量: ht.Ts
+  - 几何: geom1
+  - 域: 1
+无法计算表达式。
+  - 表达式: ht.Ts
+  - 特征: 计算
+
+  Eval c_O2         | N=12876 | Min=-3.82857e-05 | Max=0.376852 | Mean=0.220989
+  Eval w_coke       | ERROR: mpheval (0): 无法计算表达式。
+未定义变量。
+  - 变量: w_coke
+  - 几何: geom1
+  - 域: 1
+无法计算表达式。
+  - 表达式: w_coke
+  - 特征: 计算
+
+  Eval p            | N=12876 | Min=5.7344e-05 | Max=819.702 | Mean=329.462
+  Eval u_z_local    | ERROR: mpheval (0): 无法计算表达式。
+未定义变量。
+  - 变量: u_z_local
+  - 几何: geom1
+  - 域: 1
+无法计算表达式。
+  - 表达式: u_z_local
+  - 特征: 计算
+
+  Eval z_velocity   | N=12876 | Min=-0.000308766 | Max=-0.000308766 | Mean=-0.000308766
+  Eval dl.U         | N=12876 | Min=0.0974261 | Max=0.157157 | Mean=0.117281
+
+
+====================================================================
+MODEL 2: Regenerator14_yunnan_cone_solved.mph
+====================================================================
+--- [1] PARAMETERS ---
+  rho_pe             = rho_b/(1-epsilon_b)       | Val: 933.333      | Density individual pellet
+  epsilon_b          = 0.4[1]                    | Val: 0.4          | Porosity of bed
+  epsilon_pe         = 1-rho_pe/rho_skel         | Val: 0.760684     | Porosity of pellet
+  r_pe               = 8.5e-4[m]                 | Val: 0.00085      | 颗粒半径
+  H_bed              = 4.84[m]                   | Val: 4.84         | 单段床层高度
+  R_in               = 1.0[m]                    | Val: 1            | 中心管半径 (目测)
+  R_out              = 1.25[m]                   | Val: 1.25         | 外筛网半径 (目测)
+  A_cross_s          = pi*(R_out^2 - R_in^2)     | Val: 1.76715      | 固相流通截面积
+  A_side             = 2*pi*R_out*H_bed          | Val: 38.0133      | 气相入口侧面积
+  P_abs              = 0.35[MPa]                 | Val: 350000       | 绝对压力 (表3-2 PI3003A: 0.49+0.1)
+  rho_b              = 560[kg/m^3]               | Val: 560          | 催化剂堆积密度 (文本)
+  M_cat              = 1100[kg/h]                | Val: 0.305556     | 催化剂循环速率 (表3-2 11.19数据)
+  Q_gas_std          = 18000[m^3/h]              | Val: 5            | 一段进气标况流量 (FI3027 - FIC3035)
+  Q_makeup_std       = 31.5[m^3/h]               | Val: 0.00875      | 二段补气标况流量 (表3-2 FIC3002)
+  T_solid_in         = 440[degC]                 | Val: 713.15       | 催化剂入口温度 (表3-2 TI3004)
+  w_coke_in          = 0.038                     | Val: 0.038        | 待生积碳量 3.68% (表3-2)
+  T_gas_in1          = 476.9[degC]               | Val: 750.05       | 一段进气温度 (表3-2 TI3070)
+  y_O2_in1           = 0.0067                    | Val: 0.0067       | 一段进气氧含量 0.60% (表3-2 AIC3001)
+  c_C_0              = rho_b * w_coke_in / 0.012[kg/mol] | Val: 1773.33      | 焦炭浓度
+  z_velocity         = -(M_cat) / (rho_b * A_cross_s) | Val: -0.000308766 | 催化剂流速
+  Velocity_Inward    = (Q_gas_std * (1[atm]/P_abs) * ((T_gas_in1)/293.15[K])) / A_side | Val: 0.097428     | 一段进气速度
+  c_O2_0             = (P_abs / (8.314[J/(mol*K)] * (T_gas_in1))) * y_O2_in1 | Val: 0.376047     | 一段进气浓度
+  Velocity_Inward_2  = ((Q_gas_std + Q_makeup_std) * (1[atm]/P_abs) * (T_gas_in1/293.15[K])) / A_side | Val: 0.0975985    | 二段进气速度
+  T_bed1_F_exp       = 447.9[degC]               | Val: 721.05       | 一段床层温度 (上部/预热区) - TI3005F
+  T_bed1_D_exp       = 509.4[degC]               | Val: 782.55       | 一段床层温度 (峰值/燃烧区) - TI3005D
+  T_bed1_E_exp       = 508.9[degC]               | Val: 782.05       | 一段床层温度 (峰值/燃烧区) - TI3005E
+  T_bed1_B_exp       = 482.0[degC]               | Val: 755.15       | 一段床层温度 (下部) - TI3005B
+  T_bed1_C_exp       = 475.4[degC]               | Val: 748.55       | 一段床层温度 (下部) - TI3005C
+  T_bed1_G_exp       = 452.2[degC]               | Val: 725.35       | 一段床层温度 (上部/预热区) - TI3005G
+  T_exp_Top          = 450[degC]                 | Val: 723.15       | "上部温度目标 (TI3005 F/G 均值)"
+  T_exp_Peak         = 509[degC]                 | Val: 782.15       | "峰值温度目标 (TI3005 D/E 均值)"
+  T_exp_Bot          = 479[degC]                 | Val: 752.15       | "下部温度目标 (TI3005 B/C 均值)"
+  T_out1_exp         = 476.8[degC]               | Val: 749.95       | 一段烧焦气出口温度 (TI3005)
+  T_out2_exp         = 477.3[degC]               | Val: 750.45       | 二段烧焦气出口温度 (TI3050)
+  T_bed2_Top_exp     = 468.3[degC]               | Val: 741.45       | 二段烧焦区上部温度 (TI3006)
+  y_O2_out2_exp      = 0.0032                    | Val: 0.0032       | 二段出口氧摩尔分数 0.32% (AIC3003)
+  c_O2_out2_exp      = (P_abs / (8.314[J/(mol*K)] * (T_out2_exp))) * y_O2_out2_exp | Val: 0.179509     | 二段出口氧浓度目标值 (mol/m^3)
+  DP_bed_exp         = 1210[Pa]                  | Val: 1210         | "烧焦段压差 1.21kPa (PDIC3006-DCS图1)"
+  rho_skel           = 3900[kg/m^3]              | Val: 3900         | "氧化铝骨架真密度"
+  alpha_h_gs         = 3850[W/m^3/K]             | Val: 3850         | 
+  alpha_reaction     = 11.18e-3[m^3/(mol*s)]     | Val: 0.01118      | 
+  E_a                = -130000[J/mol]            | Val: -130000      | 
+  Ra1                = 1.0[m]                    | Val: 1            | 
+  Ra2                = 1.25[m]                   | Val: 1.25         | 
+  Ra3                = 1.375[m]                  | Val: 1.375        | 
+  H1                 = 4.84[m]                   | Val: 4.84         | 
+  H                  = 4.84[m]                   | Val: 4.84         | 
+  R_in_top           = 1.0[m]                    | Val: 1            | 
+  R_in_bot           = 0.75[m]                   | Val: 0.75         | 
+
+--- [2] VARIABLES ---
+  Variable Group var1 (Sel: []):
+    T0                 = 709[K]                                        | 
+    rA                 = alpha_reaction * exp((E_a / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * max(1e-5,c_O2 * c_C/1[mol^2/m^6])^0.5 * 1[mol^2/m^6] * flc2hs(c_O2, 0.01) | 
+    rA3                = 777.8[mol*kg/(m^3*min)] * 0.0402[1/min] * exp((-166135[J/mol] / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * (P_O2_bar^0.8128) * (mass_frac_C^0.61) * flc2hs(c_O2, 0.01[mol/m^3]) | 
+    P_O2_bar           = max(c_O2 * 8.314[J/(mol*K)] * T / 1e5[Pa], 1e-5) | 
+    mass_frac_C        = max((c_C * 0.012[kg/mol]) / 560[kg/m^3], 1e-6) | 
+    rA4                = 5e-4[m^3/(mol*s)] * exp((-130000[J/mol] / 8.314[J/(mol*K)]) * (1/min(T, 773[K]) - 1/753[K])) * c_O2 * c_C * flc2hs(c_O2, 0.01[mol/m^3]) | 
+    R_in_local         = R_in_bot + (R_in_top - R_in_bot)*(z/H_bed)    | 
+    A_cross_local      = pi*(R_out^2 - R_in_local^2)                   | 
+    u_solid_z          = -(M_cat) / (rho_b * A_cross_local)            | 
+
+--- [3] GEOMETRY & MATERIALS ---
+  Geom pol1     | Type: Polygon         | Active: 1
+  Geom fin      | Type: Finalize        | Active: 1
+  Material mat1     | Label: Nitrogen [gas]         | Active: 1 | Sel: []
+  Material pmat2    | Label: Porous Material 1      | Active: 1 | Sel: [1]
+
+--- [4] COUPLING OPERATORS ---
+  Cpl intop1     | Type: Integration        | Active: 0 | Sel: [1]
+  Cpl aveop1     | Type: Average            | Active: 0 | Sel: []
+  Cpl aveop2     | Type: Average            | Active: 0 | Sel: [1]
+  Cpl bndsim1    | Type: BoundarySimilarity | Active: 0 | Sel: []
+  Cpl bndsim2    | Type: BoundarySimilarity | Active: 0 | Sel: [1]
+  Cpl builder_integrate1 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate2 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_average1 | Type: Average            | Active: 1 | Sel: [4]
+  Cpl builder_integrate3 | Type: Integration        | Active: 1 | Sel: [4]
+  Cpl builder_integrate4 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate5 | Type: Integration        | Active: 1 | Sel: [3]
+  Cpl builder_integrate6 | Type: Integration        | Active: 1 | Sel: [2]
+  Cpl builder_integrate7 | Type: Integration        | Active: 1 | Sel: [1  2  3  4]
+  Cpl builder_integrate8 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate9 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate10 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate11 | Type: Integration        | Active: 1 | Sel: [1  2  3  4]
+  Cpl builder_integrate12 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate13 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate14 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate15 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate16 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate17 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate18 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate19 | Type: Integration        | Active: 1 | Sel: [1  2  3  4]
+  Cpl builder_integrate20 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate21 | Type: Integration        | Active: 1 | Sel: [1  2  3  4]
+  Cpl builder_integrate22 | Type: Integration        | Active: 1 | Sel: [2  3]
+  Cpl builder_integrate23 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate24 | Type: Integration        | Active: 1 | Sel: [2  3]
+  Cpl builder_integrate25 | Type: Integration        | Active: 1 | Sel: [4]
+  Cpl builder_integrate26 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate27 | Type: Integration        | Active: 1 | Sel: [4]
+  Cpl builder_integrate28 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate29 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate30 | Type: Integration        | Active: 1 | Sel: [1]
+  Cpl builder_integrate31 | Type: Integration        | Active: 1 | Sel: [1  2  4]
+  Cpl builder_integrate32 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate33 | Type: Integration        | Active: 1 | Sel: [1  2  4]
+  Cpl builder_integrate34 | Type: Integration        | Active: 1 | Sel: [3]
+  Cpl builder_integrate35 | Type: Integration        | Active: 1 | Sel: []
+  Cpl builder_integrate36 | Type: Integration        | Active: 1 | Sel: [3]
+
+--- [5] PHYSICS & SUBFEATURES ---
+  Physics dl     | Type: PorousMediaFlowDarcy         | Active: 1 | Domains: [1]
+    Feat porous1    | Type: PorousMedium           | Active: 1 | Dim: 2 | Sel: [1]
+      Sub2 fluid1     | Type: FluidPorousMedium      | Active: 1 | Dim: 2 | Sel: [1]
+      Sub2 pm1        | Type: PorousMatrixPorousMedium | Active: 1 | Dim: 2 | Sel: [1]
+    Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: []
+    Feat nf1        | Type: NoFlow                 | Active: 1 | Dim: 1 | Sel: [2  3]
+    Feat gr1        | Type: Gravity                | Active: 0 | Dim:  | Sel: []
+    Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+    Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: []
+    Feat out1       | Type: Outlet                 | Active: 0 | Dim: 1 | Sel: []
+    Feat inl2       | Type: Inlet                  | Active: 0 | Dim: 1 | Sel: []
+    Feat out2       | Type: Outlet                 | Active: 1 | Dim: 1 | Sel: [1]
+    Feat inl1       | Type: Inlet                  | Active: 1 | Dim: 1 | Sel: [4]
+  Physics tds    | Type: DilutedSpecies               | Active: 1 | Domains: [1]
+    Feat cdm1       | Type: ConvectionDiffusionMigration | Active: 1 | Dim: 2 | Sel: [1]
+    Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: []
+    Feat nflx1      | Type: NoFlux                 | Active: 1 | Dim: 1 | Sel: [2  3]
+    Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+    Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: []
+    Feat in1        | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [4]
+    Feat in2        | Type: Inflow                 | Active: 0 | Dim: 1 | Sel: []
+    Feat out1       | Type: Outflow                | Active: 1 | Dim: 1 | Sel: [1]
+    Feat reac1      | Type: Reactions              | Active: 1 | Dim: 2 | Sel: [1]
+    Feat pc1        | Type: PeriodicCondition      | Active: 0 | Dim: 1 | Sel: [1]
+  Physics tds2   | Type: DilutedSpecies               | Active: 1 | Domains: [1]
+    Feat cdm1       | Type: ConvectionDiffusionMigration | Active: 1 | Dim: 2 | Sel: [1]
+    Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: []
+    Feat nflx1      | Type: NoFlux                 | Active: 1 | Dim: 1 | Sel: [1  4]
+    Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+    Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: []
+    Feat in1        | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [3]
+    Feat out1       | Type: Outflow                | Active: 1 | Dim: 1 | Sel: [2]
+    Feat reac1      | Type: Reactions              | Active: 1 | Dim: 2 | Sel: [1]
+    Feat pc1        | Type: PeriodicCondition      | Active: 0 | Dim: 1 | Sel: [2]
+  Physics ht     | Type: PorousMediaHeatTransfer      | Active: 1 | Domains: [1]
+    Feat porous1    | Type: PorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Sel: [1]
+      Sub2 fluid1     | Type: FluidPorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 init1    | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 ins1     | Type: ThermalInsulation      | Active: 1 | Dim: 1 | Sel: [2  3]
+        Sub3 cont1    | Type: ContinuityLTNE         | Active: 1 | Dim: 1 | Sel: []
+        Sub3 ifl1     | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: [4]
+        Sub3 ifl2     | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: []
+        Sub3 ofl1     | Type: ConvectiveOutflow      | Active: 1 | Dim: 1 | Sel: [1]
+      Sub2 pm1        | Type: PorousMatrixPorousMediumHeatTransferModel | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 init1    | Type: init                   | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 ins1     | Type: ThermalInsulation      | Active: 1 | Dim: 1 | Sel: [1  2  4]
+        Sub3 hs1      | Type: HeatSource             | Active: 1 | Dim: 2 | Sel: [1]
+        Sub3 temp1    | Type: TemperatureBoundary    | Active: 1 | Dim: 1 | Sel: [3]
+      Sub2 pts1       | Type: PelletsPorousMediumHeatTransferModel | Active: 0 | Dim: 2 | Sel: [1]
+        Sub3 init1    | Type: init                   | Active: 0 | Dim: 2 | Sel: [1]
+      Sub2 pfi1       | Type: PelletFluidInterfacePorousMediumHeatTransferModel | Active: 0 | Dim: 2 | Sel: [1]
+    Feat init1      | Type: init                   | Active: 1 | Dim: 2 | Sel: []
+    Feat axi1       | Type: AxialSymmetry          | Active: 1 | Dim: 1 | Sel: []
+    Feat ins1       | Type: ThermalInsulation      | Active: 1 | Dim: 1 | Sel: []
+    Feat idi1       | Type: IsothermalDomainInterface | Active: 0 | Dim: 1 | Sel: []
+      Sub2 lopac1     | Type: LayerOpacity           | Active: 0 | Dim: 1 | Sel: []
+    Feat ltneb1     | Type: LocalThermalNonequilibriumBoundary | Active: 1 | Dim: 1 | Sel: [1  2  3  4]
+    Feat os1        | Type: OpaqueSurface          | Active: 0 | Dim: 1 | Sel: []
+    Feat dcont1     | Type: Continuity             | Active: 0 | Dim: 1 | Sel: []
+    Feat hs1        | Type: HeatSource             | Active: 1 | Dim: 2 | Sel: []
+    Feat ifl1       | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: []
+    Feat ifl2       | Type: Inflow                 | Active: 1 | Dim: 1 | Sel: []
+    Feat ofl1       | Type: ConvectiveOutflow      | Active: 1 | Dim: 1 | Sel: []
+    Feat temp1      | Type: TemperatureBoundary    | Active: 1 | Dim: 1 | Sel: []
+    Feat pc1        | Type: PeriodicHeat           | Active: 0 | Dim: 1 | Sel: [2]
+    Feat pc2        | Type: PeriodicHeat           | Active: 0 | Dim: 1 | Sel: [1]
+
+--- [6] MESH & SOLUTION STATS ---
+  Mesh size       | Type: MeshSizeDefault    | Active: 1 | Sel: []
+  Mesh edg1       | Type: Edge               | Active: 1 | Sel: []
+  Mesh copy1      | Type: Copy               | Active: 0 | Sel: []
+  Mesh map1       | Type: Map                | Active: 1 | Sel: [1]
+  Mesh ftri3      | Type: FreeTri            | Active: 0 | Sel: [1]
+  Mesh size1      | Type: Size               | Active: 0 | Sel: []
+  Mesh ftri2      | Type: FreeTri            | Active: 0 | Sel: []
+  Mesh Elements: 12492 | DOFs (length(getU)): 105319 | U min/max/norm: [-1.115e+05, 1773, 5.451e+05]
+  Eval T            | N=12876 | Min=713.156 | Max=783.934 | Mean=769.282
+  Eval ht.Ts        | ERROR: mpheval (0): 无法计算表达式。
+未定义变量。
+  - 变量: ht.Ts
+  - 几何: geom1
+  - 域: 1
+无法计算表达式。
+  - 表达式: ht.Ts
+  - 特征: 计算
+
+  Eval c_O2         | N=12876 | Min=-3.82857e-05 | Max=0.376852 | Mean=0.220989
+  Eval w_coke       | ERROR: mpheval (0): 无法计算表达式。
+未定义变量。
+  - 变量: w_coke
+  - 几何: geom1
+  - 域: 1
+无法计算表达式。
+  - 表达式: w_coke
+  - 特征: 计算
+
+  Eval p            | N=12876 | Min=5.7344e-05 | Max=819.702 | Mean=329.462
+  Eval u_z_local    | ERROR: mpheval (0): 无法计算表达式。
+未定义变量。
+  - 变量: u_z_local
+  - 几何: geom1
+  - 域: 1
+无法计算表达式。
+  - 表达式: u_z_local
+  - 特征: 计算
+
+  Eval z_velocity   | N=12876 | Min=-0.000308766 | Max=-0.000308766 | Mean=-0.000308766
+  Eval dl.U         | N=12876 | Min=0.0974261 | Max=0.157157 | Mean=0.117281
+
+

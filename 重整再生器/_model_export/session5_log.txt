@@ -1,0 +1,4 @@
+== session5 start 02:52:01
+loaded
+porous_subfeatures.md written
+== done 02:52:19

@@ -1,0 +1,27 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+=== [STEP 1] Loading pre-calculated Case 1 (Normal) and Case 6 (Clog+Skew) ===
+
+=== [STEP 2] Loading Conical Sparse Model for Remaining 4 Cases ===
+
+=== [STEP 3] Solving Case 2: Middle Screen Clogging (beta=0.92, z=2.6m) ===
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.92 (z=2.60m, L=1.30m), alpha_skew=0.00
+[VERIFY PASS] Solved in 24.10s | Elem=4968 | DOFs=43111 | Ts=[440.0, 510.4]C | DP=979.7 Pa | Outlet Coke=0.073 wt%
+
+=== [STEP 4] Solving Case 3: Top Screen Clogging (beta=0.92, z=3.9m) ===
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.92 (z=3.90m, L=1.20m), alpha_skew=0.00
+[VERIFY PASS] Solved in 22.78s | Elem=4968 | DOFs=43111 | Ts=[440.0, 511.0]C | DP=963.6 Pa | Outlet Coke=0.045 wt%
+
+=== [STEP 5] Solving Case 4: Positive Catalyst Skew (alpha=+0.45) ===
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.00 (z=2.60m, L=1.30m), alpha_skew=0.45
+[VERIFY PASS] Solved in 17.46s | Elem=4968 | DOFs=43111 | Ts=[440.0, 510.4]C | DP=814.9 Pa | Outlet Coke=0.000 wt%
+
+=== [STEP 6] Solving Case 5: Negative Catalyst Skew (alpha=-0.45) ===
+[CONDITIONS] Configured operating & fault conditions: beta_clog=0.00 (z=2.60m, L=1.30m), alpha_skew=-0.45
+[VERIFY PASS] Solved in 17.08s | Elem=4968 | DOFs=43111 | Ts=[440.0, 510.9]C | DP=824.2 Pa | Outlet Coke=0.120 wt%
+
+=== [STEP 7] Rendering 4x6 Matrix Visualization Plot ===
+[DONE] 4x6 Matrix plot saved to: d:\资料-重整\学习资料\重整再生器\tmp\my_yunnan_4x6_fault_matrix.png

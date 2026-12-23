@@ -1,0 +1,42 @@
+== session3d start 02:46:47
+loaded, solving in memory...
+solved in 14.767905 s
+boundary 1 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+boundary 2 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+boundary 3 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+boundary 4 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+boundary 5 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+boundary 6 r= 0.25 z= -1.5049999999999997 
+boundary 7 r= 0.4 z= -2.2099999999999995 
+boundary 8 r= 0.3999999999999996 z= -0.7999999999999992 
+boundary 9 r= 0.25 z= 0.7049999999999998 
+boundary 10 r= 0.39999999999999986 z= 0.0 
+boundary 11 r= 0.3999999999999996 z= 1.4099999999999984 
+boundary 12 r= 0.5499999999999982 z= -1.505 
+boundary 13 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+boundary 14 r= 0.5499999999999996 z= 0.7050000000000005 
+boundary 15 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+boundary 16 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+boundary 17 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+boundary 18 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+domain 1 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+domain 2 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+domain 3 r= 0.39999999999999875 z= -1.504999999999987 
+domain 4 r= 0.4000000000000008 z= 0.7049999999999961 
+domain 5 r= None z= None FlException('Source_selection_not_meshed')FlException('Source_selection_not_meshed')
+entity_map.md written
+tag av1 = [0.26286490177008887, 0.0] 
+tag av2 = [23.36861176072926, 0.0] 
+tag av3 = [473.433775736619, 0.0] 
+tag av4 = [470.9220453346388, 0.0] 
+tag av6 = [493.94990958086044, 0.0] 
+tag av7 = [483.8618458612696, 0.0] 
+tag av8 = [468.31726252075646, 0.0] 
+tag av9 = [248.96969570425352, 0.0] 
+tag av10 = [0.24539493076270938, 0.0] 
+tag av11 = [0.3231223674932024, 0.0] 
+tag max1 = [515.3166562711517, 0.25, 0.9580769230769224] 
+tag max2 = [502.622003227891, 0.25, 0.9942307692307685] 
+tag max3 = [488.190339521419, 0.25, -0.8] 
+tag max4 = [481.37032716575004, 0.25, -0.8] 
+== done 02:47:19

@@ -1,0 +1,92 @@
+=== 09_safe_bip_calib.py Started ===
+Set col6_fs.MaximumIterations = 50
+Running stepped warm-start...
+  [WarmStart] bott=200.0 t/h -> converged=True (T1=88.4C, T76=243.1C)
+  [WarmStart] bott=208.0 t/h -> converged=True (T1=89.1C, T76=183.5C)
+  [WarmStart] bott=218.5 t/h -> converged=True (T1=87.3C, T76=152.4C)
+Initial BIPs & Specs: {'A_sb': 35.73799983172558, 'A_bs': 217.21905842621806, 'A_sh': 280.5891571601293, 'A_hs': 832.4057401366915, 'rr': 0.423, 'bott_tph': 218.5, 'bu': 0.26}
+[01/40] TRYING: A_sb=35.74 A_bs=217.22 A_sh=280.59 A_hs=832.41 | bott=218.50 rr=0.423 bu=0.260
+  -> RESULT: loss=10.869 (RMSE_T=10.87C, Bz=0.72%, T76=152.4C, t=0.81s) | best=10.869
+[02/40] TRYING: A_sb=30.29 A_bs=217.44 A_sh=281.92 A_hs=952.27 | bott=217.12 rr=0.367 bu=0.304
+  -> RESULT: loss=10.512 (RMSE_T=10.51C, Bz=1.65%, T76=157.3C, t=1.72s) | best=10.512
+[03/40] TRYING: A_sb=36.55 A_bs=241.84 A_sh=285.96 A_hs=909.17 | bott=219.76 rr=0.481 bu=0.302
+  -> RESULT: loss=11.225 (RMSE_T=11.23C, Bz=0.33%, T76=147.9C, t=17.75s) | best=10.512
+[04/40] TRYING: A_sb=32.02 A_bs=227.14 A_sh=236.90 A_hs=937.88 | bott=220.07 rr=0.426 bu=0.316
+  -> RESULT: loss=11.149 (RMSE_T=11.15C, Bz=0.10%, T76=148.1C, t=2.63s) | best=10.512
+[05/40] TRYING: A_sb=38.30 A_bs=192.04 A_sh=252.70 A_hs=992.20 | bott=220.03 rr=0.508 bu=0.360
+  -> RESULT: loss=11.720 (RMSE_T=11.72C, Bz=-3276700.00%, T76=149.8C, t=38.50s) | best=10.512
+[06/40] TRYING: A_sb=35.93 A_bs=180.41 A_sh=262.68 A_hs=851.53 | bott=218.29 rr=0.400 bu=0.343
+  -> RESULT: loss=10.804 (RMSE_T=10.80C, Bz=0.51%, T76=155.3C, t=2.03s) | best=10.512
+[07/40] TRYING: A_sb=38.65 A_bs=223.95 A_sh=227.25 A_hs=902.61 | bott=218.11 rr=0.412 bu=0.276
+  -> RESULT: loss=10.776 (RMSE_T=10.78C, Bz=1.08%, T76=153.0C, t=1.70s) | best=10.512
+[08/40] TRYING: A_sb=36.96 A_bs=217.08 A_sh=237.54 A_hs=834.52 | bott=219.00 rr=0.478 bu=0.289
+  -> RESULT: loss=10.984 (RMSE_T=10.98C, Bz=0.55%, T76=150.8C, t=2.53s) | best=10.512
+[09/40] TRYING: A_sb=41.70 A_bs=196.25 A_sh=271.61 A_hs=974.33 | bott=218.59 rr=0.431 bu=0.224
+  -> RESULT: loss=10.974 (RMSE_T=10.97C, Bz=0.50%, T76=153.1C, t=1.63s) | best=10.512
+[10/40] TRYING: A_sb=31.80 A_bs=184.98 A_sh=229.96 A_hs=900.55 | bott=216.51 rr=0.501 bu=0.307
+  -> RESULT: loss=12.628 (RMSE_T=10.29C, Bz=2.27%, T76=160.7C, t=1.81s) | best=10.512
+[11/40] TRYING: A_sb=35.31 A_bs=215.66 A_sh=250.17 A_hs=960.90 | bott=218.28 rr=0.457 bu=0.286
+  -> RESULT: loss=10.771 (RMSE_T=10.77C, Bz=0.97%, T76=153.0C, t=1.72s) | best=10.512
+[12/40] TRYING: A_sb=41.88 A_bs=259.55 A_sh=285.71 A_hs=852.32 | bott=217.54 rr=0.464 bu=0.332
+  -> RESULT: loss=13.429 (RMSE_T=10.79C, Bz=2.33%, T76=151.4C, t=1.63s) | best=10.512
+[13/40] TRYING: A_sb=35.77 A_bs=215.39 A_sh=323.74 A_hs=810.12 | bott=217.35 rr=0.400 bu=0.225
+  -> RESULT: loss=10.604 (RMSE_T=10.60C, Bz=1.60%, T76=156.0C, t=1.47s) | best=10.512
+[14/40] TRYING: A_sb=37.96 A_bs=225.67 A_sh=275.90 A_hs=840.03 | bott=220.61 rr=0.433 bu=0.256
+  -> RESULT: loss=11.878 (RMSE_T=11.88C, Bz=0.02%, T76=146.7C, t=2.33s) | best=10.512
+[15/40] TRYING: A_sb=35.53 A_bs=218.20 A_sh=317.20 A_hs=934.94 | bott=220.54 rr=0.445 bu=0.336
+  -> RESULT: loss=11.592 (RMSE_T=11.59C, Bz=0.05%, T76=147.1C, t=1.45s) | best=10.512
+[16/40] TRYING: A_sb=33.12 A_bs=253.43 A_sh=235.51 A_hs=895.45 | bott=218.58 rr=0.483 bu=0.283
+  -> RESULT: loss=11.003 (RMSE_T=11.00C, Bz=1.15%, T76=150.1C, t=2.72s) | best=10.512
+[17/40] TRYING: A_sb=42.39 A_bs=257.82 A_sh=319.02 A_hs=825.46 | bott=217.33 rr=0.361 bu=0.290
+  -> RESULT: loss=12.374 (RMSE_T=10.70C, Bz=2.14%, T76=152.7C, t=1.41s) | best=10.512
+[18/40] TRYING: A_sb=29.97 A_bs=238.73 A_sh=270.64 A_hs=815.56 | bott=216.00 rr=0.352 bu=0.301
+  -> RESULT: loss=17.253 (RMSE_T=10.27C, Bz=3.20%, T76=158.5C, t=1.47s) | best=10.512
+[19/40] TRYING: A_sb=41.92 A_bs=180.99 A_sh=313.56 A_hs=748.45 | bott=219.76 rr=0.456 bu=0.354
+  -> RESULT: loss=11.903 (RMSE_T=11.90C, Bz=-3276700.00%, T76=150.8C, t=37.73s) | best=10.512
+[20/40] TRYING: A_sb=38.15 A_bs=228.98 A_sh=241.84 A_hs=770.29 | bott=219.85 rr=0.449 bu=0.353
+  -> RESULT: loss=11.190 (RMSE_T=11.19C, Bz=0.20%, T76=148.2C, t=1.61s) | best=10.512
+[21/40] TRYING: A_sb=30.25 A_bs=225.11 A_sh=265.45 A_hs=910.06 | bott=217.85 rr=0.373 bu=0.327
+  -> RESULT: loss=10.619 (RMSE_T=10.62C, Bz=1.15%, T76=154.3C, t=1.95s) | best=10.512
+[22/40] TRYING: A_sb=30.32 A_bs=202.98 A_sh=289.52 A_hs=1018.56 | bott=217.78 rr=0.384 bu=0.293
+  -> RESULT: loss=10.692 (RMSE_T=10.69C, Bz=0.92%, T76=156.1C, t=1.63s) | best=10.512
+[23/40] TRYING: A_sb=29.87 A_bs=228.15 A_sh=282.82 A_hs=906.06 | bott=216.49 rr=0.338 bu=0.327
+  -> RESULT: loss=13.434 (RMSE_T=10.35C, Bz=2.42%, T76=158.4C, t=1.41s) | best=10.512
+[24/40] TRYING: A_sb=28.12 A_bs=212.12 A_sh=275.30 A_hs=993.34 | bott=217.13 rr=0.339 bu=0.294
+  -> RESULT: loss=10.476 (RMSE_T=10.48C, Bz=1.46%, T76=158.0C, t=1.39s) | best=10.476
+[25/40] TRYING: A_sb=27.24 A_bs=206.21 A_sh=258.63 A_hs=1064.67 | bott=217.62 rr=0.343 bu=0.273
+  -> RESULT: loss=10.612 (RMSE_T=10.61C, Bz=0.98%, T76=156.8C, t=1.47s) | best=10.476
+[26/40] TRYING: A_sb=28.21 A_bs=209.86 A_sh=268.10 A_hs=1008.95 | bott=216.44 rr=0.350 bu=0.288
+  -> RESULT: loss=12.228 (RMSE_T=10.29C, Bz=2.19%, T76=160.3C, t=1.45s) | best=10.476
+[27/40] TRYING: A_sb=26.75 A_bs=226.42 A_sh=255.27 A_hs=1000.45 | bott=217.06 rr=0.359 bu=0.309
+  -> RESULT: loss=10.766 (RMSE_T=10.48C, Bz=1.86%, T76=156.8C, t=1.31s) | best=10.476
+[28/40] TRYING: A_sb=26.72 A_bs=219.27 A_sh=291.95 A_hs=934.40 | bott=217.59 rr=0.341 bu=0.295
+  -> RESULT: loss=10.626 (RMSE_T=10.63C, Bz=1.14%, T76=156.0C, t=1.47s) | best=10.476
+[29/40] TRYING: A_sb=30.17 A_bs=200.59 A_sh=290.47 A_hs=975.85 | bott=217.00 rr=0.335 bu=0.269
+  -> RESULT: loss=10.448 (RMSE_T=10.45C, Bz=1.45%, T76=159.3C, t=1.45s) | best=10.448
+[30/40] TRYING: A_sb=29.23 A_bs=195.58 A_sh=279.48 A_hs=975.48 | bott=216.86 rr=0.351 bu=0.267
+  -> RESULT: loss=10.442 (RMSE_T=10.44C, Bz=1.51%, T76=160.2C, t=1.22s) | best=10.442
+[31/40] TRYING: A_sb=28.42 A_bs=195.02 A_sh=262.49 A_hs=1021.77 | bott=217.37 rr=0.369 bu=0.287
+  -> RESULT: loss=10.553 (RMSE_T=10.55C, Bz=1.11%, T76=158.4C, t=1.55s) | best=10.442
+[32/40] TRYING: A_sb=27.97 A_bs=209.78 A_sh=296.41 A_hs=998.21 | bott=217.31 rr=0.346 bu=0.288
+  -> RESULT: loss=10.595 (RMSE_T=10.59C, Bz=1.27%, T76=157.6C, t=1.31s) | best=10.442
+[33/40] TRYING: A_sb=30.03 A_bs=210.02 A_sh=272.86 A_hs=921.91 | bott=216.98 rr=0.355 bu=0.269
+  -> RESULT: loss=10.460 (RMSE_T=10.46C, Bz=1.66%, T76=158.4C, t=1.30s) | best=10.442
+[34/40] TRYING: A_sb=27.41 A_bs=202.34 A_sh=281.97 A_hs=986.10 | bott=216.53 rr=0.334 bu=0.253
+  -> RESULT: loss=10.889 (RMSE_T=10.31C, Bz=1.92%, T76=160.9C, t=1.56s) | best=10.442
+[35/40] TRYING: A_sb=29.49 A_bs=183.11 A_sh=268.91 A_hs=1046.47 | bott=217.16 rr=0.332 bu=0.282
+  -> RESULT: loss=10.474 (RMSE_T=10.47C, Bz=1.09%, T76=160.3C, t=1.44s) | best=10.442
+[36/40] TRYING: A_sb=30.27 A_bs=185.74 A_sh=285.30 A_hs=976.51 | bott=217.40 rr=0.338 bu=0.254
+  -> RESULT: loss=10.620 (RMSE_T=10.62C, Bz=0.92%, T76=159.1C, t=1.22s) | best=10.442
+[37/40] TRYING: A_sb=28.36 A_bs=188.10 A_sh=259.93 A_hs=961.69 | bott=217.30 rr=0.375 bu=0.261
+  -> RESULT: loss=10.588 (RMSE_T=10.59C, Bz=1.09%, T76=159.1C, t=1.47s) | best=10.442
+[38/40] TRYING: A_sb=26.96 A_bs=182.96 A_sh=258.15 A_hs=916.64 | bott=216.98 rr=0.362 bu=0.293
+  -> RESULT: loss=10.501 (RMSE_T=10.50C, Bz=1.26%, T76=160.9C, t=1.22s) | best=10.442
+[39/40] TRYING: A_sb=28.53 A_bs=204.34 A_sh=284.27 A_hs=999.63 | bott=217.54 rr=0.358 bu=0.256
+  -> RESULT: loss=10.574 (RMSE_T=10.57C, Bz=1.10%, T76=157.0C, t=1.42s) | best=10.442
+[40/40] TRYING: A_sb=27.90 A_bs=194.42 A_sh=300.90 A_hs=1034.54 | bott=217.44 rr=0.363 bu=0.277
+  -> RESULT: loss=10.484 (RMSE_T=10.48C, Bz=1.06%, T76=158.2C, t=1.38s) | best=10.442
+
+=== Applying Best Calibrated BIPs & Saving ===
+Best Params: {'A_sb': 29.231150370588313, 'A_bs': 195.58497686419923, 'A_sh': 279.47869774409605, 'A_hs': 975.4778228177134, 'rr': 0.35133181849655204, 'bott_tph': 216.86076201859728, 'bu': 0.26659144611346947}
+Best Result: loss=10.4188 | RMSE_T=10.42 C | Raffinate Bz=1.5438 wt% | Meta={'elapsed': 1.3750770092010498, 'converged': True, 'timeout': False, 'T1': 89.13048474864314, 'T9': 103.94500613179991, 'T32': 111.74067300564627, 'T50': 120.98397877260328, 'T76': 160.25741431171593}
+Saved calibrated model to: C:\Users\Administrator\Desktop\芳烃抽提20260826_bip_calibrated.ksc

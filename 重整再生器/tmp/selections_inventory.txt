@@ -1,0 +1,53 @@
+=== Model Selections and Boundary Inspection ===
+
+Physics: dl
+  Feature porous1 (PorousMedium): entities=[34]
+  Feature axi1 (AxialSymmetry): entities=[]
+  Feature nf1 (NoFlow): entities=[  117801]
+  Feature gr1 (Gravity): entities=[]
+  Feature init1 (init): entities=[34]
+  Feature dcont1 (Continuity): entities=[]
+  Feature out1 (Outlet): entities=[6]
+  Feature inl2 (Inlet): entities=[12]
+  Feature out2 (Outlet): entities=[9]
+  Feature inl1 (Inlet): entities=[14]
+
+Physics: tds
+  Feature cdm1 (ConvectionDiffusionMigration): entities=[34]
+  Feature axi1 (AxialSymmetry): entities=[]
+  Feature nflx1 (NoFlux): entities=[  117801]
+  Feature init1 (init): entities=[34]
+  Feature dcont1 (Continuity): entities=[]
+  Feature in1 (Inflow): entities=[14]
+  Feature in2 (Inflow): entities=[12]
+  Feature out1 (Outflow): entities=[69]
+  Feature reac1 (Reactions): entities=[34]
+  Feature pc1 (PeriodicCondition): entities=[ 192]
+
+Physics: tds2
+  Feature cdm1 (ConvectionDiffusionMigration): entities=[34]
+  Feature axi1 (AxialSymmetry): entities=[]
+  Feature nflx1 (NoFlux): entities=[  116924]
+  Feature init1 (init): entities=[34]
+  Feature dcont1 (Continuity): entities=[]
+  Feature in1 (Inflow): entities=[11]
+  Feature out1 (Outflow): entities=[7]
+  Feature reac1 (Reactions): entities=[34]
+  Feature pc1 (PeriodicCondition): entities=[ 180]
+
+Physics: ht
+  Feature porous1 (PorousMediumHeatTransferModel): entities=[34]
+  Feature init1 (init): entities=[]
+  Feature axi1 (AxialSymmetry): entities=[]
+  Feature ins1 (ThermalInsulation): entities=[]
+  Feature idi1 (IsothermalDomainInterface): entities=[]
+  Feature ltneb1 (LocalThermalNonequilibriumBoundary): entities=[    111167890124]
+  Feature os1 (OpaqueSurface): entities=[]
+  Feature dcont1 (Continuity): entities=[]
+  Feature hs1 (HeatSource): entities=[]
+  Feature ifl1 (Inflow): entities=[]
+  Feature ifl2 (Inflow): entities=[]
+  Feature ofl1 (ConvectiveOutflow): entities=[]
+  Feature temp1 (TemperatureBoundary): entities=[]
+  Feature pc1 (PeriodicHeat): entities=[ 180]
+  Feature pc2 (PeriodicHeat): entities=[ 192]

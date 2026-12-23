@@ -1,0 +1,133 @@
+=== Regenerator14.mph Full Physics and Boundary Inspection ===
+
+--- 1. Geometry Features (geom1) ---
+  [Geometry Feature] Tag: r1         | Type: Rectangle
+  [Geometry Feature] Tag: r2         | Type: Rectangle
+  [Geometry Feature] Tag: r3         | Type: Rectangle
+  [Geometry Feature] Tag: ls1        | Type: LineSegment
+  [Geometry Feature] Tag: ls2        | Type: LineSegment
+  [Geometry Feature] Tag: fin        | Type: Finalize
+
+--- 2. Coupling Operators (model.cpl) ---
+  [Operator] Tag: intop1       | Type: Integration
+  [Operator] Tag: aveop1       | Type: Average
+  [Operator] Tag: aveop2       | Type: Average
+  [Operator] Tag: bndsim1      | Type: BoundarySimilarity
+  [Operator] Tag: bndsim2      | Type: BoundarySimilarity
+  [Operator] Tag: builder_integrate1 | Type: Integration
+  [Operator] Tag: builder_integrate2 | Type: Integration
+  [Operator] Tag: builder_average1 | Type: Average
+  [Operator] Tag: builder_integrate3 | Type: Integration
+  [Operator] Tag: builder_integrate4 | Type: Integration
+  [Operator] Tag: builder_average2 | Type: Average
+  [Operator] Tag: builder_integrate5 | Type: Integration
+  [Operator] Tag: builder_integrate6 | Type: Integration
+  [Operator] Tag: builder_integrate7 | Type: Integration
+  [Operator] Tag: builder_integrate8 | Type: Integration
+  [Operator] Tag: builder_integrate9 | Type: Integration
+  [Operator] Tag: src_avg_pc11 | Type: Average
+  [Operator] Tag: dst_avg_pc11 | Type: Average
+  [Operator] Tag: src2dst_pc11 | Type: BoundarySimilarity
+  [Operator] Tag: dst2src_pc11 | Type: BoundarySimilarity
+  [Operator] Tag: builder_integrate10 | Type: Integration
+  [Operator] Tag: builder_integrate11 | Type: Integration
+  [Operator] Tag: builder_integrate12 | Type: Integration
+  [Operator] Tag: builder_integrate13 | Type: Integration
+  [Operator] Tag: builder_integrate14 | Type: Integration
+  [Operator] Tag: builder_integrate15 | Type: Integration
+  [Operator] Tag: builder_integrate16 | Type: Integration
+  [Operator] Tag: builder_integrate17 | Type: Integration
+  [Operator] Tag: builder_integrate18 | Type: Integration
+  [Operator] Tag: builder_integrate19 | Type: Integration
+  [Operator] Tag: builder_integrate20 | Type: Integration
+  [Operator] Tag: builder_integrate21 | Type: Integration
+  [Operator] Tag: builder_integrate22 | Type: Integration
+  [Operator] Tag: builder_integrate23 | Type: Integration
+  [Operator] Tag: builder_integrate24 | Type: Integration
+  [Operator] Tag: builder_integrate25 | Type: Integration
+  [Operator] Tag: builder_integrate26 | Type: Integration
+  [Operator] Tag: builder_integrate27 | Type: Integration
+  [Operator] Tag: builder_integrate28 | Type: Integration
+  [Operator] Tag: builder_integrate29 | Type: Integration
+  [Operator] Tag: builder_integrate30 | Type: Integration
+  [Operator] Tag: builder_integrate31 | Type: Integration
+  [Operator] Tag: builder_integrate32 | Type: Integration
+  [Operator] Tag: builder_integrate33 | Type: Integration
+  [Operator] Tag: builder_integrate34 | Type: Integration
+  [Operator] Tag: builder_integrate35 | Type: Integration
+  [Operator] Tag: builder_integrate36 | Type: Integration
+  [Operator] Tag: builder_integrate37 | Type: Integration
+  [Operator] Tag: builder_integrate38 | Type: Integration
+  [Operator] Tag: builder_integrate39 | Type: Integration
+  [Operator] Tag: builder_integrate40 | Type: Integration
+  [Operator] Tag: builder_integrate41 | Type: Integration
+  [Operator] Tag: builder_integrate42 | Type: Integration
+  [Operator] Tag: builder_integrate43 | Type: Integration
+  [Operator] Tag: builder_integrate44 | Type: Integration
+  [Operator] Tag: builder_integrate45 | Type: Integration
+  [Operator] Tag: src_avg_pc12 | Type: Average
+  [Operator] Tag: dst_avg_pc12 | Type: Average
+  [Operator] Tag: src2dst_pc12 | Type: BoundarySimilarity
+  [Operator] Tag: dst2src_pc12 | Type: BoundarySimilarity
+
+--- 3. Physics Interfaces & Selection Nodes ---
+
+========================================
+Physics Tag: dl | Name: 达西定律
+========================================
+  ├── Feature Tag: porous1        | Type: PorousMedium
+  ├── Feature Tag: axi1           | Type: AxialSymmetry
+  ├── Feature Tag: nf1            | Type: NoFlow
+  ├── Feature Tag: gr1            | Type: Gravity
+  ├── Feature Tag: init1          | Type: init
+  ├── Feature Tag: dcont1         | Type: Continuity
+  ├── Feature Tag: out1           | Type: Outlet
+  ├── Feature Tag: inl2           | Type: Inlet
+  ├── Feature Tag: out2           | Type: Outlet
+  ├── Feature Tag: inl1           | Type: Inlet
+
+========================================
+Physics Tag: tds | Name: 气相传递
+========================================
+  ├── Feature Tag: cdm1           | Type: ConvectionDiffusionMigration
+  ├── Feature Tag: axi1           | Type: AxialSymmetry
+  ├── Feature Tag: nflx1          | Type: NoFlux
+  ├── Feature Tag: init1          | Type: init
+  ├── Feature Tag: dcont1         | Type: Continuity
+  ├── Feature Tag: in1            | Type: Inflow
+  ├── Feature Tag: in2            | Type: Inflow
+  ├── Feature Tag: out1           | Type: Outflow
+  ├── Feature Tag: reac1          | Type: Reactions
+  ├── Feature Tag: pc1            | Type: PeriodicCondition
+
+========================================
+Physics Tag: tds2 | Name: 固相传递
+========================================
+  ├── Feature Tag: cdm1           | Type: ConvectionDiffusionMigration
+  ├── Feature Tag: axi1           | Type: AxialSymmetry
+  ├── Feature Tag: nflx1          | Type: NoFlux
+  ├── Feature Tag: init1          | Type: init
+  ├── Feature Tag: dcont1         | Type: Continuity
+  ├── Feature Tag: in1            | Type: Inflow
+  ├── Feature Tag: out1           | Type: Outflow
+  ├── Feature Tag: reac1          | Type: Reactions
+  ├── Feature Tag: pc1            | Type: PeriodicCondition
+
+========================================
+Physics Tag: ht | Name: 多孔介质传热
+========================================
+  ├── Feature Tag: porous1        | Type: PorousMediumHeatTransferModel
+  ├── Feature Tag: init1          | Type: init
+  ├── Feature Tag: axi1           | Type: AxialSymmetry
+  ├── Feature Tag: ins1           | Type: ThermalInsulation
+  ├── Feature Tag: idi1           | Type: IsothermalDomainInterface
+  ├── Feature Tag: ltneb1         | Type: LocalThermalNonequilibriumBoundary
+  ├── Feature Tag: os1            | Type: OpaqueSurface
+  ├── Feature Tag: dcont1         | Type: Continuity
+  ├── Feature Tag: hs1            | Type: HeatSource
+  ├── Feature Tag: ifl1           | Type: Inflow
+  ├── Feature Tag: ifl2           | Type: Inflow
+  ├── Feature Tag: ofl1           | Type: ConvectiveOutflow
+  ├── Feature Tag: temp1          | Type: TemperatureBoundary
+  ├── Feature Tag: pc1            | Type: PeriodicHeat
+  ├── Feature Tag: pc2            | Type: PeriodicHeat

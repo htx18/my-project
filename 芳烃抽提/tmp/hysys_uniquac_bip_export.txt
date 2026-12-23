@@ -1,0 +1,13 @@
+=== Aspen HYSYS V11.0 UNIQUAC Binary Interaction Parameters (Aij, cal/gmol) ===
+Components: ['SULFOLANE', 'Benzene', 'n-Hexane', '2-Mpentane', '3-Mpentane', 'Mcyclopentan', 'Cyclohexane', 'H2O']
+
+Comp i           Comp j                    Aij          Aji          Bij          Bji
+-------------------------------------------------------------------------------------
+SULFOLANE        Benzene               73.8998     288.6210       0.0000       0.0000
+SULFOLANE        n-Hexane          -32767.0000  -32767.0000  -32767.0000  -32767.0000
+SULFOLANE        2-Mpentane        -32767.0000  -32767.0000  -32767.0000  -32767.0000
+SULFOLANE        3-Mpentane        -32767.0000  -32767.0000  -32767.0000  -32767.0000
+SULFOLANE        Mcyclopentan      -32767.0000  -32767.0000  -32767.0000  -32767.0000
+SULFOLANE        Cyclohexane       -32767.0000  -32767.0000  -32767.0000  -32767.0000
+SULFOLANE        H2O                 -433.7261    1117.1340       0.0000       0.0000
+Benzene          n-Hexane             251.6788    -141.2077       0.0000       0.0000

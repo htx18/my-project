@@ -1,0 +1,36 @@
+== session2 start 02:41:28
+loaded
+mesh features: ['size', 'edg1', 'copy1', 'map1', 'ftri3', 'size1', 'ftri2']
+mesh_current.md written
+mesh.stat(): Type: Mesh Statistics
+Tag: statistics
+mesh.getNumElem(): 2652
+geom.getNDomains() = 5
+geom.getNBoundaries() = 18
+geom.getNEdges() = 18
+geom.getNVertices() = 14
+per-set bbox failed, trying per-entity loop
+domain 1 None
+domain 2 None
+domain 3 None
+domain 4 None
+domain 5 None
+boundary 1 None
+boundary 2 None
+boundary 3 None
+boundary 4 None
+boundary 5 None
+boundary 6 None
+boundary 7 None
+boundary 8 None
+boundary 9 None
+boundary 10 None
+boundary 11 None
+boundary 12 None
+boundary 13 None
+boundary 14 None
+boundary 15 None
+boundary 16 None
+boundary 17 None
+boundary 18 None
+== done 02:41:44

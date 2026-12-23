@@ -1,0 +1,304 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+======================================================================
+>>> [Phase 1] 运行 yunnan_fix_run 逻辑: 几何尺寸放大与流速跟随
+======================================================================
+{错误使用 rebuild_single_rectangle_chain
+Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: Unknown property
+Messages:
+	未知属性。
+	- 属性: damp
+
+Stack trace:
+	at com.comsol.model.dbmodel.PropFeatureDb.getPropValue(SourceFile:1667)
+	at com.comsol.model.dbmodel.PropFeatureDb.c(SourceFile:1609)
+	at com.comsol.model.dbmodel.PropFeatureDb.b(SourceFile:1439)
+	at com.comsol.model.dbmodel.PropFeatureDb.set(SourceFile:636)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+======================================================================
+>>> [Phase 1] 运行 yunnan_fix_run 逻辑: 几何尺寸放大与流速跟随
+======================================================================
+Solver setting note: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Unknown property
+Messages:
+	未知属性。
+	- 属性: damp
+
+Stack trace:
+	at com.comsol.model.dbmodel.PropFeatureDb.getPropValue(SourceFile:1667)
+	at com.comsol.model.dbmodel.PropFeatureDb.c(SourceFile:1609)
+	at com.comsol.model.dbmodel.PropFeatureDb.b(SourceFile:1439)
+	at com.comsol.model.dbmodel.PropFeatureDb.set(SourceFile:636)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Phase 1 converged!
+======================================================================
+>>> [Phase 2] 运行 run_yunnan_process 逻辑: 注入云南 DCS 真实工况
+======================================================================
+Phase 2 converged!
+======================================================================
+>>> [Phase 3] 运行 decouple_stage2 逻辑: 切除二段软连接与跨段算子
+======================================================================
+{错误使用 rebuild_single_rectangle_chain
+Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	以下特征遇到问题：
+	- 特征: 稳态求解器 1 (sol1/s1)
+
+	找到未定义的值。
+	- 详细信息: 在  中找到未定义的值方程残余矢量.
+有 861 个自由度，在变量 comp1.c_O2 的矢量中为 NaN/Inf。
+ 位于坐标： (1.25,-0.8), (1.21429,-0.8), (1.17857,-0.8), (1.14286,-0.8), (1.10714,-0.8), ...
+
+有 981 个自由度，在变量 comp1.ht.porous.fluid.T 的矢量中为 NaN/Inf。
+ 位于坐标： (1.25,-0.8), (1.21429,-0.8), (1.17857,-0.8), (1.14286,-0.8), (1.10714,-0.8), ...
+
+Stack trace:
+	at solvermodel.cpp. Row: 6763(Detail: Undefined_value_found_in_x_noPeriod#@the_equation_residual_vector@#.
+@There_are@# @x_degrees_of_freedom_giving_NaN_Inf_in_the_vector_for_the_variable_x#861#comp1.c_O2@#
+@# @at_coordinates@# (1.25,-0.8), (1.21429,-0.8), (1.17857,-0.8), (1.14286,-0.8), (1.10714,-0.8), ...
+
+@There_are@# @x_degrees_of_freedom_giving_NaN_Inf_in_the_vector_for_the_variable_x#981#comp1.ht.porous.fluid.T@#
+@# @at_coordinates@# (1.25,-0.8), (1.21429,-0.8), (1.17857,-0.8), (1.14286,-0.8), (1.10714,-0.8), ...
+
+:0)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(Native Method)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(SourceFile:29)
+	at com.comsol.nativemph.d.j.a(SourceFile:30)
+	at com.comsol.nativeutil.runnable.h.run(SourceFile:129)
+	at com.comsol.solver.solution.SolverBase.a(SourceFile:256)
+	at com.comsol.solver.solution.SolverStationary.a(SourceFile:317)
+	at com.comsol.solver.solution.SolverBase.doExecute(SourceFile:75)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:280)
+	at com.comsol.solver.SolverOperation.addError(SourceFile:540)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:284)
+	at com.comsol.model.method.SolverSequenceMethod.doRun(SourceFile:2280)
+	at com.comsol.model.method.SolverSequenceMethod.doRunAll(SourceFile:3002)
+	at com.comsol.model.dbmodel.SolverSequenceDb.runAll(SourceFile:283)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+======================================================================
+>>> [Phase 1] 运行 yunnan_fix_run 逻辑: 几何尺寸放大与流速跟随
+======================================================================
+Solver setting note: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Unknown property
+Messages:
+	未知属性。
+	- 属性: damp
+
+Stack trace:
+	at com.comsol.model.dbmodel.PropFeatureDb.getPropValue(SourceFile:1667)
+	at com.comsol.model.dbmodel.PropFeatureDb.c(SourceFile:1609)
+	at com.comsol.model.dbmodel.PropFeatureDb.b(SourceFile:1439)
+	at com.comsol.model.dbmodel.PropFeatureDb.set(SourceFile:636)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Phase 1 converged!
+======================================================================
+>>> [Phase 2] 运行 run_yunnan_process 逻辑: 注入云南 DCS 真实工况
+======================================================================
+Phase 2 converged!
+======================================================================
+>>> [Phase 3] 运行解耦与单段收缩: 注销算子并同步收缩物理场至 Domain 4
+======================================================================
+Phase 3 (Decoupled & Domain 4 converged)!
+======================================================================
+>>> [Phase 5] 运行 clean_single_rectangle 逻辑: 切除 r2/r3/ls1/ls2 固化单矩形
+======================================================================
+{错误使用 rebuild_single_rectangle_chain
+Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	以下特征遇到问题：
+	- 特征: 编译方程: 稳态 (sol1/st1)
+
+	多物理场编译错误。
+
+	算子 aveop1 的源选择必须非空。
+
+Stack trace:
+	at com.comsol.model.operations.cpl.ScalarOperation.toElementSyntax(SourceFile:235)
+	at com.comsol.model.operations.cpl.CplOperation.toElementSyntax(SourceFile:111)
+	at com.comsol.model.method.CplMethod.toElementSyntax(SourceFile:139)
+	at com.comsol.model.dbmodel.ModelEntityDb.toElementSyntax(SourceFile:518)
+	at com.comsol.model.method.ModelEntityListMethod.toElementSyntax(SourceFile:282)
+	at com.comsol.model.dbmodel.ModelEntityDb.toElementSyntax(SourceFile:518)
+	at com.comsol.model.method.ModelMethod.toElementSyntax(SourceFile:452)
+	at com.comsol.model.dbmodel.ModelEntityDb.toElementSyntax(SourceFile:518)
+	at com.comsol.model.method.XMeshNativeMethod.meshextend(SourceFile:477)
+	at com.comsol.model.method.ModelMethod.meshextend(SourceFile:788)
+	at com.comsol.model.dbmodel.ModelDb.a(SourceFile:2075)
+	at com.comsol.model.dbmodel.ModelDb.meshextend(SourceFile:1336)
+	at com.comsol.model.dbimodel.Model.meshextend(SourceFile:878)
+	at com.comsol.solver.solution.SolverAnalysis.doGenSavePoint(SourceFile:431)
+	at com.comsol.solver.solution.SolverAnalysis.a(SourceFile:354)
+	at com.comsol.solver.solution.SolverAnalysis.doExecute(SourceFile:205)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:280)
+	at com.comsol.solver.SolverOperation.addError(SourceFile:540)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:284)
+	at com.comsol.model.method.SolverSequenceMethod.doRun(SourceFile:2280)
+	at com.comsol.model.method.SolverSequenceMethod.doRunAll(SourceFile:3002)
+	at com.comsol.model.dbmodel.SolverSequenceDb.runAll(SourceFile:283)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+======================================================================
+>>> [Phase 1] 运行 yunnan_fix_run 逻辑: 几何尺寸放大与流速跟随
+======================================================================
+Solver setting note: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Unknown property
+Messages:
+	未知属性。
+	- 属性: damp
+
+Stack trace:
+	at com.comsol.model.dbmodel.PropFeatureDb.getPropValue(SourceFile:1667)
+	at com.comsol.model.dbmodel.PropFeatureDb.c(SourceFile:1609)
+	at com.comsol.model.dbmodel.PropFeatureDb.b(SourceFile:1439)
+	at com.comsol.model.dbmodel.PropFeatureDb.set(SourceFile:636)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Phase 1 converged!
+======================================================================
+>>> [Phase 2] 运行 run_yunnan_process 逻辑: 注入云南 DCS 真实工况
+======================================================================
+Phase 2 converged!
+======================================================================
+>>> [Phase 3] 运行解耦与单段收缩: 注销算子并同步收缩物理场至 Domain 4
+======================================================================
+Phase 3 (Decoupled & Domain 4 converged)!
+======================================================================
+>>> [Phase 5] 运行 clean_single_rectangle & fix_cpl: 切除多余实体与注销孤立算子
+======================================================================
+Phase 5 converged!
+Rebuilt single rectangle model saved to: d:\资料-重整\学习资料\重整再生器\tmp\Regenerator14_yunnan_single_rectangle_rebuilt.mph
+======================================================================
+>>> [Phase 6] 严格一致性比对: 重构副本 vs 上周历史单矩形基准
+======================================================================
+{错误使用 mpheval
+Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: Variable refers to an object which is no longer in the model
+Messages:
+	变量指向了一个不再存在于模型的对象。
+
+Stack trace:
+	at com.comsol.bridge.command.c.run(SourceFile:60)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+
+出错 rebuild_single_rectangle_chain (第 137 行)
+T_new = mpheval(model, 'T');
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 

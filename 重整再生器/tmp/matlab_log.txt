@@ -1,0 +1,858 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading Regenerator14.mph...
+Model loaded successfully!
+Evaluating probes / variables...
+mpheval error: 输出参数太多。
+Successfully saved Regenerator14_solved.mph!
+MATLAB LiveLink script completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading Regenerator14.mph...
+Model loaded successfully!
+Evaluating temperature field T via mpheval...
+mpheval error: mpheval (0): Dataset "dset1" is empty
+Successfully saved Regenerator14_solved.mph!
+MATLAB LiveLink script completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading Regenerator14.mph...
+Model loaded successfully!
+Running solver sol1...
+Solver sol1 completed successfully!
+Evaluating temperature field T via mpheval...
+Successfully exported Regenerator14_extracted.mat!
+Successfully saved Regenerator14_solved.mph!
+MATLAB LiveLink script completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading Regenerator14.mph...
+Model loaded successfully!
+Modifying rectangle r1 height to H1/2...
+Geometry updated successfully!
+Re-running mesh and solver sol1...
+Solver sol1 completed successfully!
+Evaluating temperature field T via mpheval...
+Successfully exported Regenerator14_modified_extracted.mat!
+Successfully saved Regenerator14_modified.mph!
+MATLAB LiveLink script completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading Regenerator14.mph...
+Model loaded successfully!
+Updating parameters to Yunnan 4.84m single-stage geometry...
+Parameters updated successfully!
+Updating geometry features...
+Geometry geom1 updated successfully!
+Re-running mesh and solver sol1...
+Solver error: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	以下特征遇到问题：
+	- 特征: 稳态求解器 1 (sol1/s1)
+
+	至少有一个点的拉伸耦合变量插值失败：找不到源点。
+	- 几何: geom1
+	- 边界: 11
+	- 目标坐标。: [1.25; 2.5918888888888763], [1.25; 2.6109444444444376], [1.25; 2.629999999999999], [1.25; 2.5537777777777642], [1.25; 2.5728333333333202], ...
+
+	无法计算算子的雅可比矩阵。
+	- 算子: comp1.bndsim1
+	- 几何: geom1
+	- 边界: 11
+
+	无法计算表达式的雅可比矩阵。
+	- 表达式: comp1.p-comp1.dl.p0
+
+Stack trace:
+	at xevalutil.cpp. Row: 361(Detail: :2)
+	at elcplutil.cpp. Row: 5134(Detail: :1)
+	at elcplutil.cpp. Row: 4352(Detail: :0)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(Native Method)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(SourceFile:29)
+	at com.comsol.nativemph.d.j.a(SourceFile:30)
+	at com.comsol.nativeutil.runnable.h.run(SourceFile:129)
+	at com.comsol.solver.solution.SolverBase.a(SourceFile:256)
+	at com.comsol.solver.solution.SolverStationary.a(SourceFile:317)
+	at com.comsol.solver.solution.SolverBase.doExecute(SourceFile:75)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:280)
+	at com.comsol.solver.SolverOperation.addError(SourceFile:540)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:284)
+	at com.comsol.model.method.SolverSequenceMethod.doRun(SourceFile:2280)
+	at com.comsol.model.method.SolverSequenceMethod.doRunAll(SourceFile:3002)
+	at com.comsol.model.dbmodel.SolverSequenceDb.runAll(SourceFile:283)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Evaluating temperature field T via mpheval...
+Successfully exported T to Regenerator14_yunnan_extracted.mat!
+Evaluating mass_frac_C via mpheval...
+Successfully exported coke to Regenerator14_yunnan_coke.mat!
+Successfully saved Regenerator14_yunnan.mph!
+MATLAB LiveLink Yunnan single-stage script completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading Regenerator14.mph...
+Model loaded successfully!
+Deactivating 2-stage coupling operators...
+bndsim1 and bndsim2 deactivated!
+r2 deactivated for single-stage bed!
+Updating parameters for Yunnan single-stage (H=4.84m, Rin=1.0m, Rout=1.25m)...
+Parameters updated successfully!
+Updating geometry feature r1...
+Geometry geom1 updated successfully!
+Re-running mesh and solver sol1...
+Solver error: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: A problem occurred when building mesh feature X in Y#复制 1#网格 1
+Messages:
+	在“网格 1”中构建网格特征“复制 1”时出现问题。
+
+	必须指定源。
+
+Stack trace:
+	at meshcopy.cpp. Row: 652(Detail: :0)
+	at com.comsol.nativejni.mesh.Mesh.copy(Native Method)
+	at com.comsol.nativejni.mesh.Mesh.copy(SourceFile:364)
+	at com.comsol.nativemph.mesh.Mesh.a(SourceFile:213)
+	at com.comsol.nativemph.mesh.Mesh.a(SourceFile:228)
+	at com.comsol.nativemph.mesh.a.a(SourceFile:31)
+	at com.comsol.nativeutil.runnable.h.run(SourceFile:129)
+	at com.comsol.geommesh.mesh.MeshCopyGeneral.doBuild(SourceFile:437)
+	at com.comsol.geommesh.mesh.MeshOperation.build(SourceFile:509)
+	at com.comsol.model.method.MeshSequenceMethod.a(SourceFile:2566)
+	at com.comsol.model.method.MeshSequenceMethod.a(SourceFile:2483)
+	at com.comsol.model.method.MeshSequenceMethod.run(SourceFile:2273)
+	at com.comsol.model.method.MeshSequenceMethod.run(SourceFile:2326)
+	at com.comsol.model.method.MeshSequenceMethod.run(SourceFile:2038)
+	at com.comsol.model.dbmodel.MeshSequenceDb.run(SourceFile:547)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Evaluating temperature field T via mpheval...
+mpheval T error: mpheval (0): Dataset "dset1" is empty
+Evaluating mass_frac_C via mpheval...
+mpheval coke error: mpheval (0): Dataset "dset1" is empty
+Successfully saved Regenerator14_yunnan_single.mph!
+MATLAB LiveLink Yunnan single-stage execution completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading Regenerator14.mph...
+Model loaded successfully!
+Deactivating 2-stage coupling operators...
+bndsim1 and bndsim2 deactivated!
+r2 deactivated for single-stage bed!
+mesh copy1 deactivated!
+Updating parameters for Yunnan single-stage (H=4.84m, Rin=1.0m, Rout=1.25m)...
+Parameters updated successfully!
+Updating geometry feature r1...
+Geometry geom1 updated successfully!
+Re-running mesh and solver sol1...
+Solver error: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	以下特征遇到问题：
+	- 特征: 编译方程: 稳态 (sol1/st1)
+
+	编译方程时出错。
+
+	找不到源边界，或源选择为空。
+	- 特征: 周期性条件 1 (pc1)
+
+	无法推导周期性边界。
+	- 特征: 周期性条件 1 (pc1)
+	- 变量: map.item.dflux
+
+Stack trace:
+	at com.comsol.model.method.ModelMethod.multiphysics(SourceFile:1429)
+	at com.comsol.model.method.ModelMethod.meshextend(SourceFile:756)
+	at com.comsol.model.dbmodel.ModelDb.a(SourceFile:2075)
+	at com.comsol.model.dbmodel.ModelDb.meshextend(SourceFile:1336)
+	at com.comsol.model.dbimodel.Model.meshextend(SourceFile:878)
+	at com.comsol.solver.solution.SolverAnalysis.doGenSavePoint(SourceFile:431)
+	at com.comsol.solver.solution.SolverAnalysis.a(SourceFile:354)
+	at com.comsol.solver.solution.SolverAnalysis.doExecute(SourceFile:205)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:280)
+	at com.comsol.solver.SolverOperation.addError(SourceFile:540)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:284)
+	at com.comsol.model.method.SolverSequenceMethod.doRun(SourceFile:2280)
+	at com.comsol.model.method.SolverSequenceMethod.doRunAll(SourceFile:3002)
+	at com.comsol.model.dbmodel.SolverSequenceDb.runAll(SourceFile:283)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Evaluating temperature field T via mpheval...
+mpheval T error: mpheval (0): Dataset "dset1" is empty
+Evaluating mass_frac_C via mpheval...
+mpheval coke error: mpheval (0): Dataset "dset1" is empty
+Successfully saved Regenerator14_yunnan_single.mph!
+MATLAB LiveLink Yunnan single-stage execution completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading Regenerator14.mph...
+Model loaded successfully!
+Updating parameters to Yunnan geometry (H1=4.84m, Ra1=1.0m, Ra2=1.25m)...
+Parameters updated successfully!
+Updating geometry...
+Geometry geom1 updated successfully!
+Re-running mesh and solver sol1...
+Solver error: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	以下特征遇到问题：
+	- 特征: 稳态求解器 1 (sol1/s1)
+
+	找到未定义的值。
+	- 详细信息: 在  中找到未定义的值方程残余矢量.
+有 41 个自由度，在变量 comp1.c_C 的矢量中为 NaN/Inf。
+ 位于坐标： (1,-3.75778), (1.03571,-3.75778), (1,-3.71937), (1.07143,-3.75778), (1.03571,-3.71937), ... 
+
+有 41 个自由度，在变量 comp1.c_O2 的矢量中为 NaN/Inf。
+ 位于坐标： (1,-3.75778), (1.03571,-3.75778), (1,-3.71937), (1.07143,-3.75778), (1.03571,-3.71937), ... 
+
+有 14 个自由度，在变量 comp1.ht.porous.pm.T 的矢量中为 NaN/Inf。
+ 位于坐标： (1.17857,-3.71937), (1.21429,-3.71937), (1.17857,-3.68095), (1.25,-3.71937), (1.21429,-3.68095), ...
+
+Stack trace:
+	at solvermodel.cpp. Row: 6763(Detail: Undefined_value_found_in_x_noPeriod#@the_equation_residual_vector@#.
+@There_are@# @x_degrees_of_freedom_giving_NaN_Inf_in_the_vector_for_the_variable_x#41#comp1.c_C@#
+@# @at_coordinates@# (1,-3.75778), (1.03571,-3.75778), (1,-3.71937), (1.07143,-3.75778), (1.03571,-3.71937), ... 
+
+@There_are@# @x_degrees_of_freedom_giving_NaN_Inf_in_the_vector_for_the_variable_x#41#comp1.c_O2@#
+@# @at_coordinates@# (1,-3.75778), (1.03571,-3.75778), (1,-3.71937), (1.07143,-3.75778), (1.03571,-3.71937), ... 
+
+@There_are@# @x_degrees_of_freedom_giving_NaN_Inf_in_the_vector_for_the_variable_x#14#comp1.ht.porous.pm.T@#
+@# @at_coordinates@# (1.17857,-3.71937), (1.21429,-3.71937), (1.17857,-3.68095), (1.25,-3.71937), (1.21429,-3.68095), ... 
+
+:0)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(Native Method)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(SourceFile:29)
+	at com.comsol.nativemph.d.j.a(SourceFile:30)
+	at com.comsol.nativeutil.runnable.h.run(SourceFile:129)
+	at com.comsol.solver.solution.SolverBase.a(SourceFile:256)
+	at com.comsol.solver.solution.SolverStationary.a(SourceFile:317)
+	at com.comsol.solver.solution.SolverBase.doExecute(SourceFile:75)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:280)
+	at com.comsol.solver.SolverOperation.addError(SourceFile:540)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:284)
+	at com.comsol.model.method.SolverSequenceMethod.doRun(SourceFile:2280)
+	at com.comsol.model.method.SolverSequenceMethod.doRunAll(SourceFile:3002)
+	at com.comsol.model.dbmodel.SolverSequenceDb.runAll(SourceFile:283)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Evaluating temperature field T via mpheval...
+Successfully exported T!
+Evaluating mass_frac_C via mpheval...
+Successfully exported coke!
+Successfully saved Regenerator14_yunnan_solved.mph!
+MATLAB LiveLink Yunnan execution completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading Regenerator14.mph...
+Model loaded successfully!
+Updating parameters for Yunnan geometry (H1=4.84m, Ra1=1.0m, Ra2=1.25m)...
+Parameters updated successfully!
+Updating geometry...
+Geometry geom1 updated successfully!
+Solver setting note: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Unknown property
+Messages:
+	未知属性。
+	- 属性: damp
+
+Stack trace:
+	at com.comsol.model.dbmodel.PropFeatureDb.getPropValue(SourceFile:1667)
+	at com.comsol.model.dbmodel.PropFeatureDb.c(SourceFile:1609)
+	at com.comsol.model.dbmodel.PropFeatureDb.b(SourceFile:1439)
+	at com.comsol.model.dbmodel.PropFeatureDb.set(SourceFile:636)
+	at jdk.internal.reflect.GeneratedMethodAccessor92.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Re-running mesh and solver sol1...
+Solver sol1 completed successfully!
+Evaluating temperature field T via mpheval...
+Successfully exported T!
+Evaluating mass_frac_C via mpheval...
+Successfully exported coke!
+Successfully saved Regenerator14_yunnan_solved.mph!
+MATLAB LiveLink Yunnan execution completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Successfully connected to COMSOL Server on port 2036
+Loading original Regenerator14.mph model...
+Model loaded successfully!
+Resetting parameters to original baseline (H1=1.41m, Ra1=0.25m, Ra2=0.55m)...
+Baseline geometry and mesh reset successfully!
+Starting 5-gradient parameter sweep for y_O2_in1 in a single MATLAB session...
+--- Sweep Iteration 1/5: y_O2_in1 = 0.4% ---
+Iteration 1 solved successfully!
+--- Sweep Iteration 2/5: y_O2_in1 = 0.5% ---
+Iteration 2 solved successfully!
+--- Sweep Iteration 3/5: y_O2_in1 = 0.6% ---
+Iteration 3 solved successfully!
+--- Sweep Iteration 4/5: y_O2_in1 = 0.7% ---
+Iteration 4 solved successfully!
+--- Sweep Iteration 5/5: y_O2_in1 = 0.8% ---
+Iteration 5 solved successfully!
+Successfully saved Regenerator14_sweep_results.mat!
+Successfully generated and saved Regenerator14_sweep_plot.png!
+Single-bat 5-gradient parameter sweep completed successfully.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Connected to COMSOL Server on 2036
+Loading Regenerator14.mph...
+Model loaded!
+Full inspection completed! Result saved to C:\tmp\Regenerator14_full_inspection.txt
+mphstart note: A connection to COMSOL could not be established. Please check that a COMSOL server is started prior to calling mphstart
+mphstart (0): Java exception occurred: 
+Exception:
+	java.net.ConnectException: Connection refused: no further information
+	(rethrown as com.comsol.util.exceptions.FlException)
+Messages:
+	Failed to connect to server
+
+	Connection refused: no further information
+Loading Regenerator14.mph...
+{错误使用 mphload
+Cannot find COMSOL server
+
+出错 deep_inspect (第 15 行)
+model = mphload('Regenerator14.mph');
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Connected to COMSOL Server on 2036
+Loading Regenerator14.mph...
+Model loaded!
+Deep property inspection completed! Result saved to C:\tmp\Regenerator14_deep_properties.txt
+{错误使用 mphload
+Cannot find COMSOL server
+
+出错 inspect_selections (第 11 行)
+model = mphload('Regenerator14.mph');
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+Connecting to COMSOL server localhost:2036...
+mphstart error: A connection to COMSOL could not be established. Please check that a COMSOL server is started prior to calling mphstart
+mphstart (0): Java exception occurred: 
+Exception:
+	java.net.ConnectException: Connection refused: no further information
+	(rethrown as com.comsol.util.exceptions.FlException)
+Messages:
+	Failed to connect to server
+
+	Connection refused: no further information
+mphload error: Cannot find COMSOL server
+Connecting to COMSOL server localhost:2036...
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+mphstart call finished.
+Successfully loaded model Regenerator14.mph!
+Model tags: Model
+{错误使用 mphload
+Cannot find COMSOL server
+
+出错 inspect_selections (第 11 行)
+model = mphload('Regenerator14.mph');
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_solved.mph...
+Inventory finished.
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_solved.mph...
+Setting Yunnan real operating parameters...
+Running solver sol1 with Yunnan operating conditions...
+Solver sol1 completed successfully!
+Extracting T and coke mass fraction...
+Successfully saved results to Regenerator14_yunnan_process_res.mat!
+Model saved to Regenerator14_yunnan_process_solved.mph
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_process_solved.mph...
+1. Decoupling physics boundary conditions...
+dl.out2 set to independent p0=0
+dl.inl2 deactivated
+tds.in2 deactivated
+tds.pc1 and tds2.pc1 deactivated
+ht.pc1 and ht.pc2 deactivated
+2. Deactivating coupling operators...
+bndsim1 & bndsim2 deactivated
+3. Deactivating mesh copy feature copy1...
+mesh copy1 deactivated
+4. Re-running mesh...
+Mesh regenerated successfully!
+5. Running solver sol1 on decoupled model...
+Solver run error: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	以下特征遇到问题：
+	- 特征: 稳态求解器 1 (sol1/s1)
+
+	找不到解。
+
+	达到最大分离式迭代次数。
+
+	返回的解不收敛。
+
+	没有返回所有参数步长。
+
+Stack trace:
+	at com.comsol.solver.SolverOperation.execute(SourceFile:347)
+	at com.comsol.solver.SolverOperation.addError(SourceFile:540)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:355)
+	at com.comsol.model.method.SolverSequenceMethod.doRun(SourceFile:2280)
+	at com.comsol.model.method.SolverSequenceMethod.doRunAll(SourceFile:3002)
+	at com.comsol.model.dbmodel.SolverSequenceDb.runAll(SourceFile:283)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Extracting results...
+Saved decoupled results to Regenerator14_yunnan_clean_stage1_res.mat!
+Saved pure single-stage decoupled model to Regenerator14_yunnan_clean_stage1.mph
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_clean_stage1.mph...
+Tuning segregated solver for robust convergence...
+Solver settings updated successfully!
+Running solver sol1 on clean single stage...
+Solver run error: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	以下特征遇到问题：
+	- 特征: 稳态求解器 1 (sol1/s1)
+
+	找到未定义的值。
+	- 详细信息: 在  中找到未定义的值方程残余矢量.
+有 4 个自由度，在变量 comp1.c_C 的矢量中为 NaN/Inf。
+ 位于坐标： (1.07143,-1.22254), (1.10714,-1.22254), (1.07143,-1.18413), (1.10714,-1.18413), ... 
+有 4 个自由度，在变量 comp1.c_O2 的矢量中为 NaN/Inf。
+ 位于坐标： (1.07143,-1.22254), (1.10714,-1.22254), (1.07143,-1.18413), (1.10714,-1.18413), ... 
+有 4 个自由度，在变量 comp1.ht.porous.pm.T 的矢量中为 NaN/Inf。
+ 位于坐标： (1.07143,-1.22254), (1.10714,-1.22254), (1.07143,-1.18413), (1.10714,-1.18413), ...
+
+Stack trace:
+	at solvermodel.cpp. Row: 6763(Detail: Undefined_value_found_in_x_noPeriod#@the_equation_residual_vector@#.
+@There_are@# @x_degrees_of_freedom_giving_NaN_Inf_in_the_vector_for_the_variable_x#4#comp1.c_C@#
+@# @at_coordinates@# (1.07143,-1.22254), (1.10714,-1.22254), (1.07143,-1.18413), (1.10714,-1.18413), ... 
+@There_are@# @x_degrees_of_freedom_giving_NaN_Inf_in_the_vector_for_the_variable_x#4#comp1.c_O2@#
+@# @at_coordinates@# (1.07143,-1.22254), (1.10714,-1.22254), (1.07143,-1.18413), (1.10714,-1.18413), ... 
+@There_are@# @x_degrees_of_freedom_giving_NaN_Inf_in_the_vector_for_the_variable_x#4#comp1.ht.porous.pm.T@#
+@# @at_coordinates@# (1.07143,-1.22254), (1.10714,-1.22254), (1.07143,-1.18413), (1.10714,-1.18413), ... 
+:0)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(Native Method)
+	at com.comsol.nativejni.solver.FlSolver.femStatic(SourceFile:29)
+	at com.comsol.nativemph.d.j.a(SourceFile:30)
+	at com.comsol.nativeutil.runnable.h.run(SourceFile:129)
+	at com.comsol.solver.solution.SolverBase.a(SourceFile:256)
+	at com.comsol.solver.solution.SolverStationary.a(SourceFile:317)
+	at com.comsol.solver.solution.SolverBase.doExecute(SourceFile:75)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:280)
+	at com.comsol.solver.SolverOperation.addError(SourceFile:540)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:284)
+	at com.comsol.model.method.SolverSequenceMethod.doRun(SourceFile:2280)
+	at com.comsol.model.method.SolverSequenceMethod.doRunAll(SourceFile:3002)
+	at com.comsol.model.dbmodel.SolverSequenceDb.runAll(SourceFile:283)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+Extracting results...
+Saved converged results to Regenerator14_yunnan_clean_stage1_converged.mat!
+Saved solved clean single-stage model!
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_clean_stage1.mph...
+Restricting all physics and subfeatures strictly to Domain 4 (Single Stage: r=[1, 1.25], z=[0, 4.84])...
+{错误使用 solve_pure_domain4
+Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: Selection is not editable
+Messages:
+	不可编辑选择。
+
+Stack trace:
+	at com.comsol.model.selections.AbstractSelectionMethod.checkIsLocked(SourceFile:57)
+	at com.comsol.model.selections.SelectionMethod.set(SourceFile:913)
+	at com.comsol.model.data.primitive.SelectionPrim.set(SourceFile:357)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_clean_stage1.mph...
+Setting physics level domain selection to Domain 4...
+Set tds2.out1 strictly to boundary 10.
+Configuring solver settings...
+Re-running mesh...
+Mesh successfully updated!
+Solving pure Domain 4 single-stage model...
+*** SOLVER COMPLETED SUCCESSFULLY ON PURE DOMAIN 4! ***
+Extracting results...
+Saved pure stage 1 results to Regenerator14_yunnan_pure_stage1_res.mat!
+Model saved to Regenerator14_yunnan_pure_stage1_solved.mph
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_pure_stage1_solved.mph...
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_pure_stage1_solved.mph...
+1. Deleting extraneous geometry features r2, r3, ls1, ls2...
+Geometry geom1 finalized with single rectangle r1!
+2. Rewiring physics boundary conditions to new clean boundaries...
+3. Rebuilding clean mapped mesh for single rectangle...
+Mesh updated successfully!
+4. Solving pure single-rectangle model...
+Solver run error: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	以下特征遇到问题：
+	- 特征: 编译方程: 稳态 (sol1/st1)
+
+	多物理场编译错误。
+
+	算子 aveop1 的源选择必须非空。
+
+Stack trace:
+	at com.comsol.model.operations.cpl.ScalarOperation.toElementSyntax(SourceFile:235)
+	at com.comsol.model.operations.cpl.CplOperation.toElementSyntax(SourceFile:111)
+	at com.comsol.model.method.CplMethod.toElementSyntax(SourceFile:139)
+	at com.comsol.model.dbmodel.ModelEntityDb.toElementSyntax(SourceFile:518)
+	at com.comsol.model.method.ModelEntityListMethod.toElementSyntax(SourceFile:282)
+	at com.comsol.model.dbmodel.ModelEntityDb.toElementSyntax(SourceFile:518)
+	at com.comsol.model.method.ModelMethod.toElementSyntax(SourceFile:452)
+	at com.comsol.model.dbmodel.ModelEntityDb.toElementSyntax(SourceFile:518)
+	at com.comsol.model.method.XMeshNativeMethod.meshextend(SourceFile:477)
+	at com.comsol.model.method.ModelMethod.meshextend(SourceFile:788)
+	at com.comsol.model.dbmodel.ModelDb.a(SourceFile:2075)
+	at com.comsol.model.dbmodel.ModelDb.meshextend(SourceFile:1336)
+	at com.comsol.model.dbimodel.Model.meshextend(SourceFile:878)
+	at com.comsol.solver.solution.SolverAnalysis.doGenSavePoint(SourceFile:431)
+	at com.comsol.solver.solution.SolverAnalysis.a(SourceFile:354)
+	at com.comsol.solver.solution.SolverAnalysis.doExecute(SourceFile:205)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:280)
+	at com.comsol.solver.SolverOperation.addError(SourceFile:540)
+	at com.comsol.solver.SolverOperation.execute(SourceFile:284)
+	at com.comsol.model.method.SolverSequenceMethod.doRun(SourceFile:2280)
+	at com.comsol.model.method.SolverSequenceMethod.doRunAll(SourceFile:3002)
+	at com.comsol.model.dbmodel.SolverSequenceDb.runAll(SourceFile:283)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+5. Extracting results...
+Saved single rectangle results to Regenerator14_yunnan_single_rectangle_res.mat!
+Model saved to Regenerator14_yunnan_single_rectangle.mph
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_single_rectangle.mph...
+Deactivating / removing unused coupling operators (aveop1, aveop2, etc.)...
+aveop1 deactivated
+aveop2 deactivated
+Solving clean single rectangle model...
+*** SOLVER COMPLETED SUCCESSFULLY ON PURE SINGLE RECTANGLE! ***
+Extracting results...
+Saved single rectangle results to Regenerator14_yunnan_single_rectangle_res.mat!
+Model saved to Regenerator14_yunnan_single_rectangle.mph
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_single_rectangle.mph...
+Replacing rectangle r1 with polygon pol1 (trapezoid)...
+Removed r1
+Polygon pol1 created and geom1 run successfully!
+New boundaries count: 4
+Boundary 1: r=[ 0.750,  1.000], z=[ 0.000,  4.840]
+Boundary 2: r=[ 0.750,  1.250], z=[ 0.000,  0.000]
+Boundary 3: r=[ 1.000,  1.250], z=[ 4.840,  4.840]
+Boundary 4: r=[ 1.250,  1.250], z=[ 0.000,  4.840]
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Loading Regenerator14_yunnan_single_rectangle.mph...
+1. Updating parameters for cone geometry and height-dependent velocity...
+Defined height-dependent velocity variables in var1!
+2. Replacing rectangle with polygon pol1 (trapezoid)...
+Geom1 built with trapezoid pol1!
+3. Rewiring physics boundary conditions to new boundaries...
+Set tds2 convective velocity to u_solid_z!
+4. Rebuilding mapped mesh for the trapezoid domain...
+Mesh updated successfully for trapezoid!
+5. Solving realistic Yunnan cone model...
+*** CONE MODEL SOLVER COMPLETED SUCCESSFULLY! ***
+6. Extracting results...
+Saved cone results to Regenerator14_yunnan_cone_res.mat!
+Model saved to Regenerator14_yunnan_cone_solved.mph
+Loading saved simulation results...
+Saving comparison chart...
+Successfully saved figure to C:\tmp\Yunnan_Cylinder_vs_Cone_Comparison.png
+mphstart note: A connection to COMSOL could not be established. Please check that a COMSOL server is started prior to calling mphstart
+mphstart (0): Java exception occurred: 
+Exception:
+	java.net.ConnectException: Connection refused: no further information
+	(rethrown as com.comsol.util.exceptions.FlException)
+Messages:
+	Failed to connect to server
+
+	Connection refused: no further information
+Loading Regenerator14.mph...
+{错误使用 mphload
+Cannot find COMSOL server
+
+出错 deep_inspect (第 15 行)
+model = mphload('Regenerator14.mph');
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+Connected to COMSOL Server on 2036
+Loading Regenerator14.mph...
+Model loaded!
+Full inspection completed! Result saved to C:\tmp\Regenerator14_full_inspection.txt

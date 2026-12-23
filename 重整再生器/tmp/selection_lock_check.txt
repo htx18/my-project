@@ -1,0 +1,49 @@
+dl selection set [4] SUCCESS
+dl.porous1 selection FAIL: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Selection is not editable
+Messages:
+	不可编辑选择。
+
+Stack trace:
+	at com.comsol.model.selections.AbstractSelectionMethod.checkIsLocked(SourceFile:57)
+	at com.comsol.model.selections.SelectionMethod.set(SourceFile:913)
+	at com.comsol.model.data.primitive.SelectionPrim.set(SourceFile:357)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+tds selection set [4] SUCCESS
+tds.cdm1 selection FAIL: Java exception occurred: 
+Exception:
+	com.comsol.util.exceptions.FlException: Selection is not editable
+Messages:
+	不可编辑选择。
+
+Stack trace:
+	at com.comsol.model.selections.AbstractSelectionMethod.checkIsLocked(SourceFile:57)
+	at com.comsol.model.selections.SelectionMethod.set(SourceFile:913)
+	at com.comsol.model.data.primitive.SelectionPrim.set(SourceFile:357)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+tds2.out1 selection set [10] SUCCESS

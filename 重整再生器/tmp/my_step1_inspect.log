@@ -1,0 +1,23 @@
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[Step 1] Connected to COMSOL Server on port 2036.
+[Step 1] Loading base model: d:\资料-重整\学习资料\重整再生器\tmp\Regenerator14.mph
+{函数或变量 'parnames' 无法识别。
+
+出错 my_step1_inspect_base (第 27 行)
+pnames = model.param.parnames;
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+[Step 1] Connected to COMSOL Server on port 2036.
+[Step 1] Loading base model: d:\资料-重整\学习资料\重整再生器\tmp\Regenerator14.mph
+[Step 1] Full inspection report written to: d:\资料-重整\学习资料\重整再生器\tmp\my_step1_base_report.txt

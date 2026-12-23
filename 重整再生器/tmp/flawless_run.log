@@ -1,0 +1,80 @@
+
+>>> [1/6] Connecting to COMSOL Multiphysics Server...
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+>>> [2/6] Loading pristine base model: d:\资料-重整\学习资料\重整再生器\tmp\Regenerator14.mph
+>>> [3/6] Configuring industrial feed & geometry parameters...
+>>> [4/6] Decoupling operators and boundary conditions...
+>>> [5/6] Performing geometric surgery (Polygon conical bed)...
+{错误使用 flawless_pipeline
+Java exception occurred:
+Exception:
+	com.comsol.util.exceptions.FlException: Selection is not editable
+Messages:
+	不可编辑选择。
+
+Stack trace:
+	at com.comsol.model.selections.AbstractSelectionMethod.checkIsLocked(SourceFile:57)
+	at com.comsol.model.selections.SelectionMethod.set(SourceFile:913)
+	at com.comsol.model.data.primitive.SelectionPrim.set(SourceFile:357)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at com.comsol.bridge.command.c.a(SourceFile:147)
+	at com.comsol.bridge.command.c.run(SourceFile:90)
+	at com.comsol.bridge.command.l.c(SourceFile:213)
+	at com.comsol.bridge.command.l.a(SourceFile:203)
+	at com.comsol.bridge.command.l$1.run(SourceFile:94)
+	at com.comsol.util.thread.SuspendableTasks$1.run(SourceFile:111)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+>>> [1/6] Connecting to COMSOL Multiphysics Server...
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+>>> [2/6] Loading pristine base model: d:\资料-重整\学习资料\重整再生器\tmp\Regenerator14.mph
+>>> [3/6] Configuring industrial feed & geometry parameters...
+>>> [4/6] Decoupling operators and boundary conditions...
+>>> [5/6] Performing geometric surgery (Polygon conical bed)...
+>>> [6/6] Clearing stale DOFs, remeshing and solving...
+{未定义与 'com.comsol.clientapi.impl.StudyClient' 类型的输入参数相对应的函数 'clearSolution'。
+
+出错 flawless_pipeline (第 134 行)
+model.study('std1').clearSolution;
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 
+
+>>> [1/6] Connecting to COMSOL Multiphysics Server...
+
+MATLAB is now connected to a COMSOL Multiphysics Server at localhost:2036
+
+Run the commands below to access the COMSOL ModelUtil commands:
+import com.comsol.model.util.*
+>>> [2/6] Loading pristine base model: d:\资料-重整\学习资料\重整再生器\tmp\Regenerator14.mph
+>>> [3/6] Configuring industrial feed & geometry parameters...
+>>> [4/6] Decoupling operators and boundary conditions...
+>>> [5/6] Performing geometric surgery (Polygon conical bed)...
+>>> [6/6] Clearing stale DOFs, remeshing and solving...
+*** SOLVER CONVERGED SUCCESSFULLY IN 3.10 SECONDS! ***
+VERIFICATION CHECKLIST:
+  [1] Solution Vector DOFs: 0 (MUST BE > 10000)
+{错误使用 flawless_pipeline
+FATAL: Solution vector DOFs < 10000. Empty or truncated solution!
+
+出错 run (第 91 行)
+evalin('caller', strcat(script, ';'));
+} 

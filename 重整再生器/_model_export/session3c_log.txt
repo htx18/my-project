@@ -1,0 +1,27 @@
+== session3c start 02:45:44
+loaded
+boundary 1 r= None z= None  
+boundary 2 r= None z= None  
+boundary 3 r= None z= None  
+boundary 4 r= None z= None  
+boundary 5 r= None z= None  
+boundary 6 r= None z= None  
+boundary 7 r= None z= None  
+boundary 8 r= None z= None  
+boundary 9 r= None z= None  
+boundary 10 r= None z= None  
+boundary 11 r= None z= None  
+boundary 12 r= None z= None  
+boundary 13 r= None z= None  
+boundary 14 r= None z= None  
+boundary 15 r= None z= None  
+boundary 16 r= None z= None  
+boundary 17 r= None z= None  
+boundary 18 r= None z= None  
+domain 1 r= None z= None  
+domain 2 r= None z= None  
+domain 3 r= None z= None  
+domain 4 r= None z= None  
+domain 5 r= None z= None  
+entity_map.md written
+== done 02:46:00

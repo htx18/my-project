@@ -1,0 +1,18 @@
+=== solve_c0601_standalone.py v4 Started ===
+Report Path: C:\Users\Administrator\c0601_solve_report.txt
+Opened Case: C:\Users\Administrator\Desktop\芳烃抽提20260826.ksc
+Basis-3 Components loaded: 100
+Set redundant 'C-0601-1' IsIgnored = True
+  [Comp Set OK] 'TO C0601 SOLVENT' via ComponentMassFraction.SetValues(vec, '') (sum=1.0000)
+  [Comp Set OK] 'C6 fraction TO  C0601 FEED' via ComponentMassFraction.SetValues(vec, '') (sum=1.0000)
+Enabling Solver.CanSolve = True to flash feeds...
+  [Feed Check Outer] 'TO C0601 SOLVENT': T=93.4039 C | P=900.0 kPa | MassFlow=199840.0 kg/h | VF=0.0 | Comps=2
+  [Feed Check Outer] 'C6 fraction TO  C0601 FEED': T=104.01 C | P=300.0 kPa | MassFlow=65989.1 kg/h | VF=-32767.0 | Comps=9
+  [Feed Check Inner] 'TO C0601 SOLVENT': T=93.40390000000002 C | P=900.0 kPa | MassFlow=199840.0 kg/h | VF=0.0 | Comps=2
+  [Feed Check Inner] 'C6 fraction TO  C0601 FEED': T=-32767.0 C | P=300.0 kPa | MassFlow=65989.1 kg/h | VF=-32767.0 | Comps=9
+[ERROR] 进料流股未完成闪蒸 (feed_VF=-32767.0, solv_VF=0.0, feed_FP=Basis-3)，已中止运行塔。
+Traceback (most recent call last):
+  File "C:\Users\Administrator\solve_c0601_standalone3.py", line 247, in main
+    raise RuntimeError(
+RuntimeError: 进料流股未完成闪蒸 (feed_VF=-32767.0, solv_VF=0.0, feed_FP=Basis-3)，已中止运行塔。
+

@@ -1,0 +1,54 @@
+=== 02_bip_calib_stepped.py Started ===
+[BIP Write Try] aij.SetValues(mat, '') failed: (-2147352567, '发生意外。', (0, None, None, None, 0, -2147024891), None)
+[BIP Write Try] aij.SetValues(mat) failed: (-2147352567, '发生意外。', (0, None, None, None, 0, -2147024891), None)
+[BIP Write Try] pp.SetAij(i, j, val) failed: <unknown>.SetAij
+[BIP Write Check] Aij is locked read-only via COM; calibrating operating Specs only.
+Running stepped warm-start before calibration...
+  [WarmStart] bott=200.0 t/h -> converged=True (T1=87.9C, T76=203.0C)
+  [WarmStart] bott=208.0 t/h -> converged=True (T1=88.4C, T76=170.0C)
+  [WarmStart] bott=215.2 t/h -> converged=True (T1=88.3C, T76=154.3C)
+[01/40] loss=27.785 (RMSE_T=10.40C, Bz=5.28%) | bott=215.2 rr=0.310 bu=0.300 | best=27.785
+[02/40] loss=13.694 (RMSE_T=11.20C, Bz=2.30%) | bott=218.1 rr=0.471 bu=0.428 | best=13.694
+[03/40] loss=61.394 (RMSE_T=8.88C, Bz=12.30%) | bott=210.3 rr=0.402 bu=0.290 | best=13.694
+[04/40] loss=64.820 (RMSE_T=8.77C, Bz=13.01%) | bott=210.1 rr=0.493 bu=0.411 | best=13.694
+[05/40] loss=55.341 (RMSE_T=9.14C, Bz=11.04%) | bott=211.1 rr=0.351 bu=0.269 | best=13.694
+[06/40] loss=13.040 (RMSE_T=13.04C, Bz=0.04%) | bott=221.7 rr=0.411 bu=0.326 | best=13.040
+[07/40] loss=11.262 (RMSE_T=11.26C, Bz=1.74%) | bott=218.5 rr=0.423 bu=0.259 | best=11.262
+[08/40] loss=39.256 (RMSE_T=9.82C, Bz=7.69%) | bott=213.3 rr=0.280 bu=0.377 | best=11.262
+[09/40] loss=16.928 (RMSE_T=11.15C, Bz=2.96%) | bott=217.8 rr=0.531 bu=0.372 | best=11.262
+[10/40] loss=17.819 (RMSE_T=11.13C, Bz=3.14%) | bott=217.7 rr=0.547 bu=0.361 | best=11.262
+[11/40] loss=35.793 (RMSE_T=9.96C, Bz=6.97%) | bott=213.8 rr=0.260 bu=0.304 | best=11.262
+[12/40] loss=34.094 (RMSE_T=10.25C, Bz=6.57%) | bott=214.7 rr=0.447 bu=0.433 | best=11.262
+[13/40] loss=16.773 (RMSE_T=10.89C, Bz=2.98%) | bott=217.0 rr=0.329 bu=0.430 | best=11.262
+[14/40] loss=57.231 (RMSE_T=9.05C, Bz=11.44%) | bott=210.6 rr=0.277 bu=0.272 | best=11.262
+[15/40] loss=13.294 (RMSE_T=13.29C, Bz=0.04%) | bott=222.0 rr=0.364 bu=0.356 | best=11.262
+[16/40] loss=23.256 (RMSE_T=10.73C, Bz=4.30%) | bott=216.4 rr=0.455 bu=0.303 | best=11.262
+[17/40] loss=11.890 (RMSE_T=11.89C, Bz=0.34%) | bott=220.5 rr=0.536 bu=0.303 | best=11.262
+[18/40] loss=13.304 (RMSE_T=11.05C, Bz=2.25%) | bott=217.7 rr=0.340 bu=0.372 | best=11.262
+[19/40] loss=63.508 (RMSE_T=8.78C, Bz=12.74%) | bott=210.0 rr=0.409 bu=0.315 | best=11.262
+[20/40] loss=57.824 (RMSE_T=9.03C, Bz=11.56%) | bott=210.7 rr=0.342 bu=0.426 | best=11.262
+[21/40] loss=11.435 (RMSE_T=11.44C, Bz=1.19%) | bott=219.1 rr=0.444 bu=0.229 | best=11.262
+[22/40] loss=14.518 (RMSE_T=11.09C, Bz=2.49%) | bott=217.8 rr=0.417 bu=0.262 | best=11.262
+[23/40] loss=11.963 (RMSE_T=11.23C, Bz=1.95%) | bott=218.3 rr=0.435 bu=0.261 | best=11.262
+[24/40] loss=14.022 (RMSE_T=11.10C, Bz=2.38%) | bott=217.8 rr=0.402 bu=0.225 | best=11.262
+[25/40] loss=13.531 (RMSE_T=11.10C, Bz=2.29%) | bott=217.8 rr=0.389 bu=0.273 | best=11.262
+[26/40] loss=11.427 (RMSE_T=11.43C, Bz=1.08%) | bott=219.1 rr=0.421 bu=0.284 | best=11.262
+[27/40] loss=11.385 (RMSE_T=11.38C, Bz=1.19%) | bott=219.0 rr=0.421 bu=0.273 | best=11.262
+[28/40] loss=14.770 (RMSE_T=11.14C, Bz=2.53%) | bott=217.9 rr=0.452 bu=0.234 | best=11.262
+[29/40] loss=12.353 (RMSE_T=11.25C, Bz=2.02%) | bott=218.3 rr=0.457 bu=0.288 | best=11.262
+[30/40] loss=11.523 (RMSE_T=11.52C, Bz=0.92%) | bott=219.5 rr=0.461 bu=0.287 | best=11.262
+[31/40] loss=11.656 (RMSE_T=11.18C, Bz=1.90%) | bott=218.2 rr=0.388 bu=0.298 | best=11.262
+[32/40] loss=11.558 (RMSE_T=11.56C, Bz=0.76%) | bott=219.6 rr=0.460 bu=0.264 | best=11.262
+[33/40] loss=11.288 (RMSE_T=11.29C, Bz=1.67%) | bott=218.6 rr=0.430 bu=0.279 | best=11.262
+[34/40] loss=11.511 (RMSE_T=11.51C, Bz=0.64%) | bott=219.6 rr=0.396 bu=0.226 | best=11.262
+[35/40] loss=11.472 (RMSE_T=11.47C, Bz=0.77%) | bott=219.4 rr=0.393 bu=0.239 | best=11.262
+[36/40] loss=11.518 (RMSE_T=11.52C, Bz=0.79%) | bott=219.5 rr=0.425 bu=0.236 | best=11.262
+[37/40] loss=12.903 (RMSE_T=11.15C, Bz=2.15%) | bott=218.0 rr=0.407 bu=0.279 | best=11.262
+[38/40] loss=13.856 (RMSE_T=11.09C, Bz=2.35%) | bott=217.8 rr=0.389 bu=0.240 | best=11.262
+[39/40] loss=11.436 (RMSE_T=11.44C, Bz=0.90%) | bott=219.3 rr=0.396 bu=0.275 | best=11.262
+[40/40] loss=14.050 (RMSE_T=11.16C, Bz=2.38%) | bott=218.0 rr=0.449 bu=0.272 | best=11.262
+
+=== Applying Best Calibrated Parameters & Saving ===
+Best Params: {'A_sb': 30.93290918739458, 'A_bs': 346.14434031532005, 'A_sh': 391.0661020578499, 'A_hs': 643.8492802610513, 'rr': 0.4232056435770286, 'bott_tph': 218.4548620345791, 'bu': 0.2591648767311324}
+Best Result: loss=11.2643 | RMSE_T=11.26 C | Raffinate Bz=1.7407 wt% | Meta={'elapsed': 0.45313382148742676, 'converged': True, 'T1': 86.49543636158967, 'T9': 100.18780689838098, 'T32': 107.23809354300971, 'T50': 117.79568244405755, 'T76': 147.64840314719908, 'raff_tph': 47.375258347395544}
+Saved calibrated model to: C:\Users\Administrator\Desktop\芳烃抽提20260826_calibrated.ksc
