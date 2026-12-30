@@ -1,0 +1,57 @@
+=== 22_c0601_dcs0513_full_baseline_v3.py Started ===
+[STEP 1] Safe working copy: C:\Users\Administrator\Desktop\芳烃抽提20260826_dcs0513.ksc
+[STEP 2] Connecting to Petro-SIM...
+  Connected (Active): PetroSIM.Application.7.6
+[STEP 3] Opening case: C:\Users\Administrator\Desktop\芳烃抽提20260826_dcs0513.ksc
+[STEP 4] Locating nested Flowsheet (Seperation -> Aromatics extraction -> C-0601)...
+  Found C-0601 | NumberOfTrays=76
+  Set redundant 'C-0601-1' IsIgnored = True
+[STEP 5] Inspecting Basis-3 components & filling missing pairwise BIPs...
+  [AUTO-FILL] SULFOLANE<->Tol_1*: filled with BZ analog (30.30, 305.85)
+  Total auto-filled BIP pairs: 1
+[STEP 6] Writing 2026/5/13 DCS feeds & compositions...
+[STEP 7] Re-enabling solver & verifying feed flash...
+  Solvent VF=0.0 | C6Feed VF=0.0
+[STEP 8] Setting C6 feed @ Stage 50, column pressures, and specs...
+  Moved 'C6 fraction TO  C0601 FEED' to stage 50
+  [WARN] Column pressure set err: (-2147352567, '发生意外。', (0, None, None, None, 0, -2147024891), None)
+[STEP 9] Running stepped warm-start to 2026/5/13 DCS bott draw...
+  bott=190.00 t/h | converged=True | T1=95.71C | T76=211.31C | dt=2.11s
+  bott=198.00 t/h | converged=True | T1=97.20C | T76=170.58C | dt=2.08s
+  bott=205.50 t/h | converged=True | T1=96.72C | T76=148.67C | dt=2.73s
+
+================ Temperature Profile vs 2026/5/13 DCS ================
+Tray | DCS Tag | DCS (C) | Sim (C) | Err (Sim-DCS)
+   1 | TI06010 |   81.80 |   96.72 |  +14.92
+   9 | TI06011 |   94.10 |   98.31 |   +4.21
+  18 | TI06012 |   94.40 |   98.70 |   +4.30
+  32 | TI06013 |  105.20 |   99.71 |   -5.49
+  45 | TI06014 |  106.70 |  101.41 |   -5.29
+  50 | TI06015 |  111.10 |  103.02 |   -8.08
+  55 | TI06016 |  115.20 |  111.22 |   -3.98
+  62 | TI06017 |  116.40 |  111.92 |   -4.48
+  76 | TI06019 |  130.40 |  148.67 |  +18.27
+Bott Outlet (TI06022): DCS=169.10 C | Sim=148.67 C | Err=-20.43 C
+--> RMSE_9 (trays 1..76) = 9.14 C | RMSE_10 (+TI06022) = 10.81 C
+
+================ Key Component Mass Balance (t/h) ================
+组分                 |     进料In |      抽余油 |     塔底抽出 |      废水 |    差值(出-进)
+苯 (BZ_1*)          |   11.630 |    0.001 |   11.629 |   0.000 |    +0.0000
+甲苯 (Tol_1*)        |   10.269 |    0.000 |   10.269 |   0.000 |    -0.0000
+环己烷 (CH_1*)        |    0.200 |    0.001 |    0.199 |   0.000 |    +0.0000
+C6 非芳合计            |   21.335 |   20.454 |    0.880 |   0.000 |    -0.0000
+C7 非芳 (nC7_1*)     |   13.096 |   13.080 |    0.016 |   0.000 |    -0.0000
+C5 (nC5_1*)        |    0.370 |    0.370 |    0.000 |   0.000 |    -0.0000
+水 (H2O)            |    5.992 |    1.494 |    4.498 |   0.000 |    +0.0000
+环丁砜 (SULFOLANE)    |  178.208 |    0.000 |  178.208 |   0.000 |    -0.0000
+
+================ Outlet Composition vs 2026/5/13 DCS ================
+  Raffinate Oil Flow  : Sim=35.40 t/h | DCS FIQ06050=36.00 t/h
+  Raffinate Benzene   : Sim=0.0031 wt% | DCS=0.4785 wt%
+  Bott HC Extract Flow: Sim=22.79 t/h | DCS FIC06019=21.80 t/h
+  Bott HC Benzene     : Sim=51.02 wt% | DCS C-0602顶=53.23 wt%
+  Bott HC Toluene     : Sim=45.05 wt% | DCS C-0602顶=39.65 wt%
+
+Saved: C:\Users\Administrator\22_profile.json
+Saved: C:\Users\Administrator\Desktop\芳烃抽提20260826_dcs0513.ksc
+=== 22_c0601_dcs0513_full_baseline_v3.py Completed ===
